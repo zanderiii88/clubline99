@@ -1,8 +1,13 @@
 # Clubline 99 development priorities
 
-Updated 18 November 2026, after v1.159.0.
+Updated 3 December 2026, after the v1.194.1 recovery update.
 
 ## Current state
+
+v1.194.1 rebuilds the background transfer market, adds completed move history and restores the Streamlined start flow. Training focus, routine renewals, matchday selection and commentary substitutions can be delegated individually. Next check recruitment pace and loans with normal play over further seasons and review delegation in the pitch view on phones.
+
+## Earlier engine work
+
 v1.159 adds drag and keyboard editing with fixed snapping spots in full match tests. Changes apply to shape and movement, are inherited by substitutes, and survive replaying the same fixture. The next planned milestone is reviewing career fixture and save integration before an optional pilot.
 
 v1.158 adds per-side 4-4-2, 4-3-3 and 3-5-2 in full match tests. Database selection, position anchors and substitutions respect the chosen shape. Twenty-four full matches provide an initial check across club strength gaps. Next review the career fixture and save interfaces, then design an optional moving-match pilot.

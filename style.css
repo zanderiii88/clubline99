@@ -1183,3 +1183,15 @@ club-screen-awake small:not(:empty) { display:block; }
 .employment-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 0 18px; }
 
 .job-reply { background: linear-gradient(110deg, #eff1e7, #e4e8da); }
+
+.club-movement-list {
+ display: grid;
+ gap: .6rem;
+ padding: 0;
+ list-style: none;
+}
+.club-movement-list li {
+ border-bottom: 1px solid currentColor;
+ padding: 0 0 .4rem;
+ overflow-wrap: anywhere;
+}
