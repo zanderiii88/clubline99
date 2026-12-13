@@ -30,7 +30,7 @@ Derived files: goal-home-2.mp3
 ## Football-match_Cheering_Large-crowd_Ambience .stereo.wav - Dan_AudioFile
 Source: https://freesound.org/people/Dan_AudioFile/sounds/654085/
 Licence: Attribution 4.0 - https://creativecommons.org/licenses/by/4.0/
-Derived files: goal-home-1.mp3
+Derived files: goal-home-1.mp3, studio-cheer.mp3 (trimmed, filtered, level-adjusted and faded for the startup animation)
 
 ## gym.wav - mjaltakona
 Source: https://freesound.org/people/mjaltakona/sounds/441502/

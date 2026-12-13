@@ -1,4 +1,5 @@
 .studio-intro[hidden] { display: none; }
+
 .studio-intro {
  position: fixed;
  inset: 0;
@@ -7,115 +8,84 @@
  place-items: center;
  overflow: hidden;
  isolation: isolate;
- border: 0;
  width: 100%;
  height: 100%;
  padding: 0;
- background: #020609;
+ border: 0;
+ background: #020603;
  cursor: pointer;
- animation: studio-out 3s linear both;
+ animation: studio-out 3.25s linear both;
 }
 
 .studio-ground {
  position: absolute;
  inset: 0;
+ display: grid;
+ place-items: center;
  overflow: hidden;
- background: linear-gradient(#030910, #12202b 53%, #071917 54%, #102d20);
- animation: studio-lights .62s ease-out both;
-}
-
-.studio-stands {
- position: absolute;
- inset: 42% -5% auto;
- height: 16%;
- transform: skewY(-3deg);
  background:
-  repeating-linear-gradient(0deg, #080f15 0 3px, #1b2931 4px 6px),
-  #0c1820;
- border-top: 6px solid #0b141d;
- border-bottom: 3px solid #3b494d;
- mask-image: linear-gradient(90deg, #0007, #000 35% 65%, #0007);
+  radial-gradient(ellipse at 50% 48%, transparent 16%, #020802b3 100%),
+  url("assets/studio-turf.webp") center / 620px repeat #2b4c1f;
+ animation: studio-pitch 1s ease-out both;
 }
 
-.studio-turf {
- position: absolute;
- inset: 53% -45% -68%;
- transform: perspective(430px) rotateX(44deg);
- transform-origin: center top;
- background: repeating-linear-gradient(90deg, #244732 0 11%, #28513a 11% 22%);
- border-top: 3px solid #b1c3aa;
-}
-
-.studio-turf::before {
+.studio-ground::before {
  content: "";
  position: absolute;
- inset: 0 calc(50% - 1.5px);
- background: #d4ddc0;
+ inset: calc(50% - 1px) 0 auto;
+ height: 2px;
+ background: #e6ebd3b8;
 }
 
-.studio-turf::after {
- content: "";
- position: absolute;
- top: 25%;
- left: 50%;
- width: clamp(155px, 32vw, 420px);
+.studio-circle {
+ position: relative;
+ width: min(83vw, 86vh, 790px);
  aspect-ratio: 1;
- transform: translateX(-50%);
- border: 3px solid #d4ddc0;
+ border: clamp(2px, .38vmin, 5px) solid #e6ebd3b8;
  border-radius: 50%;
+ background: radial-gradient(circle, #f1f4dc 0 3px, transparent 4px);
 }
 
 .studio-floodlight {
  position: absolute;
- height: clamp(58px, 15vh, 160px);
- width: 4px;
- top: 23%;
- background: #34464c;
- color: #e1f1ed;
-}
-
-.studio-floodlight:first-of-type { left: 18%; }
-.studio-floodlight:nth-of-type(2) { right: 18%; }
-.studio-floodlight::before {
- content: "";
- position: absolute;
- left: 50%;
- top: 0;
- width: 42px;
- height: 15px;
- transform: translate(-50%, -100%);
- border: 2px solid #a7babb;
- background:
-  repeating-linear-gradient(90deg, transparent 0 8px, #6d8a90 8px 10px),
-  linear-gradient(currentColor 0 45%, #6d8a90 45% 57%, currentColor 57%);
- box-shadow: 0 0 18px 4px #ecf9edbb, 0 0 65px 24px #a3d3bf66;
-}
-
-.studio-ground::after {
- content: "";
- position: absolute;
  inset: 0;
- background: radial-gradient(ellipse at 48% 62%, transparent 18%, #03090b82 70%, #03080ccf);
+ background:
+  radial-gradient(circle at var(--x) var(--y), #f2ffe47a, #e1ffc030 9%, transparent 33%),
+  radial-gradient(ellipse at var(--x) var(--y), #dbffc230, transparent 65%);
+ opacity: .65;
+ animation: studio-lamp .48s ease-out var(--delay) both;
 }
+
+.studio-floodlight:nth-of-type(1) { --x: 0%; --y: 0%; --delay: .10s; }
+.studio-floodlight:nth-of-type(2) { --x: 100%; --y: 0%; --delay: .19s; }
+.studio-floodlight:nth-of-type(3) { --x: 0%; --y: 100%; --delay: .28s; }
+.studio-floodlight:nth-of-type(4) { --x: 100%; --y: 100%; --delay: .37s; }
 
 .studio-logo {
  position: relative;
- width: min(86vw, 590px);
+ width: min(74vw, 71vh, 560px);
  height: auto;
- filter: drop-shadow(0 5px 8px #000);
- animation: studio-logo-in .45s ease-out .45s both;
+ filter: drop-shadow(0 4px 9px #020703) drop-shadow(0 1px 3px #020703);
+ animation: studio-logo-in .48s ease-out .66s both;
 }
 
-@keyframes studio-lights {
- 0% { opacity: 0; }
- 45% { opacity: .6; }
- 62% { opacity: .48; }
+@keyframes studio-pitch {
+ 0%, 10% { opacity: 0; }
+ 47% { opacity: .46; }
+ 58% { opacity: .41; }
  100% { opacity: 1; }
+}
+
+@keyframes studio-lamp {
+ 0% { opacity: 0; }
+ 32% { opacity: .52; }
+ 48% { opacity: .3; }
+ 100% { opacity: .72; }
 }
 
 @keyframes studio-logo-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes studio-out { 0%, 83% { opacity: 1; } 100% { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
- .studio-intro, .studio-ground, .studio-logo { animation: none; }
+ .studio-intro, .studio-ground, .studio-floodlight, .studio-logo { animation: none; }
 }
