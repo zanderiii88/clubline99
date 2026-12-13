@@ -34,8 +34,8 @@ const src=name=>new URL(`./assets/audio/${name}.mp3`,import.meta.url).href;
 function publish(){syncAudioControls();window.dispatchEvent(new CustomEvent('clubline-audio-change',{detail:audioState()}))}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(prefs))}catch{}publish()}
 export function audioState(){return {...prefs,playlist:[...prefs.playlist],unlocked,playing:!music.paused,lastEffect,ambience:ambience.state(),audioView}}
-async function playMusic(){
- if(!unlocked||prefs.musicMuted||document.hidden||audioView==='career'&&!prefs.musicInGame)return;
+async function playMusic(allowAutoplay=false){
+ if((!unlocked&&!allowAutoplay)||prefs.musicMuted||document.hidden||audioView==='career'&&!prefs.musicInGame)return;
  const token=++request;
  music.volume=prefs.musicVolume;
  music.loop=prefs.mode==='repeat'||prefs.playlist.length<2;
@@ -43,6 +43,7 @@ async function playMusic(){
  try{await music.play();if(token!==request)return;if(prefs.musicMuted||document.hidden||audioView==='career'&&!prefs.musicInGame)music.pause()}catch{ /* Wait for a later user gesture if playback is blocked. */ }
  publish();
 }
+export function startTitleMusic(){if(audioView==='title')playMusic(true)}
 export function unlockAudio(){unlocked=true;configureAmbience();ambience.unlock();playMusic();publish()}
 export function setAudioSetting(key,value){
  if(!['musicMuted','effectsMuted','ambienceMuted','musicInGame'].includes(key))return;

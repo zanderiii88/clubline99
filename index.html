@@ -10,9 +10,19 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png?v=1.74.0">
   <link rel="manifest" href="manifest.webmanifest?v=1.74.0">
   <link rel="stylesheet" href="style.css?v=1.194.2">
+  <link rel="stylesheet" href="studio-intro.css?v=1.196.0">
+  <link rel="preload" as="image" href="assets/rowie-games-logo.png">
 <script type="module" src="screen-awake.js?v=1.169.0"></script></head>
 <body>
+  <button type="button" class="studio-intro" aria-label="Skip Rowie Games intro" hidden>
+    <span class="studio-ground" aria-hidden="true">
+      <span class="studio-floodlight"></span><span class="studio-floodlight"></span>
+      <span class="studio-stands"></span><span class="studio-turf"></span>
+    </span>
+    <img class="studio-logo" src="assets/rowie-games-logo.png" width="2172" height="724" alt="Rowie Games">
+  </button>
   <div id="app" aria-live="polite"></div>
-  <script type="module" src="app.js?v=1.195.0"></script>
+  <script type="module" src="app.js?v=1.196.0"></script>
+  <script type="module" src="studio-intro.js?v=1.196.0"></script>
 </body>
 </html>

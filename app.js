@@ -117,7 +117,7 @@ let tacticsExpanded=false,fullStatisticsExpanded=false;
 let titleOptionsOpen=false,transferReview=null,squadFilter='all',squadSort='overall',squadDescending=true;
 import {SCOUT_LEVELS,matchPlan,scoutingPrice,scoutEstimate,scoutAdvice,reportDue,scoutUnits} from './scouting.js?v=1.74.0';
 import {SUBSTITUTION_LIMIT,availableForMatch,completeDisciplineFixture,resetSeasonCards,simulatedCards} from './discipline.js?v=1.74.0';
-import {setAudioContext,audioState,audioControls,syncAudioControls,handleAudioAction,handleAudioChange,playAdvance} from './audio.js?v=1.126.0';
+import {setAudioContext,audioState,audioControls,syncAudioControls,handleAudioAction,handleAudioChange,playAdvance} from './audio.js?v=1.196.0';
 import {prepareStadiumSurface} from './stadium-surface.js?v=1.75.0';
 import {playerValue,blankTransferFilters,searchLeaguePlayers} from './transfer-search.js?v=1.93.0';
 import {pitchPlayers} from './stadium-life.js?v=1.74.0';
@@ -129,7 +129,7 @@ import {initialiseDevelopment,promoteProspect,callUpProspect,returnProspect,deve
 import {sceneSvg,stadiumProfile} from './scene.js?v=1.193.0';
 import {SECTIONS,STANDS,ROOFS,REARS,FINISHES,defaultLayout,normaliseLayout,capacity,changeCost} from './stadium-model.js?v=1.74.0';
 
-const APP_VERSION='1.195.0';
+const APP_VERSION='1.196.0';
 const SAVE_KEY='clubline-career-98-r1';
 const SITES=SITE_CATALOGUE.map(s=>[s.id,s.name,s.limit]);
 const availableSites=c=>fixedSurroundings(c.id)?[[fixedSurroundings(c.id).id,fixedSurroundings(c.id).name,75000]]:SITES.filter(([, ,limit])=>c.capacity<=limit);
