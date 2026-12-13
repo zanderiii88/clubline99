@@ -129,7 +129,7 @@ import {initialiseDevelopment,promoteProspect,callUpProspect,returnProspect,deve
 import {sceneSvg,stadiumProfile} from './scene.js?v=1.193.0';
 import {SECTIONS,STANDS,ROOFS,REARS,FINISHES,defaultLayout,normaliseLayout,capacity,changeCost} from './stadium-model.js?v=1.74.0';
 
-const APP_VERSION='1.194.2';
+const APP_VERSION='1.195.0';
 const SAVE_KEY='clubline-career-98-r1';
 const SITES=SITE_CATALOGUE.map(s=>[s.id,s.name,s.limit]);
 const availableSites=c=>fixedSurroundings(c.id)?[[fixedSurroundings(c.id).id,fixedSurroundings(c.id).name,75000]]:SITES.filter(([, ,limit])=>c.capacity<=limit);
@@ -381,7 +381,7 @@ function exportCareer(previous=false){try{if(!previous&&career&&!save())return t
 async function readCareerFile(input){const file=input.files?.[0];input.value='';if(!file)return;try{if(file.size>32*1024*1024)throw Error('This backup is too large.');pendingRestore=parseBackup(await file.text(),originalLeague,Object.keys(FORMATIONS),STYLES);render()}catch(error){pendingRestore=null;toast(error.message||'This is not a compatible Clubline backup.')}}
 function restorePreview(){if(!pendingRestore)return '';const c=pendingRestore.career;return `<div class="overlay restore-preview" role="dialog" aria-modal="true" aria-label="Restore career"><div class="modal"><h2>Restore this career?</h2><p><b>${html(c.names?.[c.clubId]||club(c.clubId)?.name)}</b> · Season ${c.season||1}</p><p>${fmtDate(c.date)} · Balance ${fmtMoney(c.balance)}</p><p>This replaces the current career on this device. A copy of your previous career will remain available to download in Options. Music, FX and notification settings are retained.</p>${pendingRestore.match?.phase==='live'?'<p>Your live match will be restored paused.</p>':''}<div class="modal-actions"><button class="btn primary" data-action="backup-confirm">Restore career</button><button class="btn" data-action="backup-cancel">Cancel</button></div></div></div>`}
 function restoreCareer(){if(!pendingRestore)return;const incoming=structuredClone(pendingRestore),priorCareer=career,priorSource=source,priorMatch=match;let old,previous;restoreMatchControl(incoming.match);try{old=localStorage.getItem(SAVE_KEY);previous=localStorage.getItem('clubline-before-restore');if(old)localStorage.setItem('clubline-before-restore',old);localStorage.setItem(SAVE_KEY,encodeCareer(incoming));if(!load())throw Error('Could not load this career.');pendingRestore=null;navOpen=false;focusMode=false;noticesOpen=false;titleOptionsOpen=false;transferReview=null;instructionPlayer=null;selectedPlayer=null;selectedSlot=null;clearInterval(timer);clearTimeout(autoResumeTimer);rotationScroll.clear();view='career';save();render();toast('Career restored.')}catch{career=priorCareer;source=priorSource;match=priorMatch;try{if(old!==undefined){if(old)localStorage.setItem(SAVE_KEY,old);else localStorage.removeItem(SAVE_KEY);if(previous)localStorage.setItem('clubline-before-restore',previous);else localStorage.removeItem('clubline-before-restore');if(old)load()}}catch{}pendingRestore=null;render();toast('Restore failed. Your previous save has been retained.')}}
-function titleView(){const saved=hasSave();return `<div class="app-shell title-screen artwork-title"><div class="cover-haze" aria-hidden="true"></div><div class="cover-frame"><picture class="cover-picture"><source media="(orientation:portrait)" srcset="assets/clubline-99-cover-mobile.webp?v=${APP_VERSION}"><img class="cover-art" src="assets/clubline-99-cover.webp?v=${APP_VERSION}" alt="Clubline 99: retro football club management artwork"></picture><img class="cover-logo" src="assets/clubline-logo.png?v=1.74.0" alt="CLUBLINE 99"><nav class="cover-menu" aria-label="Main menu"><span class="cover-menu-heading">Your club. Your call.</span><button class="btn ${saved?'':'primary'}" data-action="new-game">New Career</button><button class="btn ${saved?'primary':''}" data-action="continue" ${saved?'':'disabled'}>Continue</button><button class="btn" data-action="title-options">Options</button><a class="btn lab-shortcut" href="match-lab.html?v=1.194.2">Developer · Match test</a><button class="btn" data-action="check-update" ${checkingUpdate?'disabled':''}>${checkingUpdate?'Checking…':'Check for Updates'}</button>${availableVersion?'<button class="btn primary" data-action="load-update">Load update</button>':''}<div class="start-audio" data-audio-controls><label><input type="checkbox" data-audio-setting="musicMuted" ${audioState().musicMuted?'checked':''}> Music off</label><label><input type="checkbox" data-audio-setting="effectsMuted" ${audioState().effectsMuted?'checked':''}> FX off</label></div><span class="cover-build">v${APP_VERSION}</span>${updateMessage?`<p class="cover-update-status" role="status">${html(updateMessage)}</p>`:''}</nav></div>${titleOptionsOpen?`<div class="overlay title-options-overlay" role="dialog" aria-modal="true" aria-label="Options"><div class="modal"><div class="modal-head"><h2>Options</h2><button class="btn slim" data-action="close-title-options">Close ×</button></div>${audioControls()}<club-screen-awake></club-screen-awake>${notificationOptions()}${backupControls()}${gettingStarted()}${leagueRules()}</div></div>`:''}${restorePreview()}</div>`}
+function titleView(){const saved=hasSave();return `<div class="app-shell title-screen artwork-title"><div class="cover-haze" aria-hidden="true"></div><div class="cover-frame"><picture class="cover-picture"><source media="(orientation:portrait)" srcset="assets/clubline-99-cover-mobile.webp?v=${APP_VERSION}"><img class="cover-art" src="assets/clubline-99-cover.webp?v=${APP_VERSION}" alt="Clubline 99: retro football club management artwork"></picture><img class="cover-logo" src="assets/clubline-logo.png?v=1.74.0" alt="CLUBLINE 99"><nav class="cover-menu" aria-label="Main menu"><span class="cover-menu-heading">Your club. Your call.</span><button class="btn ${saved?'':'primary'}" data-action="new-game">New Career</button><button class="btn ${saved?'primary':''}" data-action="continue" ${saved?'':'disabled'}>Continue</button><button class="btn" data-action="title-options">Options</button><a class="btn lab-shortcut" href="match-lab.html?v=1.195.0">Developer · Match test</a><button class="btn" data-action="check-update" ${checkingUpdate?'disabled':''}>${checkingUpdate?'Checking…':'Check for Updates'}</button>${availableVersion?'<button class="btn primary" data-action="load-update">Load update</button>':''}<div class="start-audio" data-audio-controls><label><input type="checkbox" data-audio-setting="musicMuted" ${audioState().musicMuted?'checked':''}> Music off</label><label><input type="checkbox" data-audio-setting="effectsMuted" ${audioState().effectsMuted?'checked':''}> FX off</label></div><span class="cover-build">v${APP_VERSION}</span>${updateMessage?`<p class="cover-update-status" role="status">${html(updateMessage)}</p>`:''}</nav></div>${titleOptionsOpen?`<div class="overlay title-options-overlay" role="dialog" aria-modal="true" aria-label="Options"><div class="modal"><div class="modal-head"><h2>Options</h2><button class="btn slim" data-action="close-title-options">Close ×</button></div>${audioControls()}<club-screen-awake></club-screen-awake>${notificationOptions()}${backupControls()}${gettingStarted()}${leagueRules()}</div></div>`:''}${restorePreview()}</div>`}
 async function checkForUpdates(){
  if(checkingUpdate)return;
  checkingUpdate=true;updateMessage='';availableVersion=null;render();
@@ -1201,19 +1201,24 @@ function teamPower(id,phase){
  return base+modifier+active.filter(Boolean).reduce((n,pid)=>n+attributeImpact(player(pid),phase),0)/11;
 }
 function addMoment(moment,important=false){match.events.push(moment);if(important){match.paused=true;match.pauseReason=moment.type;match.flash=moment;if(moment.team===career.clubId&&['red','injury'].includes(moment.type)){match.drawerOpen=true;clearTimeout(autoResumeTimer);}}}
-function chanceEvent(attackerId){
+function chanceEvent(attackerId,shotFrequencyMultiplier){
  const defenderId=attackerId===match.home?match.away:match.home;
  const attacker=onPitch(attackerId,['ST','LW','RW','AM','CM']);const creator=onPitch(attackerId,['CM','AM','LW','RW']);const keeper=onPitch(defenderId,['GK']);
  const atk=teamPower(attackerId,'attack'),def=teamPower(defenderId,'defence');
  const conversion=Math.max(.12,Math.min(.37,.22+(atk-def)*.008+((attributes(attacker).Finishing??attacker.overall)-(attributes(keeper).Reflexes??keeper.overall))*.0015));
  const time=clockLabel(match.minute);
- const goal=Math.random()<conversion,onTarget=goal||Math.random()<.48;recordShot(ensureMatchStats(match),attackerId===match.home,onTarget);
+ const goal=Math.random()<conversion/shotFrequencyMultiplier,onTarget=goal||Math.random()<.35;recordShot(ensureMatchStats(match),attackerId===match.home,onTarget);
  if(goal){
   if(attackerId===match.home)match.homeGoals++;else match.awayGoals++;
   match.goalCounts[attacker.id]=(match.goalCounts[attacker.id]||0)+1;
-  if(creator.id!==attacker.id&&Math.random()<.83){match.assistCounts??={};match.assistCounts[creator.id]=(match.assistCounts[creator.id]||0)+1}
-  const descriptions=[`${creator.name} slips a pass into the area and ${attacker.name} finishes beyond ${keeper.name}.`,`${attacker.name} meets a cross at the far post and beats ${keeper.name}.`,`${attacker.name} drives forward and finds the corner despite ${keeper.name}'s dive.`,`${creator.name} wins the ball high up the pitch. ${attacker.name} makes the chance count.`];
-  addMoment({minute:match.minute,type:'goal',team:attackerId,playerId:attacker.id,onTarget,keeperId:keeper.id,text:`GOAL! ${attacker.name} ${time}. ${rand(descriptions)}`},true);
+  const assistId=creator.id!==attacker.id&&Math.random()<.83?creator.id:null;
+  if(assistId){match.assistCounts??={};match.assistCounts[assistId]=(match.assistCounts[assistId]||0)+1}
+  const descriptions=assistId
+   ? [`${creator.name} slips a pass into the area and ${attacker.name} finishes beyond ${keeper.name}.`,
+      `${attacker.name} meets ${creator.name}'s cross at the far post and beats ${keeper.name}.`]
+   : [`${attacker.name} drives forward and finds the corner despite ${keeper.name}'s dive.`,
+      `${attacker.name} picks up a loose ball and makes the chance count.`];
+  addMoment({minute:match.minute,type:'goal',team:attackerId,playerId:attacker.id,assistId,onTarget,keeperId:keeper.id,text:`GOAL! ${attacker.name} ${time}. ${rand(descriptions)}`},true);
  }else{
   const descriptions=[`${attacker.name} goes close with a looping header. Saved by ${keeper.name}.`,`${creator.name} finds ${attacker.name} in space, but the shot skims wide.`,`${attacker.name} strikes from the edge of the box. ${keeper.name} gets down to save.`,`${attacker.name} reaches a deep cross and sends the effort over the bar.`];
   addMoment({minute:match.minute,type:'chance',team:attackerId,playerId:attacker.id,onTarget,keeperId:keeper.id,text:`Chance for ${clubName(attackerId)}: ${onTarget?rand([descriptions[0],descriptions[2]]):rand([descriptions[1],descriptions[3]])}`});
@@ -1267,9 +1272,16 @@ function tickMatch(quick){
  {
   const chosen=Math.random()<.5?match.home:match.away;
   const pressure=(teamPower(chosen,'attack')-teamPower(opposition(match,chosen),'defence'))*.003;
-  if(Math.random()<Math.max(.035,.085+pressure))chanceEvent(chosen);
-  else if(Math.random()<.021)cardEvent(chosen);
-  else if(Math.random()<.0025)injuryEvent(chosen);
+  // Keep disciplinary and injury opportunities at their existing rates
+  // while sampling more lower-quality attempts per minute.
+  const shotFrequencyMultiplier=2.35;
+  const previousShotRate=Math.max(.035,.085+pressure);
+  const roll=Math.random();
+  const cardRate=(1-previousShotRate)*.021;
+  const injuryRate=(1-previousShotRate)*(1-.021)*.0025;
+  if(roll<cardRate)cardEvent(chosen);
+  else if(roll<cardRate+injuryRate)injuryEvent(chosen);
+  else if(roll<cardRate+injuryRate+previousShotRate*shotFrequencyMultiplier)chanceEvent(chosen,shotFrequencyMultiplier);
   else if(m%2===0){const other=opposition(match,chosen),event=passageOfPlay({minute:m,team:chosen,opponent:other,players:teamIds(chosen).map(player).filter(Boolean),defenders:teamIds(other).map(player).filter(Boolean),name:clubName});if(event)match.events.push(event);}
   if(match.assistant&&m>=64&&m<90&&m%13===0&&match.subCount<SUBSTITUTION_LIMIT){const options=match.lineup.map((id,i)=>({id,i,score:id?playerFitness(id)+effectivePosition(player(id),slotsFor(career.formation)[i])*.12:999})).filter(x=>x.id&&slotsFor(career.formation)[x.i]!=='GK').sort((a,b)=>a.score-b.score);const target=options.find(x=>match.bench.some(pid=>pid&&positionRatio(player(pid),slotsFor(career.formation)[x.i])>=.75));if(target)assistantSubstitute(target.i,'fresh legs')};
  }
@@ -1465,7 +1477,7 @@ function reportStatistics(r){
 }
 function reportHeadline(r){const best=r.playerOfMatch||r.performances.slice().sort((a,b)=>b.rating-a.rating)[0];return `${r.replayRequired?`<p class="decision-note">Replay arranged: ${fmtDate(r.replayDate)}.</p>`:r.decision&&r.decision!=='full time'?`<p class="decision-note">Decided by ${html(r.decision)}${r.penalties?' · '+r.penalties.home+'–'+r.penalties.away+' on penalties':''}.</p>`:''}<p class="report-highlight">${best?(r.playerOfMatch?'Player of the match: ':'Your standout: ')+html(player(best.id)?.name)+(best.clubId?' ('+html(clubName(best.clubId))+')':'')+' · '+Number(best.rating).toFixed(1):''}${r.home?' · '+Math.round(r.attendance/(r.usableCapacity||myClub().capacity)*100)+'% of available seats filled':''}</p>`}
 function matchOverlay(includeGround=true){
- if(match.phase==='live'&&match.pitch)return '<div class="career-pitch-overlay" role="dialog" aria-modal="true" aria-label="Career pitch match"><iframe data-career-pitch title="Career pitch match" src="match-lab.html?career=1&amp;v=1.194.2"></iframe></div>';
+ if(match.phase==='live'&&match.pitch)return '<div class="career-pitch-overlay" role="dialog" aria-modal="true" aria-label="Career pitch match"><iframe data-career-pitch title="Career pitch match" src="match-lab.html?career=1&amp;v=1.195.0"></iframe></div>';
  const other=opposition(match,career.clubId),home=match.home===career.clubId;
  let body='';
  if(match.phase==='choice')body=`<span class="eyebrow date-pill ${Date.now()<dateFlashUntil?'date-flash':''}">${match.kind==='cup'?cupStage(match):match.friendly?'Pre-season friendly':'Matchday'} / ${fmtDate(career.date)} · ${career.time}</span><h2>${match.neutral?(match.kind==='cup'?cupStage(match)+' · ':'Neutral playoff final · '):match.friendly?'Friendly · ':''}${match.neutral?html(matchVenue().name):home?'Home at '+html(matchVenue().name):'Away at '+html(matchVenue().name)}</h2><div class="scoreline"><span>${html(clubName(match.home))}</span><strong>v</strong><span>${html(clubName(match.away))}</span></div>${!career.matchday?fixtureDayMarkup(match.fixtureDate):''}${matchReadinessBrief()}${isStreamlined()?'':preMatchBrief()}<p>Watch with live decisions, or simulate for a quick result. Choose whether your assistant handles injuries, sending offs and routine substitutions.</p><label class="assistant-choice"><input type="checkbox" data-assistant-choice ${match.assistant?'checked':''}> Delegate in-match decisions to assistant manager</label>${!validLineup()?'<div class="empty-note">Your XI or bench needs an available replacement. Auto pick an available side or review it before kick-off.</div>':''}<div class="modal-actions"><button class="btn primary arrow" data-action="watch-match">Watch match</button>${pitchCommentaryChoice()}<button class="btn" data-action="simulate-match" ${!validLineup()?'disabled':''}>Simulate result</button><button class="btn" data-action="auto-lineup">Auto pick available XI</button><button class="btn ghost" data-action="close-choice">Back to club</button></div>`;
@@ -2250,7 +2262,7 @@ async function openCareerPitch(control=null){
  const label=control?.textContent;
  if(control){control.disabled=true;control.textContent='Opening match…';}
  try{
-  const {createCareerPitch}=await import('./career-pitch.js?v=1.193.0');
+  const {createCareerPitch}=await import('./career-pitch.js?v=1.195.0');
   if(view!=='career'||match!==fixture||!['choice','confirm'].includes(match.phase)||!validLineup())return;
   const rival=opposition(match,career.clubId);
   const ids=[career.clubId,rival],homeSide=ids.indexOf(match.home);
@@ -2303,7 +2315,7 @@ globalThis.clublineCareerPitch={
  },
  async finish(frame,state){
   if(!activePitchFrame(frame)||state.phase!=='ended')return false;
-  const {careerPitchResult}=await import('./career-pitch.js?v=1.193.0');
+  const {careerPitchResult}=await import('./career-pitch.js?v=1.195.0');
   if(!activePitchFrame(frame))return false;
   const fixture=career.schedule.filter(r=>r.date===match.fixtureDate).flatMap(r=>r.fixtures)
    .find(f=>f.home===match.home&&f.away===match.away&&f.competition===match.competition);

@@ -680,13 +680,15 @@ function wideDelivery(s,p,pressure){
 }
 function overTheTop(s,p,pressure){
  if(p.role==='GK')return false;const plan=s.teams[p.team].plan,dir=direction(p.team),flagged=offsidePositions(s,p.team).map(p=>p.id);
+ const recentWin=plan.win==='counter'&&s.transition?.team===p.team&&s.time-s.transition.at<6;
  const candidates=onPitch(s).filter(q=>q.team===p.team&&q.id!==p.id&&['ST','W'].includes(q.role)&&distance(p,q)>22&&distance(p,q)<62&&(q.x-p.x)*dir>16).map(q=>{const aim={x:clamp(q.x+dir*(5+q.offball*.055),5,100),y:clamp(q.y+q.vy*.45,4,64)},space=distance(aim,nearest(s,1-p.team,aim)[0]);return {q,aim,space,score:space+(q.offball+p.decisions)*.035-(flagged.includes(q.id)?p.decisions*.1:0)+random(s)*(100-p.decisions)/30};}).sort((a,b)=>b.score-a.score);
  if(!candidates.length)return false;
  const choice=candidates[0];
  const intent=plan.passing==='direct'?.27:plan.passing==='short'?.012:.05;
  const runIntoSpace=choice.q.vx*dir>1.4&&choice.space>5;
+ const counterOutlet=recentWin&&!flagged.includes(choice.q.id)&&choice.space>6&&runIntoSpace;
  const chance=clamp(intent+(p.decisions+p.anticipation-140)*.0004
-  +(runIntoSpace?.07:0)+(pressure<2.5?.04:0),.008,.45);
+  +(counterOutlet?.15:runIntoSpace?.07:0)+(pressure<2.5?.04:0),.008,.45);
  if(random(s)>chance)return false;deliver(s,p,'long-ball',choice.aim,choice.q,pressure);return true;
 }
 export function dribbleAppetite(p,{pressure,spaceAhead,nearby,safePass}){
