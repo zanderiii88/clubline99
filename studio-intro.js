@@ -26,12 +26,16 @@ function finish(event) {
  app.inert = false;
  if (hadFocus) app.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
  if (event?.type === 'click') unlockAudio();
- else if (!event) startTitleMusic();
+ else if (event?.type !== 'pagehide') startTitleMusic();
 }
 
 intro.hidden = false;
 app.inert = true;
-const endTimer = setTimeout(finish, duration);
+// The fade ends on black. Give CSS the final frame before removing the intro.
+const endTimer = setTimeout(finish, duration + (reducedMotion ? 0 : 350));
+intro.addEventListener('animationend', event => {
+ if (event.animationName === 'studio-blackout') finish(event);
+});
 intro.addEventListener('click', finish, {once:true});
 window.addEventListener('pagehide', finish, {once:true});
 

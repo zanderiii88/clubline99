@@ -32,3 +32,29 @@ export function matchObservation(sim, shown) {
  }
  return null;
 }
+
+// Use observed actions and availability. A quiet first half alone is not poor form.
+export function halfTimePlayerNotes(sim){
+ const notes=[];
+ const active=sim.players.filter(p=>p.team===0&&!p.bench&&!p.subbedOff&&!p.sentOff&&!p.injuredOff);
+ const assessments=active.map(player=>{
+  const actions=sim.events.filter(e=>e.actorId===player.id&&e.team===0);
+  const goals=actions.filter(e=>e.type==='goal'&&!e.ownGoal).length;
+  const assists=sim.events.filter(e=>e.team===0&&e.type==='goal'&&e.assistId===player.id).length;
+  const saves=actions.filter(e=>e.type==='save'&&e.onTarget).length;
+  const wins=actions.filter(e=>e.type==='interception'||e.type==='tackle'&&e.outcome==='controlled').length;
+  const losses=sim.events.filter(e=>e.team===1&&e.opponentId===player.id&&e.type==='tackle'&&e.outcome==='controlled').length;
+  const booked=actions.some(e=>e.type==='card'&&e.colour==='yellow');
+  const score=goals*6+assists*4+saves*2+wins;
+  const praise=goals?goals+(goals===1?' goal':' goals'):assists?assists+(assists===1?' assist':' assists'):
+   saves>=2?saves+' saves':wins>=3?wins+' ball recoveries':'';
+  const concern=booked?'on a yellow':player.energy<65?Math.round(player.energy)+'% energy':
+   losses>=3?losses+' times dispossessed':'';
+  return {name:player.name,praise,score,concern,risk:(booked?8:0)+Math.max(0,65-player.energy)*.2+losses*.5};
+ });
+ const standout=assessments.filter(p=>p.praise).sort((a,b)=>b.score-a.score)[0];
+ const candidate=assessments.filter(p=>p.concern&&(p!==standout||p.concern==='on a yellow')).sort((a,b)=>b.risk-a.risk)[0];
+ if(standout)notes.push('Playing well · '+standout.name+', '+standout.praise+'.');
+ if(candidate)notes.push('Consider a sub · '+candidate.name+', '+candidate.concern+'.');
+ return notes;
+}

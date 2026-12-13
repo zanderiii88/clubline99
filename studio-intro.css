@@ -1,3 +1,4 @@
+body:has(.studio-intro) { background: #000; }
 .studio-intro[hidden] { display: none; }
 
 .studio-intro {
@@ -12,9 +13,19 @@
  height: 100%;
  padding: 0;
  border: 0;
- background: #020603;
+ background: #000;
  cursor: pointer;
- animation: studio-out 3.25s linear both;
+
+}
+
+.studio-intro::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ z-index: 1;
+ pointer-events: none;
+ background: #000;
+ animation: studio-blackout 3.25s linear both;
 }
 
 .studio-ground {
@@ -84,8 +95,13 @@
 }
 
 @keyframes studio-logo-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes studio-out { 0%, 83% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes studio-blackout {
+ 0%, 4% { opacity: 1; }
+ 23%, 78% { opacity: 0; }
+ 94%, 100% { opacity: 1; }
+}
 
 @media (prefers-reduced-motion: reduce) {
- .studio-intro, .studio-ground, .studio-floodlight, .studio-logo { animation: none; }
+ .studio-intro::after { animation: none; opacity: 0; }
+ .studio-ground, .studio-floodlight, .studio-logo { animation: none; }
 }

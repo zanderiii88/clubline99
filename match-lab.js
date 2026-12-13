@@ -4,13 +4,14 @@ import {createSimulation,stepSimulation,matchFlow,startSecondHalf,simulationSnap
 import {registerRealNames,applyRealNames} from './real-names.js?v=1.93.0';
 import {realNamesEnabled} from './preferences.js?v=1.125.0';
 import {normalisePitchContinuity} from './match-control.js?v=1.181.0';
-import {matchObservation} from './match-assistant.js?v=1.193.0';
+import {matchObservation, halfTimePlayerNotes} from './match-assistant.js?v=1.196.4';
 import {isPitchCorner,pitchPenaltyShot,penaltyIncidentText,penaltyReplayMoment} from './match-incidents.js?v=1.193.0';
 import {scottishPlayable} from './scottish-world.js?v=1.89.0';
 const root=document.querySelector('#match-lab'),query=selector=>root.querySelector(selector),svgNS='http://www.w3.org/2000/svg';
 let pauseReason='';
 let editingShape=false,shapeDrag=null;
 let showCareerControls=()=>{}, updateQuickOrders=()=>{};
+let benchCards=null, selectedSub=null, benchDrag=null, suppressBenchClick=false, intervalNoteTime=-1;
 let fullMatch=false,fastForward=false,view='full';
 let lastHighlight='',highlightFrames=[],clip=null,pendingParry=null,lastCorner=null;
 let penaltyUntil=null,penaltyText='';
@@ -79,10 +80,28 @@ if(careerPitch){
  query('.lab-header h1').textContent='Career match';
  query('.lab-header .eyebrow').textContent='Pitch view · Pilot';
  const toolbar=query('.lab-toolbar');
- toolbar.append(query('[data-view-control]'),query('[data-lab="fast-forward"]'));
+ const viewControl=query('[data-view-control]');
+ const speedControl=query('[data-speed-control]');
+ const viewPicker=query('[data-view]');
+ const speedPicker=query('[data-speed]');
+ // The selects already have accessible names. Their own values label them visually.
+ for(const control of [viewControl,speedControl]){
+  for(const child of control.childNodes)if(child.nodeType===Node.TEXT_NODE)child.remove();
+ }
+ viewControl.title=viewPicker.getAttribute('aria-label');
+ speedControl.title=speedPicker.getAttribute('aria-label');
+ toolbar.append(query('[data-lab="fast-forward"]'),viewControl);
  const tactics=query('[data-tactics]');
  tactics.querySelector('summary').textContent='Tactics';
- tactics.append(query('.lab-bench'));
+ const bench=query('.lab-bench');
+ bench.querySelector('summary').textContent='Subs';
+ benchCards=document.createElement('div');
+ benchCards.className='career-bench-cards';
+ const subHint=document.createElement('p');
+ subHint.textContent='Drag a bench player onto a shirt, or tap the two players.';
+ bench.querySelector('[data-sub-count]').after(subHint,benchCards);
+ for(const selector of ['[data-sub-out]','[data-sub-in]'])bench.querySelector(selector).closest('label').hidden=true;
+ for(const selector of ['[data-bench-attributes]','[data-lab="substitute"]'])bench.querySelector(selector).hidden=true;
  tactics.prepend(query('[data-shape-controls]'),query('[data-shape-hint]'));
  tactics.prepend(tactics.querySelector('summary'));
  const quick=query('.lab-adjust-plan:has([data-plan-fields])');
@@ -131,7 +150,7 @@ if(careerPitch){
  controls.className='career-match-controls';
  const panels=document.createElement('div');
  panels.className='career-control-panels';
- const items=[tactics,quick,stats].map(panel=>{
+ const items=[tactics,quick,stats,bench].map(panel=>{
   const button=document.createElement('button');
   button.type='button';
   button.className='btn slim';
@@ -155,12 +174,29 @@ if(careerPitch){
   return {button,panel};
  });
  showCareerControls=panel=>{
+  if(panel!==bench){selectedSub=null;query('.lab-pitch-wrap').classList.remove('choosing-sub');}
+  if(panel===bench){clearClip();if(editingShape)stopShapeEdit();running=false;fastForward=false;accumulator=0;}
   for(const item of items){
    item.panel.hidden=item.panel!==panel;
    item.button.setAttribute('aria-expanded',String(item.panel===panel));
   }
  };
+ controls.append(speedControl);
  toolbar.after(controls,panels);
+ if(sim.pendingInjury)showCareerControls(bench);
+
+ const pitch=query('.lab-pitch-wrap');
+ const fitPitch=()=>{
+  const pageTop=pitch.getBoundingClientRect().top+window.scrollY;
+  const available=Math.floor(document.documentElement.clientHeight-pageTop-3);
+  pitch.style.setProperty('--career-pitch-height',`${available}px`);
+ };
+ const pitchHeaderObserver=new ResizeObserver(fitPitch);
+ for(const element of [query('.lab-header'),query('.lab-score'),query('[data-career-status]'),toolbar,controls,panels,query('[data-intervention]')]){
+  pitchHeaderObserver.observe(element);
+ }
+ window.addEventListener('resize',fitPitch);
+ fitPitch();
 }
 let lastCheckpoint=Date.now(),finishing=false;
 function checkpointCareer(exit=false){
@@ -375,13 +411,109 @@ let benchSignature='';
 function updateBench(){
  const outgoing=sim.players.filter(p=>p.team===0&&!p.bench&&!p.subbedOff&&!p.sentOff),incoming=sim.players.filter(p=>p.team===0&&p.bench&&!p.played&&!p.injuredOff);
  const signature=JSON.stringify([outgoing.map(p=>[p.id,!!p.injuredOff]),incoming.map(p=>p.id),sim.subsUsed,sim.pendingSubs,sim.pendingInjury?.playerId]);
- if(signature!==benchSignature){benchSignature=signature;for(const [selector,players]of [['[data-sub-out]',outgoing],['[data-sub-in]',incoming]]){const control=query(selector),prior=control.value;control.replaceChildren(...players.map(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=`#${p.shirtNumber??p.number} ${p.name} · ${p.role}${p.injuredOff?' · injured':''}`;return option;}));if(players.some(p=>p.id===prior))control.value=prior;}
+ if(signature!==benchSignature){benchSignature=signature;
+  if(benchCards){
+   benchCards.replaceChildren(...incoming.map(p=>{
+    const card=document.createElement('button');
+    card.type='button';card.className='btn slim career-sub-card';card.dataset.benchPlayer=p.id;
+    card.textContent='#'+(p.shirtNumber??p.number)+' '+p.name+' · '+(p.naturalRole??p.role);
+    return card;
+   }));
+   const hurt=outgoing.find(p=>p.id===sim.pendingInjury?.playerId);
+   if(hurt){
+    const target=document.createElement('button');
+    target.type='button';target.className='btn slim';target.dataset.injuredSub=hurt.id;
+    target.textContent='Replace '+hurt.name+' (injured)';
+    benchCards.append(target);
+   }
+  }for(const [selector,players]of [['[data-sub-out]',outgoing],['[data-sub-in]',incoming]]){const control=query(selector),prior=control.value;control.replaceChildren(...players.map(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=`#${p.shirtNumber??p.number} ${p.name} · ${p.role}${p.injuredOff?' · injured':''}`;return option;}));if(players.some(p=>p.id===prior))control.value=prior;}
   if(sim.pendingInjury?.team===0){query('[data-sub-out]').value=sim.pendingInjury.playerId;const match=suggestedReplacement(sim,sim.pendingInjury.playerId);if(match)query('[data-sub-in]').value=match.id;query('.lab-bench').open=true;}
  }
  const queued=(sim.pendingSubs||[]).filter(q=>q.team===0).length;query('[data-sub-count]').textContent=`${sim.subsUsed?.[0]||0}/3 substitutions used${queued?`; ${queued} queued`:''}. ${careerPitch?'':' Five named substitutes.'}`;
  query('[data-lab="substitute"]').disabled=!outgoing.length||!incoming.length||(sim.subsUsed?.[0]||0)+queued>=3||sim.phase==='ended';query('[data-lab="cancel-subs"]').hidden=!queued;query('[data-lab="continue-injury"]').hidden=!sim.pendingInjury;
+ if(benchCards){
+  const pending=sim.pendingSubs||[];
+  const available=(sim.subsUsed?.[0]||0)+queued<3&&sim.phase!=='ended';
+  for(const card of benchCards.querySelectorAll('[data-bench-player]')){
+   card.disabled=!available||pending.some(move=>move.incomingId===card.dataset.benchPlayer)||!outgoing.length;
+   card.setAttribute('aria-pressed',String(selectedSub===card.dataset.benchPlayer));
+  }
+  const injured=benchCards.querySelector('[data-injured-sub]');
+  if(injured)injured.disabled=!selectedSub;
+ }
  const p=sim.players.find(p=>p.id===query('[data-sub-in]').value);query('[data-bench-attributes]').textContent=p?`${p.name}: passing ${Math.round(p.pass)}, technique ${Math.round(p.technique)}, stamina ${Math.round(p.stamina)}, energy ${Math.round(p.energy)}%.`:'';
 }
+function selectSub(id){
+ selectedSub=id;
+ query('.lab-pitch-wrap').classList.toggle('choosing-sub',!!id);
+ updateBench();
+}
+function useSub(outgoingId,incomingId){
+ const result=requestSubstitution(sim,0,outgoingId,incomingId);
+ query('[data-sub-feedback]').textContent=result.ok
+  ?(result.queued?'Change queued for the next stoppage.':'Substitution made.')
+  :result.reason;
+ if(result.ok){
+  if(sim.phase!=='half-time'&&!sim.pendingInjury)pauseReason='';
+  previous=simulationSnapshot(sim);
+  if(careerPitch){selectSub(null);checkpointCareer();}
+ }
+ paint(1);
+}
+function pitchSubTarget(target){
+ const id=target?.closest('[data-player-id]')?.dataset.playerId;
+ return onPitch(sim).some(p=>p.id===id&&p.team===0)?id:target?.closest('[data-injured-sub]')?.dataset.injuredSub;
+}
+function benchDropTarget(event){
+ const hit=document.elementFromPoint(event.clientX,event.clientY);
+ const exact=pitchSubTarget(hit);
+ if(exact)return hit.closest('[data-player-id],[data-injured-sub]');
+ if(!hit?.closest('[data-pitch]'))return null;
+ let nearest=null, closest=24;
+ for(const player of onPitch(sim)){
+  if(player.team!==0)continue;
+  const shirt=nodes.get(player.id);
+  const rect=shirt.getBoundingClientRect();
+  if(!rect.width)continue;
+  const distance=Math.hypot(event.clientX-rect.x-rect.width/2,event.clientY-rect.y-rect.height/2);
+  if(distance<closest){nearest=shirt;closest=distance;}
+ }
+ return nearest;
+}
+function finishBenchDrag(event,drop){
+ if(!benchDrag||benchDrag.pointer!==event.pointerId)return;
+ const drag=benchDrag;
+ benchDrag=null;
+ drag.card.classList.remove('is-dragging');
+ drag.target?.classList.remove('is-sub-target');
+ if(!drag.moved)return;
+ suppressBenchClick=true;
+ setTimeout(()=>{suppressBenchClick=false;},0);
+ if(!drop)return;
+ const target=pitchSubTarget(benchDropTarget(event));
+ if(target)useSub(target,drag.card.dataset.benchPlayer);
+ else selectSub(drag.card.dataset.benchPlayer);
+}
+root.addEventListener('pointerdown',event=>{
+ const card=event.target.closest('[data-bench-player]:not(:disabled)');
+ if(!card||benchDrag||event.button!==0)return;
+ benchDrag={card,pointer:event.pointerId,x:event.clientX,y:event.clientY,moved:false,target:null};
+ card.setPointerCapture(event.pointerId);
+});
+root.addEventListener('pointermove',event=>{
+ if(!benchDrag||benchDrag.pointer!==event.pointerId)return;
+ const drag=benchDrag;
+ if(!drag.moved&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<7)return;
+ drag.moved=true;
+ drag.card.classList.add('is-dragging');
+ drag.target?.classList.remove('is-sub-target');
+ drag.target=benchDropTarget(event);
+ drag.target?.classList.add('is-sub-target');
+});
+root.addEventListener('pointerup',event=>finishBenchDrag(event,true));
+root.addEventListener('pointercancel',event=>finishBenchDrag(event,false));
+root.addEventListener('lostpointercapture',event=>finishBenchDrag(event,false));
+
 function stopShapeEdit(){
  editingShape=false;
  if(shapeDrag)delete nodes.get(shapeDrag.id).dataset.dragging;
@@ -543,12 +675,26 @@ function paint(alpha=1){
  query('[data-shots]').textContent=sim.stats.map(s=>s.shots).join(' – ');query('[data-passes]').textContent=sim.stats.map(s=>s.completed).join(' – ');for(const [selector,key]of Object.entries({'[data-shots-on-target]':'shotsOnTarget','[data-injuries]':'injuries','[data-subs]':'substitutions','[data-fouls]':'fouls','[data-penalties]':'penalties','[data-yellows]':'yellows','[data-reds]':'reds','[data-knocks]':'knocks','[data-recycles]':'recycles','[data-switches]':'switches','[data-saves]':'saves','[data-parries]':'parries','[data-blocks]':'blocks','[data-long-balls]':'longBalls','[data-crosses]':'crosses','[data-cutbacks]':'cutbacks','[data-errant-passes]':'errantPasses','[data-aerials]':'aerials','[data-clearances]':'clearances'}))query(selector).textContent=sim.stats.map(st=>st[key]||0).join(' – ');query('[data-offsides]').textContent=sim.stats.map(s=>s.offsides||0).join(' – ');query('[data-corners]').textContent=sim.stats.map(s=>s.corners||0).join(' – ');query('[data-miscontrols]').textContent=sim.stats.map(s=>s.miscontrols||0).join(' – ');query('[data-long-kicks]').textContent=sim.stats.map(s=>s.longKicks||0).join(' – ');query('[data-carries]').textContent=sim.stats.map(s=>s.carries).join(' – ');
  const carrier=sim.players.find(p=>p.id===sim.ball.owner);query('[data-build-summary]').textContent=carrier?`#${carrier.shirtNumber??carrier.number} ${carrier.name}: ${assessBuildUp(sim,carrier).reason.toLowerCase()}.`:sim.flight?'Ball in flight; support and cover are moving.':'Both sides can collect the loose ball.';
  const taker=penaltyReady()?onPitch(sim).find(p=>p.id===sim.restartTaker):null;
+ const notice=query('[data-intervention]');
+ if(careerPitch&&sim.phase==='half-time'&&!sim.pendingInjury){
+  if(intervalNoteTime!==sim.time){
+   intervalNoteTime=sim.time;
+   notice.replaceChildren(...halfTimePlayerNotes(sim).map(text=>{
+    const line=document.createElement('p');line.textContent=text;return line;
+   }));
+  }
+  notice.hidden=!notice.childElementCount;
+  notice.classList.add('half-time-briefing');
+ }else{
+ intervalNoteTime=-1;
+ notice.classList.remove('half-time-briefing');
  if(sim.pendingInjury)pauseReason=sim.events.findLast(e=>e.type==='injury')?.text||'An injury needs a decision.';
  const intervention=sim.pendingInjury?`${pauseReason} Choose a replacement below or continue short-handed.`:
   taker&&!watchingPenalty()?`Penalty for ${sim.teams[taker.team].name}. ${taker.name} will take it.`:
   pauseReason?`${pauseReason} ${sim.phase==='half-time'?'Use Start second half when ready.':'Adjust your plan or press Play to continue.'}`:'';
  query('[data-intervention]').hidden=!intervention;
  query('[data-intervention]').textContent=intervention;
+ }
  if(watchingPenalty()||taker){
   if(!['ended','half-time'].includes(sim.phase))query('[data-play-state]').textContent=running?'Penalty':'Penalty · Paused';
   if(watchingPenalty()&&penaltyText)query('[data-current]').textContent=penaltyText;
@@ -607,10 +753,8 @@ function advance(visual=true){
  }
  if(sim.phase==='ended'){running=false;fastForward=false;}
  if(careerPitch&&interrupted){
-  if(sim.phase==='half-time'||sim.pendingInjury){
-   showCareerControls(query('[data-tactics]'));
-   query('.lab-bench').open=true;
-  }
+  if(sim.pendingInjury)showCareerControls(query('.lab-bench'));
+  else if(sim.phase==='half-time')showCareerControls(null);
   checkpointCareer();
  }else if(careerPitch&&sim.phase==='ended')checkpointCareer();
  return interrupted;
@@ -685,6 +829,13 @@ function inspectPlayer(id){
  const p=sim.players.find(p=>p.id===id);if(!p)return;inspected=id;const panel=query('.lab-player-instructions');panel.hidden=false;panel.open=true;query('[data-selected-player]').textContent=`${sim.teams[p.team].name} · #${p.shirtNumber??p.number} ${p.name}`;query('[data-player-attributes]').textContent=`${p.role==='GK'?`Handling ${Math.round(p.handling)} · Reflexes ${Math.round(p.reflexes)} · Distribution ${Math.round(p.pass)}`:`Passing ${Math.round(p.pass)} · Finishing ${Math.round(p.finish)} · Dribbling ${Math.round(p.dribbling)} · Heading ${Math.round(p.heading)} · Pace ${Math.round(Math.max(0,Math.min(100,(p.pace-3)*25)))} · Acceleration ${Math.round(p.acceleration)} · Agility ${Math.round(p.agility)}`}  · Off-ball ${Math.round(p.offball)} · Decisions ${Math.round(p.decisions)} · Discipline ${Math.round(p.discipline)} · Teamwork ${Math.round(p.teamwork)}`;const control=query('[data-instruction]');control.disabled=p.team!==0;control.value=p.instruction;for(const option of control.options)option.disabled=p.role==='GK'&&!['hold','auto'].includes(option.value);paint(1);
 }
 root.addEventListener('click',event=>{
+ const card=event.target.closest('[data-bench-player]:not(:disabled)');
+ if(card){
+  if(!suppressBenchClick)selectSub(selectedSub===card.dataset.benchPlayer?null:card.dataset.benchPlayer);
+  return;
+ }
+ const target=selectedSub&&pitchSubTarget(event.target);
+ if(target){useSub(target,selectedSub);return;}
  const person=event.target.closest('[data-player-id]');if(person){if(!editingShape)inspectPlayer(person.dataset.playerId);return;}
  const action=event.target.closest('[data-lab]')?.dataset.lab;if(!action)return;
  if(careerPitch&&['full-match','replay','mismatch','even','new','club-ratings'].includes(action))return;
@@ -741,7 +892,7 @@ root.addEventListener('click',event=>{
  if(['pause','step','skip-setup','fast-forward'].includes(action)&&editingShape)stopShapeEdit();
  if(action==='club-ratings'){void toggleClubRatings();return;}
  if(sim.pendingInjury&&['pause','step','skip-setup'].includes(action))return;
- if(action==='substitute'){const result=requestSubstitution(sim,0,query('[data-sub-out]').value,query('[data-sub-in]').value);query('[data-sub-feedback]').textContent=result.ok?(result.queued?'Change queued for the next stoppage.':'Substitution made.') : result.reason;if(!sim.pendingInjury)pauseReason='';previous=simulationSnapshot(sim);}
+ if(action==='substitute'){useSub(query('[data-sub-out]').value,query('[data-sub-in]').value);return;}
  if(action==='cancel-subs'){cancelQueuedSubstitutions(sim,0);query('[data-sub-feedback]').textContent='Queued changes cancelled.';}
  if(action==='continue-injury'){continueAfterInjury(sim);pauseReason='';previous=simulationSnapshot(sim);query('[data-sub-feedback]').textContent='Continuing short-handed.';}
  if(action==='full-match'){
@@ -806,7 +957,10 @@ root.addEventListener('keydown',event=>{
   if(moved)checkpointCareer();
   paint(1);
  }else if(event.target.matches('[data-player-id]')&&['Enter',' '].includes(event.key)){
-  event.preventDefault();inspectPlayer(event.target.dataset.playerId);
+  event.preventDefault();
+  const target=selectedSub&&pitchSubTarget(event.target);
+  if(target)useSub(target,selectedSub);
+  else inspectPlayer(event.target.dataset.playerId);
  }
 });
 root.addEventListener('change',event=>{
