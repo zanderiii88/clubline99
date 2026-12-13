@@ -90,6 +90,18 @@ export function worldTransferDay(c, league) {
  const clubs = new Map(league.clubs.map(club => [club.id,club]));
  const standings = new Map(league.clubs.map(club => [club.id,prestige(c,club)]));
  const inSeason = new Set((c.schedule || []).flatMap(round => round.fixtures.flatMap(f => [f.home,f.away])));
+ // League clubs recruit throughout their campaign. Cup-only opponents need
+ // a remaining competitive fixture to offer a new signing playing time.
+ const activeBuyers = new Set();
+ for (const round of c.schedule || []) {
+  for (const fixture of round.fixtures) {
+   if (fixture.friendly) continue;
+   if (fixture.kind === 'league' || (round.date >= c.date && fixture.homeGoals === null)) {
+    activeBuyers.add(fixture.home);
+    activeBuyers.add(fixture.away);
+   }
+  }
+ }
  const pools = new Map();
  for (const p of league.players) {
   const state = c.players[p.id], id = owner(c,p);
@@ -107,7 +119,7 @@ export function worldTransferDay(c, league) {
    !c.loans?.[p.id] && !future.has(p.id) && !moved.has(p.id) &&
    (p.freeAgent || (pools.get(from)?.length || 0) > 18);
  });
- const buyers = league.clubs.filter(club => club.id !== c.clubId && pools.has(club.id))
+ const buyers = league.clubs.filter(club => club.id !== c.clubId && activeBuyers.has(club.id) && pools.has(club.id))
   .map(club => ({club, order:hash(club.id+':buyer:'+c.date)})).sort((a,b) => a.order-b.order);
  const traded = new Set();
  let completed = 0;

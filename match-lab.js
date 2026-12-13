@@ -323,7 +323,13 @@ function showHighlight(event, outcome=event){
   frames[frames.length-1]={...lastInPlay,time:sim.time,score:[...sim.score],
    ball:{...lastInPlay.ball,...endpoint,z:0}};
  }
- clip={frames,cursor:0,event,audioPlayed:false};
+ let celebration = null;
+ if (event.type === 'goal' && !reduced) {
+  const players = frames.at(-1).players;
+  const scorer = players.find(p => p.id === event.actorId && p.team === event.team);
+  if (scorer) celebration = {x:scorer.x, y:scorer.y, scorerId:scorer.id};
+ }
+ clip={frames,cursor:0,event,audioPlayed:false,celebration};
 }
 function consumeEvents(){
  const events=sim.events.slice(eventCursor);
@@ -486,6 +492,16 @@ function paint(alpha=1){
     node.querySelector('.lab-shape-name').textContent=`${name} · ${Math.round(live.energy)}%`;
    }
    const position=editingShape&&p.onField?(shapeDrag?.id===p.id&&shapeDrag.point||formationPosition(sim,live)):{x,y};
+   if (clip?.celebration && clip.cursor >= clip.frames.length-1 && p.onField &&
+       p.team === clip.event.team && p.role !== 'GK' && p.id !== clip.celebration.scorerId) {
+    const seconds = (clip.cursor - clip.frames.length + 1) * STEP / 1.5;
+    const angle = p.number * 2.4;
+    const dx = clip.celebration.x + 1.8*Math.cos(angle) - x;
+    const dy = clip.celebration.y + 1.8*Math.sin(angle) - y;
+    const fraction = Math.min(1, 5*seconds / Math.max(.01, Math.hypot(dx,dy)));
+    position.x = Math.max(0,Math.min(105,x + dx*fraction));
+    position.y = Math.max(0,Math.min(68,y + dy*fraction));
+   }
    node.setAttribute('transform',`translate(${position.y*10} ${(105-position.x)*10})${live?.team===0?' scale(1.35)':''}`);
   }
   const height=now.ball.z||0;query('[data-ball]').setAttribute('r',String(9+Math.min(height,16)*.45));
@@ -625,7 +641,7 @@ function frame(timestamp){
     const {type,id,team}=clip.event;
     if(sound&&['goal','save'].includes(type))ambience?.react({type,key:`${runGeneration}:${sim.seed}:${id}`,gain:type==='save'?.14:team===0?.5:.25});
    }
-   if(clip.cursor>=clip.frames.length+6){clearClip();previous=simulationSnapshot(sim);}
+   if(clip.cursor>=clip.frames.length+(clip.celebration ? 45 : 6)){clearClip();previous=simulationSnapshot(sim);}
    paint(1);
   }else if(running&&scanning()){
    accumulator=Math.min(40,accumulator+elapsed*100);

@@ -1195,3 +1195,5 @@ club-screen-awake small:not(:empty) { display:block; }
  padding: 0 0 .4rem;
  overflow-wrap: anywhere;
 }
+
+.score-event-team .goal-detail{display:block;letter-spacing:normal;text-transform:none;line-height:1.35;margin-top:2px}
