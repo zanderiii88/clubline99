@@ -1,5 +1,5 @@
-import {judgeChallenge} from './lab-rules.js?v=1.165.0';
-import {makePlan,PRESETS,PLAN_OPTIONS,INSTRUCTIONS,applyProfile,applyStrength,setRatedClubs,labLineup,applyLabLineups,labShape,labAnchor,labRole} from './lab-tactics.js?v=1.169.0';
+import {judgeChallenge} from './lab-rules.js?v=1.202.0';
+import {makePlan,PRESETS,PLAN_OPTIONS,INSTRUCTIONS,applyProfile,applyStrength,setRatedClubs,labLineup,applyLabLineups,labShape,labAnchor,labRole} from './lab-tactics.js?v=1.202.0';
 // Experimental, deterministic spatial football model. No DOM, audio or career storage.
 export const STEP=.1;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -235,7 +235,7 @@ function takeRestart(s){
 function offsideContact(s,p){
  const phase=s.offsidePhase,offender=phase?.team===p.team&&phase.candidates.find(q=>q.id===p.id);if(!offender)return false;
  s.stats[p.team].offsides=(s.stats[p.team].offsides||0)+1;
- emit(s,'offside',p.team,p.id,`The flag is up! ${p.name} is given offside.`,{releasePosition:offender,passEvent:phase.passEvent});
+ emit(s,'offside',p.team,p.id,`${offender.margin<.6?'A close flag!':'The flag is up!'} ${p.name} is given offside.`,{releasePosition:offender,contact:{x:p.x,y:p.y},passEvent:phase.passEvent});
  restart(s,1-p.team,'indirect',offender);return true;
 }
 // Return the first line crossed by this step, even at a pitch corner.
@@ -434,8 +434,15 @@ export function assessFlank(s,team){
 }
 function trackingTargets(s,team,pressers){
  if(s.possession===team)return new Map();const result=new Map(),available=onPitch(s).filter(p=>p.team===team&&['CB','FB'].includes(p.role)&&p.instruction!=='hold'&&!pressers.includes(p.id));
+ // Hold a common line while the ball is in front. Once the pass goes,
+ // defenders turn and chase instead of stepping up against a released runner.
+ const press=s.teams[team].plan.press,depth=homeSpace(s.ball,team);
+ const line=clamp(depth*.59+(press==='high'?5:press==='deep'?-7:0),10,45);
+ const settled=s.ball.owner!=null&&depth>24&&(!s.transition||s.time-s.transition.at>2);
  const runners=onPitch(s).filter(p=>p.team!==team&&['ST','W'].includes(p.role)&&homeSpace(p,team)<65).sort((a,b)=>Math.round((homeSpace(a,team)-homeSpace(b,team))*1e7)||a.number-b.number);
- for(const runner of runners){const choices=available.filter(p=>!result.has(p.id)&&distance(p,runner)<22).sort((a,b)=>Math.round(((distance(a,runner)-a.positioning*.035)-(distance(b,runner)-b.positioning*.035))*1e7)||a.number-b.number);const p=choices[0];if(!p)continue;result.set(p.id,{x:homeSpace(runner,team)-2-(100-p.positioning)*.015,y:runner.y+(34-runner.y)*.08});if(result.size===2)break;}
+ for(const runner of runners){const choices=available.filter(p=>!result.has(p.id)&&distance(p,runner)<22).sort((a,b)=>Math.round(((distance(a,runner)-a.positioning*.035)-(distance(b,runner)-b.positioning*.035))*1e7)||a.number-b.number);const p=choices[0];if(!p)continue;const mark=homeSpace(runner,team)-2-(100-p.positioning)*.015;
+  const hold=settled&&homeSpace(runner,team)>14&&p.positioning>=55;
+  result.set(p.id,{x:hold?Math.max(mark,line-(100-p.positioning)*.045):mark,y:runner.y+(34-runner.y)*.08});if(result.size===2)break;}
  return result;
 }
 // Cover the angle between ball and posts; do not follow the ball's full lateral offset.
@@ -479,7 +486,7 @@ export function keeperSaveChance(p,f,contactDistance){
  const reflexes=p.reflexes??70,reaction=.16+(100-reflexes)*.003;
  const reach=f.delivery==='penalty'?.8+reflexes*.009:1.5+reflexes*.017;
  const stretch=clamp(contactDistance/reach,0,1),late=clamp((reaction+.2-f.age)/.2,0,1);
- const stretchCost=f.delivery==='penalty'?.12:.27;
+ const stretchCost=f.delivery==='penalty'?.12:.34;
  return clamp(.975+reflexes*.0002-stretch*stretch*(stretchCost+(100-reflexes)*.001)
   -late*(.04+(100-reflexes)*.0006),.6,.995);
 }
@@ -577,7 +584,10 @@ function movePlayers(s){
   }
   if(ours&&p.id!==recoverers[p.team]&&p.id!==owner?.id&&p.role!=='GK'&&s.flight?.receiverId!==p.id&&!going&&instruction!=='hold'){
    const line=onPitch(s).filter(q=>q.team!==p.team).map(q=>homeSpace(q,p.team)).sort((a,b)=>b-a)[1]??105;
-   tx=Math.min(tx,Math.max(52,localBall,line)-.7+(100-p.offball)/35*(p.roam-.3));
+   // Runners judge a moving defensive line at their next decision.
+   const breaking=owner&&['ST','W'].includes(p.role)&&localBall>34&&localBall<line&&line<96&&intent!=='Offer a passing angle';
+   const timing=breaking?clamp((100-p.offball)*.052*(.55+p.roam)+Math.max(0,p.vx*dir)*.15,0,2.65):0;
+   tx=Math.min(tx,Math.max(52,localBall,line)-.7+(100-p.offball)/35*(p.roam-.3)+timing);
   }
   if(!block&&!intercept&&!ours&&p.role!=='GK'&&!['Counterpress','Close the carrier','Cover the press','Collect loose ball'].includes(intent))tx+=(p.roam-.5)*(100-p.positioning)*.1;
   // Teammates avoid choosing the same patch; targets change at decision intervals.
@@ -646,7 +656,7 @@ function deliver(s,p,kind,aim,q,pressure,style,context={}){
 // Crosses need an onside runner who can reach the delivery as it drops.
 export function wideDeliveryOptions(s,p,cutback=false){
  const opponents=onPitch(s).filter(q=>q.team!==p.team);
- const flagged=new Set(offsidePositions(s,p.team).map(q=>q.id));
+ const flagged=new Set(offsidePositions(s,p.team).filter(q=>q.margin>.25+(100-p.decisions)*.025).map(q=>q.id));
  const local=homeSpace(p,p.team),dir=direction(p.team);
  return onPitch(s).filter(q=>q.team===p.team&&q.id!==p.id&&q.role!=='GK'&&!flagged.has(q.id)
   &&homeSpace(q,p.team)>70&&Math.abs(q.y-34)<20&&(!cutback||homeSpace(q,p.team)<local-3))
@@ -670,7 +680,9 @@ function wideDelivery(s,p,pressure){
  const cutbacks=byline?wideDeliveryOptions(s,p,true):[];
  const cutback=cutbacks.length>0&&random(s)<.65;
  const candidates=cutback?cutbacks:wideDeliveryOptions(s,p);
- if(!candidates.length||random(s)>(plan.width==='wide'?.78:.6))return false;
+ // An early cross needs time or a clear target. A crowded winger can recycle.
+ const intent=(plan.width==='wide'?.69:.48)*(local<80?.72:1)*(pressure<1.7?.75:1);
+ if(!candidates.length||random(s)>intent)return false;
  for(const choice of candidates)choice.score+=random(s)*(100-p.decisions)/25;
  candidates.sort((a,b)=>Math.round((b.score-a.score)*1e8)||a.q.number-b.q.number);
  const {q,aim}=candidates[0];
@@ -736,15 +748,17 @@ export function assessOpenPlayShot(s,p,opponents){
  // the close-range bonus applies. Angle, traffic and pressure still matter.
  const edgeLook=clamp((range-11)/5,0,1)*clamp((26-range)/8,0,1);
  const room=clamp((pressure-2)/3,0,1);
- const chance=.67*openingFactor**1.4*distanceFactor*laneFactor*pressureFactor*(.36+.64*cleanLook)
-  +.34*edgeLook*openingFactor**2*laneFactor**2*room;
+ // A hurried snapshot through traffic is a viable, but less accurate, option.
+ const snapshot=clamp((26-range)/9,0,1)*openingFactor*(1-laneFactor)*(.045+p.finish*.001);
+ const chance=snapshot+.79*openingFactor**1.4*distanceFactor*laneFactor*pressureFactor*(.36+.64*cleanLook)
+  +.48*edgeLook*openingFactor**1.5*laneFactor*room;
  return {preferred,depth,range,opening,pressure,chance};
 }
 export function openPlayShotAim(s,p,errorRoll,look=assessOpenPlayShot(s,p,onPitch(s).filter(q=>q.team!==p.team))){
  const dir=direction(p.team),goal=goalX(p.team);
  const quality=p.finish*.75+p.composure*.25;
  const pressureStress=Math.max(0,4-look.pressure)/4;
- const spread=1.05+look.range*.062+Math.max(0,look.range-12)*.16+(100-quality)*.075
+ const spread=1.16+look.range*.09+Math.max(0,2-look.preferred.clearance)*.55+Math.max(0,look.range-12)*.21+(100-quality)*.089
   +pressureStress*(1.2+(100-p.composure)*.025)+(100-p.energy)*.018;
  const aim=34+(look.preferred.y-34)*clamp(.55+quality*.006,.6,1);
  const crossing=aim+(errorRoll-.5)*2*spread*dir;
@@ -758,7 +772,7 @@ export function throughBallOption(s,passer){
  const opponents=onPitch(s).filter(q=>q.team!==passer.team);
  const backs=opponents.filter(q=>q.role!=='GK');
  const line=opponents.map(q=>homeSpace(q,passer.team)).sort((a,b)=>b-a)[1]??105;
- const flagged=new Set(offsidePositions(s,passer.team).map(q=>q.id));
+ const flagged=new Set(offsidePositions(s,passer.team).filter(q=>q.margin>.35+(100-passer.decisions)*.035).map(q=>q.id));
  const options=[];
  if(homeSpace(passer,passer.team)<37)return null;
  for(const runner of onPitch(s)){
@@ -767,14 +781,14 @@ export function throughBallOption(s,passer){
   const distanceToRunner=distance(passer,runner);
   const runnerDepth=homeSpace(runner,passer.team);
   if(distanceToRunner<9||distanceToRunner>35||runnerDepth<line-8)continue;
-  const advance=clamp(distanceToRunner*.24,4,8);
+  const advance=clamp(distanceToRunner*.22,3.5,7);
   const depth=Math.min(101,runnerDepth+advance);
   if(depth<line+1||depth<homeSpace(passer,passer.team)+6)continue;
   const target={x:dir===1?depth:105-depth,y:clamp(runner.y+runner.vy*.55,3,65)};
   const lane=Math.min(...backs.map(q=>segmentDistance(q,s.ball,target)));
   const room=Math.min(...opponents.map(q=>distance(q,target)));
   const reach=runner.pace*(distance(s.ball,target)/15+.45);
-  if(lane<2||room<4||distance(runner,target)>reach)continue;
+  if(lane<1.35||room<2.8||distance(runner,target)>reach)continue;
   options.push({runner,target,score:room+Math.min(5,lane)*.5+runner.offball*.04});
  }
  options.sort((a,b)=>Math.round((b.score-a.score)*1e8)||a.runner.number-b.runner.number);
@@ -876,7 +890,7 @@ function chooseAction(s,p){
  }
  if(p.role!=='GK'){
   const through=throughBallOption(s,p);
-  if(through&&random(s)<clamp(.10+(p.decisions+p.pass-125)*.003,.05,.33)){
+  if(through&&random(s)<clamp(.16+(p.decisions+p.pass-125)*.003,.06,.38)){
    playThroughBall(s,p,through,pressure);
    return;
   }
@@ -939,11 +953,27 @@ function aerialContact(s,f,from,to){
  if(f.kind==='shot'||!f.loft||f.age/f.duration<.65||(s.ball.z||0)>2.7||(s.ball.z||0)<.3)return false;
  const contenders=onPitch(s).filter(p=>p.id!==f.actorId&&!f.contacted.includes(p.id)&&segmentDistance(p,from,to)<(p.role==='GK'?2.4:1.65));if(!contenders.length)return false;
  const rank=contenders.map(p=>({p,value:(p.role==='GK'?(p.handling??70):p.heading??p.technique)*.4+p.anticipation*.25+(p.strength??70)*.2-distance(p,to)*10+random(s)*24})).sort((a,b)=>b.value-a.value);const p=rank[0].p;
+ // An attacker can contest a header without winning it.
+ if(p.team!==f.team&&s.offsidePhase?.candidates?.length){
+  const contest=contenders.find(q=>q.team===f.team&&distance(q,p)<1.5&&s.offsidePhase.candidates.some(o=>o.id===q.id));
+  if(contest&&offsideContact(s,contest))return true;
+ }
  if(offsideContact(s,p))return true;s.stats[p.team].aerials=(s.stats[p.team].aerials||0)+1;
  emit(s,'aerial',p.team,p.id,p.role==='GK'?`${p.name} comes to claim the high ball.`:`${p.name} wins the ball in the air.`,{opponentId:rank.find(q=>q.p.team!==p.team)?.p.id||null,deliveryEvent:f.passEvent});
  if(p.role==='GK'){own(s,p,.8,f);if(p.team===f.team&&f.kind!=='clearance')s.stats[p.team].completed++;return true;}
  if(p.team!==f.team){
   const pressure=distance(p,nearest(s,1-p.team,p)[0]);
+  // Under pressure, a defender facing his own goal may head a cross behind.
+  const depth=homeSpace(p,p.team);
+  if(f.kind==='cross'&&depth<13&&pressure<3.8&&random(s)<clamp(.18+(100-(p.heading??p.technique))*.005+(3.8-pressure)*.07,.15,.62)){
+   const side=p.y<34?-1:1;
+   const point=contactPoint(p,from,to),dx=homeSpace(point,p.team)+1;
+   const dy=side*(6+random(s)*6)-(point.y-34);
+   const t=Math.hypot(dx,dy)/14;
+   const touch=emit(s,'clearance',p.team,p.id,`${p.name} stretches to head it past the post.`,{deliveryEvent:f.passEvent});
+   setRebound(s,p,point,-direction(p.team)*dx/t,dy/t,t,touch,'headed-clearance');
+   return true;
+  }
   if(pressure>4&&(p.technique+p.decisions)/2>=65){
    own(s,p);
    p.controlUntil=s.time+.45+(100-p.technique)/100;
@@ -1015,9 +1045,17 @@ function deflect(s,f,p,from,to){
  const point=contactPoint(p,from,to);
  const incoming=Math.atan2(f.vy,f.vx);
  const turn=(random(s)-.5)*3.8;
- const speed=6+random(s)*7;
+ const speed=7+random(s)*8;
  const event=emit(s,'block',p.team,p.id,`${p.name} blocks the shot.`,{opponentId:f.actorId,shotId:f.passEvent,dangerous:f.dangerous});
  const vx=Math.cos(incoming+turn)*speed,vy=Math.sin(incoming+turn)*speed;
+ // A defender stretching across the shooter can nick the ball past a post.
+ if(homeSpace(point,p.team)<12&&segmentDistance(p,from,to)>.38){
+  const side=point.y===34?Math.sign(f.vy)||1:Math.sign(point.y-34);
+  const dx=Math.max(1,homeSpace(point,p.team)),dy=side*(5+random(s)*4)-(point.y-34);
+  const t=Math.hypot(dx,dy)/speed;
+  setRebound(s,p,point,-direction(p.team)*dx/t,dy/t,Math.min(1.25,t+.12),event,'block');
+  return;
+ }
  const behindGoal=wouldReachOwnMouth(p.team,point,vx,vy,.8);
  // A planted block in front of the goal generally sends the ball back into play.
  setRebound(s,p,point,behindGoal?direction(p.team)*Math.abs(vx)*.6:vx,vy,.8,event,'block');
@@ -1033,8 +1071,8 @@ function glanceWideDelivery(s,f,p,point,reach){
  const side=point.y<34?-1:1;
  const fromInside=(p.y-point.y)*side<-.15;
  const outward=fromInside||crossing;
- const nearByline=crossing&&fromInside&&homeSpace(point,p.team)<6;
- const vx=nearByline?-direction(p.team)*(7+4*reach):f.vx*.36;
+ const nearByline=crossing&&homeSpace(point,p.team)<11&&(fromInside||reach>.9);
+ const vx=nearByline?-direction(p.team)*(9+5*reach):f.vx*.36;
  const vy=nearByline?side*reach:outward?side*(5+4*reach):f.vy*.55;
  const origin=crossing?'cross-block':'pass-deflection';
  const event=emit(s,origin,p.team,p.id,crossing?`${p.name} blocks the wide delivery.`:
@@ -1079,14 +1117,16 @@ function advanceFlight(s){
      s.stats[f.team].shotsOnTarget=(s.stats[f.team].shotsOnTarget||0)+1;
      s.stats[p.team].saves++;
     }
-    const hold=clamp(.35+(p.handling??70)*.006-contactDistance*.12,.15,.94);
+    const hold=clamp(.35+(p.handling??70)*.006-contactDistance*.16,.12,.94);
     if(random(s)<hold){own(s,p);emit(s,'save',p.team,p.id,onTarget?`${stretched?'Great save! ':''}${p.name} saves and gathers.`:`${p.name} gathers the ball near the post.`,{opponentId:f.actorId,shotId:f.passEvent,onTarget,stretched,outcome:'held'});}
     else{
      if(onTarget)s.stats[p.team].parries=(s.stats[p.team].parries||0)+1;
      const point=contactPoint(p,from,to);
-     const wide=Math.abs(point.y-34)>2.1&&segmentDistance(p,from,to)>1.35;
-     const vx=wide?f.vx*.27:direction(p.team)*8;
-     const vy=wide?Math.sign(point.y-34)*(7+random(s)*4):(random(s)-.5)*10*direction(p.team);
+     // A keeper reaching across goal can steer the shot beyond the near post.
+     const depth=Math.abs(point.x-(p.team===0?0:105));
+     const wide=depth<8&&Math.abs(point.y-34)>.5&&(stretched||random(s)<.62);
+     const vx=wide?-direction(p.team)*Math.max(.25,depth*1.5):direction(p.team)*8;
+     const vy=wide?Math.sign(point.y-34)*(9+random(s)*4):(random(s)-.5)*10*direction(p.team);
      const event=emit(s,'save',p.team,p.id,onTarget?`${p.name} parries! The rebound is loose.`:`${p.name} gets a touch near the post. The ball is loose.`,{opponentId:f.actorId,shotId:f.passEvent,onTarget,stretched,outcome:'parried'});
      const duration=wide?.9:.5;
      const push=wouldReachOwnMouth(p.team,point,vx,vy,duration)?direction(p.team)*Math.abs(vx):vx;
@@ -1095,6 +1135,12 @@ function advanceFlight(s){
    }}
    else if(random(s)<.64){s.stats[p.team].blocks=(s.stats[p.team].blocks||0)+1;deflect(s,f,p,from,to);return;}
   }else{
+   // A defender closing from behind cannot hook every ball away at release.
+   if(f.team!==p.team&&f.age<=.21&&['pass','cutback','cross','long-ball'].includes(f.kind)){
+    const ahead=((p.x-from.x)*f.vx+(p.y-from.y)*f.vy)/Math.max(1,Math.hypot(f.vx,f.vy));
+    const radius=.32+p.anticipation*.004+p.tackle*.002;
+    if(ahead<-.15||contactDistance>radius)continue;
+   }
    if(p.team!==f.team&&random(s)>p.tackle/100){f.contacted.push(p.id);continue;}
    if(f.kind==='rebound'){if(offsideContact(s,p))return;own(s,p);emit(s,'recovery',p.team,p.id,`${p.name} collects the rebound.`);}
    else if(p.team===f.team)receiveBall(s,p,f,contactPoint(p,from,to));

@@ -1210,3 +1210,144 @@ club-screen-awake small:not(:empty) { display:block; }
  text-shadow: none;
  letter-spacing: normal;
 }
+
+.offer-comparison-overlay.comparison-overlay { z-index:185; }
+.offer-comparison-cover {
+ display:grid;
+ gap:4px;
+ margin:8px 0 12px;
+ padding:8px;
+ border:1px solid #526f81;
+ background:#122b40;
+}
+.offer-comparison-cover h3, .offer-comparison-cover p { margin:0 0 2px; }
+#app .offer-comparison-cover .btn {
+ display:grid;
+ justify-items:start;
+ gap:2px;
+ min-height:44px;
+ white-space:normal;
+ text-align:left;
+}
+.offer-comparison-cover .btn span { font-size:.75rem; }
+
+/* Career entry and club overview */
+#app .artwork-title .cover-menu > .primary { grid-column:1/-1; }
+#app .artwork-title .cover-menu:has([data-action="continue"]) [data-action="check-update"] {
+ grid-column:1/-1;
+}
+#app .artwork-title .cover-menu:not(:has([data-action="continue"])) [data-action="check-update"] {
+ grid-column:auto;
+}
+#app .artwork-title .cover-menu [data-action="check-update"] {
+ background:#0b2037ed !important;
+ clip-path:none !important;
+ border:1px solid #7797b2 !important;
+ color:#d5e8fb;
+ text-shadow:none !important;
+ font-style:normal;
+}
+#app .title-options-overlay .lab-shortcut { display:flex; margin-top:12px; justify-content:center; }
+#app .stream-club-card .next-fixture-card {
+ background:linear-gradient(105deg,#183c60,#091d34) !important;
+ border-left:4px solid #ffc544 !important;
+ padding:6px 10px;
+ text-align:left;
+ justify-items:start;
+ text-shadow:none !important;
+}
+#app .stream-club-card .next-fixture-card small {
+ color:#ffda78;
+ font-weight:700;
+ letter-spacing:.06em;
+ text-transform:uppercase;
+}
+#app .stream-club-card .next-fixture-card b { overflow-wrap:anywhere; }
+#app .stream-club-card .club-overview-actions > button {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ text-align:center;
+}
+#app .stream-club-card .club-overview-actions > button:last-child:nth-child(odd) {
+ grid-column:1/-1;
+}
+#app .stream-club-card .club-overview-actions > button:not(.primary):not(.needs-urgent):not(.needs-review) {
+ background:linear-gradient(#204566,#10294a) !important;
+ border:1px solid #547895 !important;
+ border-top-color:#93b1c9 !important;
+ clip-path:none !important;
+ text-shadow:0 1px #071423 !important;
+}
+#app .mobile-navigation .main-destinations button .attention-badge,
+#app .club-overview-actions button .attention-badge {
+ display:inline-grid;
+ place-items:center;
+ min-width:21px;
+ height:21px;
+ padding:0 4px;
+ flex-shrink:0;
+ font: bold 14px/1 Arial,sans-serif !important;
+ font-variant-numeric:tabular-nums;
+ text-shadow:none !important;
+ filter:none !important;
+ transform:none !important;
+ background:#ffcc53 !important;
+ color:#09182b !important;
+ border-radius:12px;
+}
+#app .mobile-navigation .main-destinations button .attention-badge.urgent, #app .club-overview-actions button .attention-badge.urgent { background:#a91e32 !important; color:white !important; }
+@media (orientation:landscape) and (max-height:650px) {
+ #app .stream-club-card .club-overview-actions > button:last-child:nth-child(odd) { grid-column:auto; }
+}
+
+/* Team selection and matchday - v1.198 */
+#app :is(.selection-check,.squad-planning-links,.other-comparisons,.stream-match-team) {
+ grid-column:1/-1; margin:4px 0; padding:0 10px; background:#102b40;
+ border:1px solid #54778e; border-radius:5px;
+}
+#app .selection-check { border-left:4px solid #67d3a4; }
+#app .selection-check.review { border-left-color:#ffcb56; }
+#app :is(.selection-check,.squad-planning-links,.other-comparisons,.stream-match-team)>summary {
+ min-height:44px; padding:12px 0; font-size:14px; line-height:1.35; font-weight:700; cursor:pointer;
+}
+#app .selection-check.review summary { color:#ffe095; }
+#app .selection-check p { margin:0 0 8px; font-size:14px; }
+#app .squad-planning-links .btn { display:block; width:100%; margin-bottom:6px; min-height:44px; }
+#app .stream-team-controls .btn:only-of-type { grid-column:1/-1; }
+#app .match-choice-actions {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; z-index:4;
+}
+#app .match-choice-actions .btn { margin:0; min-height:44px; min-width:0; padding:7px; font-size:14px; }
+#app .match-choice-actions :is(.primary,.ghost),#app .match-choice-actions [data-action="watch-match"]+ [data-action="simulate-match"] { grid-column:1/-1; }
+#app .match-choice-actions .primary { font-size:17px; min-height:48px; }
+#app .stream-match-team[open]~.match-choice-actions { position:static; }
+#app .assistant-sale-advice { background:#122f44; padding:10px; border-left:3px solid #e2b650; margin:8px 0; }
+#app .assistant-sale-advice h3 { margin:0 0 6px; }
+#app .assistant-sale-advice ul { padding-left:18px; margin:8px 0; }
+#app .assistant-sale-advice li { margin:5px 0; font-size:14px; line-height:1.4; }
+#app .offer-comparison-cover .btn { display:flex; flex-direction:column; align-items:flex-start; width:100%; min-height:52px; gap:3px; text-align:left; padding:9px 14px; margin:5px 0; white-space:normal; }
+#app .offer-comparison-cover .btn span { font:normal 13px/1.3 system-ui,sans-serif; text-transform:none; text-shadow:none; letter-spacing:normal; }
+#app .offer-comparison-cover .btn[aria-pressed=true] { background:#184761; color:#ffdf85; box-shadow:inset 0 0 0 3px #ffc854; }
+@media(max-width:500px){
+ #app .stream-match-team[open] { padding:0 3px; background:transparent; border:0; }
+ #app .match-readiness-brief .journey-actions { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+ #app .match-readiness-brief .journey-actions .btn { padding:6px; font-size:13px; min-height:44px; }
+}
+
+/* Club desk */
+#app .desk-tabs {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px;grid-column:1/-1}
+#app .club-desk {grid-column:1/-1;min-width:0;width:100%}
+#app .club-desk section {margin-bottom:14px}
+#app .club-desk h3 {font-size:17px;margin:10px 0 6px;color:#ffe2a0}
+#app .club-desk summary {cursor:pointer;padding:14px 0;min-height:44px}
+#app .desk-tabs .btn,#app .club-desk .btn {min-width:0;min-height:46px;padding:8px;font-size:14px;white-space:normal}
+#app .desk-tabs [aria-pressed=true] {border-bottom:3px solid #efb933!important;color:#ffe4a3!important}
+#app .club-desk .desk-item {box-sizing:border-box;display:grid;width:100%;min-height:52px;padding:10px 12px;gap:4px;text-align:left;background:linear-gradient(110deg,#193a53,#10273a);border:1px solid #48657c;border-left:3px solid #67b8de;color:#f4f9ff;font:normal 15px/1.35 system-ui,sans-serif;letter-spacing:normal;text-transform:none;text-shadow:none;overflow-wrap:anywhere;margin:0 0 6px}
+#app .club-desk button.desk-item:active {background:#235478}
+#app .club-desk .desk-item small {font-size:13px;color:#bad8ee}
+#app .club-desk button.desk-item strong::after {content:' ›';color:#ffe2a0}
+#app .club-desk .desk-priority .desk-item {border-left-color:#efb933}
+
+#app .attack-details summary{padding:12px 4px;min-height:44px;color:#ffe3a1;font-weight:700;cursor:pointer}

@@ -25,7 +25,7 @@ body:has(.studio-intro) { background: #000; }
  z-index: 1;
  pointer-events: none;
  background: #000;
- animation: studio-blackout 3.25s linear both;
+ animation: studio-blackout 6s linear both;
 }
 
 .studio-ground {
@@ -77,7 +77,7 @@ body:has(.studio-intro) { background: #000; }
  width: min(74vw, 71vh, 560px);
  height: auto;
  filter: drop-shadow(0 4px 9px #020703) drop-shadow(0 1px 3px #020703);
- animation: studio-logo-in .48s ease-out .66s both;
+ animation: studio-logo-in .75s ease-out 1.85s both;
 }
 
 @keyframes studio-pitch {
@@ -97,8 +97,8 @@ body:has(.studio-intro) { background: #000; }
 @keyframes studio-logo-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes studio-blackout {
  0%, 4% { opacity: 1; }
- 23%, 78% { opacity: 0; }
- 94%, 100% { opacity: 1; }
+ 17%, 76% { opacity: 0; }
+ 90%, 100% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

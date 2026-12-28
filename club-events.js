@@ -7,7 +7,27 @@ const openingStories=['old-shirt','touchline-crowd','keeper-free-kick','old-phot
 function recentHomeLeagueMatch(c){
  return (c.reports||[]).findLast(r=>r.kind==='league'&&r.home&&!r.neutral&&r.date>=eventAfter(c.date,-7)&&r.date<c.date);
 }
+export function dressingRoomStyle(p){
+ return ['Steady','Competitive','Team-minded','Reserved'][hash('room:'+p.id)%4];
+}
+const readyForStory=(c,p)=>!c.players[p.id].injuryDays&&!c.players[p.id].academyOnly&&!p.academy;
+const room=(c,p,style)=>readyForStory(c,p)&&dressingRoomStyle(p)===style;
+function recentRun(c,n,test){
+ const matches=(c.reports||[]).filter(r=>!r.friendly&&r.date<c.date&&r.date>=eventAfter(c.date,-28)).slice(-n);
+ return matches.length===n&&matches.every(test);
+}
+const dressingRoomStories=[
+ {id:'senior-voice',title:'A quiet word after training',when:c=>recentRun(c,2,r=>r.us<r.them),players:(c,p)=>p.age>=27&&room(c,p,'Steady'),text:'After two defeats, {player} asked the squad to stay behind for ten minutes.',result:'{player} got the squad talking about the last two defeats. The mood lifted as the players agreed what to put right.',effects:{clubMorale:2}},
+ {id:'bench-friction',title:'A place in the side',players:(c,p)=>room(c,p,'Competitive')&&c.bench?.includes(p.id)&&(c.players[p.id].happiness??70)<60, text:'{player} stayed behind to ask why a place on the bench was the best on offer.',result:'{player} is frustrated with a place on the bench. The conversation ended before the coaches could offer reassurance.',effects:{playerHappiness:-2}},
+ {id:'quiet-progress',title:'First in at the training ground',players:(c,p)=>room(c,p,'Reserved')&&p.age<=23&&(c.players[p.id].fitness??0)>=85,text:'{player} came in early to work on a weakness away from the rest of the squad.',result:'{player} asked for an extra session away from the group and left with a little more confidence.',effects:{playerHappiness:2}},
+ {id:'late-coaching',title:'A second pair of eyes',players:(c,p)=>room(c,p,'Team-minded')&&p.age>=25&&(c.players[p.id].happiness??70)>=65,text:'{player} took a group aside to work on marking at corners.',result:'{player} stayed behind to organise the marking at corners. The coaches were pleased to see the players helping one another.',effects:{clubMorale:1,playerHappiness:1}},
+ {id:'clean-sheets',title:'The gloves get a round of applause',when:c=>recentRun(c,2,r=>r.them===0),players:(c,p)=>readyForStory(c,p)&&p.primary==='GK'&&c.lineup?.includes(p.id),text:'The squad celebrated two successive clean sheets in the dressing room.',result:'After two clean sheets, {player} led a round of applause for the defenders.',effects:{clubMorale:1,playerHappiness:2}},
+ {id:'away-end',title:'A long journey home',when:c=>(c.reports||[]).some(r=>r.kind==='league'&&r.home===false&&!r.neutral&&r.us>r.them&&r.date<c.date&&r.date>=eventAfter(c.date,-5)),text:'The supporters’ club sent in a photograph from the away end.',result:'A photograph of the travelling support after the away win went up in the players’ entrance. The supporters’ club received a signed copy.',effects:{supporters:2,clubMorale:1}},
+ {id:'restless-crowd',title:'Whistles from the stands',when:c=>recentRun(c,3,r=>r.us===0)&&recentHomeLeagueMatch(c),text:'Three matches without a goal have tested the patience of the home support.',result:'After three games without a goal, calls for a change up front have reached the local phone-in.',effects:{supporters:-2}},
+ {id:'volunteers',title:'The terraces get a coat of paint',when:c=>c.balance<0&&c.clubLife.supporters>=55,text:'With money tight, the supporters’ club offered to help around the ground.',result:'Supporters spent the morning repainting the barriers. The club provided the tea and the players turned up to help.',effects:{supporters:1,clubMorale:1}}
+];
 export const CLUB_STORIES=[
+ ...dressingRoomStories,
  {id:'mascot-mischief',title:'The mascot wins the training session',text:'The club mascot joined the crossbar challenge after training. Three attempts, three hits. The captain has asked the kit staff to check whether there is a professional hiding inside the costume.',effects:{clubMorale:1,squadHappiness:1},result:'The mascot won the crossbar challenge and celebrated with a lap of honour. The squad are demanding a rematch.'},
  {id:'old-shirt',title:'The kit room turns up an old favourite',text:'A preseason stocktake turned up a match shirt that had been tucked away for years.',effects:{clubMorale:1,squadHappiness:1},result:'The kit staff brought the old shirt into the dressing room. By the end of training everyone had heard a different story about who wore it.'},
  {id:'touchline-crowd',title:'Supporters stay for the last drill',text:'A few early visitors stopped to watch the squad finish training.',effects:{clubMorale:1,squadHappiness:1},result:'The last finishing drill drew a small crowd. A round of applause for the final goal put the squad in good spirits.'},
@@ -144,7 +164,9 @@ export function advanceClubLife(c,league,{generate=true,automaticOnly=false}={})
   const available=CLUB_STORIES.filter(s=>s.id!=='mascot-mischief'&&s.id!=='first-home-banners'
     &&!recent.has(s.id)&&(!automaticOnly||!s.choices)&&relevantStory(c,league,s));
   if(available.length){
-   const definition=available[hash(`${life.seed}:${c.date}:story`)%available.length];
+   const specific=available.filter(d=>dressingRoomStories.includes(d));
+   const pool=specific.length&&hash(life.seed+':room:'+c.date)%3!==0?specific:available;
+   const definition=pool[hash(`${life.seed}:${c.date}:story`)%pool.length];
    createClubStory(c,league,definition.id);
    life.nextStory=eventAfter(c.date,21+hash(`${life.seed}:${c.date}:gap`)%12);
   }else life.nextStory=eventAfter(c.date,7);

@@ -32,10 +32,20 @@ function managerReply(e,choiceId){
  return {measured:'I would rather discuss the football than trade personal remarks.',fiery:'They can say what they like. We will stand up for our team.',tactical:'There is more to discuss in the match than the comments from the other bench.',gracious:'I disagree with that assessment, but I wish them well.'}[e.personality];
 }
 
+function postBacking(e){
+ const r=e.result.outcome;
+ if(!e.question)return null;
+ if(e.result.penalties)return r==='win'?'I told them I was proud of the nerve they showed from the spot.':'I told them we lost as a team. Nobody who stepped up should carry that alone.';
+ if(e.question.startsWith('Do you regret'))return 'I chose those words. Put the blame on me and leave the players out of it.';
+ if(e.question.startsWith('Will you shake'))return 'Of course. We both wanted to win. My players gave everything for me today.';
+ if(e.question.startsWith('You said'))return 'The pressure was mine. I still believe in these players and I told them that afterwards.';
+ if(e.derby)return r==='win'?'Our supporters will be talking about this all week. The lads gave them that.':r==='loss'?'We know how much this hurts. These players will work to give the supporters a better afternoon.':'They wanted the bragging rights. I hope they saw a side that fought for every ball.';
+ return null;
+}
 export function mediaChoices(e){if(e.phase==='post'){const result=e.result.outcome;return [
  {id:'respect',label:'Credit the opposition',text:result==='loss'?'They earned that result. Credit to their players and manager.':result==='win'?'They made us work for it. We respect the contest they gave us.':'Both sides worked hard. There was quality in the opposition as well.',morale:0,supporters:0,relationship:2,risk:false},
  {id:'neutral',label:'Keep perspective',text:'We will review the performance carefully and prepare for the next game.',morale:0,supporters:0,relationship:0,risk:false},
- {id:'confident',label:result==='win'?'Praise our players':result==='loss'?'Stand by our players':'Credit our effort',text:result==='win'?'The players deserve the praise. They delivered when it mattered.':result==='loss'?'I stand by this group. We will work together to put things right.':'The effort was there. We will build on the positives.',morale:1,supporters:0,relationship:0,risk:false},
+ {id:'confident',label:result==='win'?'Praise our players':result==='loss'?'Stand by our players':'Credit our effort',text:postBacking(e)??(result==='win'?'The players deserve the praise. They delivered when it mattered.':result==='loss'?'I stand by this group. We will work together to put things right.':'The effort was there. We will build on the positives.'),morale:1,supporters:0,relationship:0,risk:false},
  {id:'provoke',label:'Criticise the other manager',text:'I disagree with their assessment. They should concentrate on their own team.',morale:0,supporters:e.derby?1:0,relationship:-3,risk:false},
  {id:'none',label:'No comment',text:'I have nothing to add.',morale:0,supporters:0,relationship:0,risk:false}
  ];}return [
@@ -88,12 +98,24 @@ export function mediaDay(c,league){
  const opponentId=next.home===c.clubId?next.away:next.home,manager=managerFor(c,opponentId);if(!manager)return null;
  const key=mediaFixtureKey(c.season,next.date,next),derby=clubRivals(c.clubId,opponentId);
  if(s.events.some(e=>e.key===key)||s.lastCreated&&days(s.lastCreated,c.date)<(derby?7:21))return null;
- const relation=s.relationships[manager.id]||0,type=relation<=-4||hash(key)%2===0?'comment':'question';
+ const relation=s.relationships[manager.id]||0,type=Math.abs(relation)>=4||hash(key)%2===0?'comment':'question';
  const history=rivalryHistory(c,opponentId,manager.id,next.date);
- const personality=managerPersonality(manager.id),quote=type==='question'?null:relation<=-4?'There has been enough talk from their side. They still have to face us on the pitch.':preQuote(personality,derby,key);
+ const personality=managerPersonality(manager.id),quote=type==='question'?null:relation<=-4?'There has been enough talk from their side. They still have to face us on the pitch.':relation>=4?'We have had our battles, but I respect the way they go about the job. That will count for nothing once the whistle goes.':preQuote(personality,derby,key);
  const e={key,date:c.date,matchDate:next.date,season:c.season,clubId:c.clubId,opponentId,managerId:manager.id,managerName:manager.name,personality,context:history.text,question:rivalryQuestion(history,derby),derby,type,quote:quote&&history.lastChoice==='provoke'?'I remember the comments at our previous meeting. '+quote:quote,status:'pending',deferred:false,choice:null,changes:null,reply:null,responseDate:null,followUp:null,settled:false};
  s.events.push(e);s.events=s.events.slice(-80);s.lastCreated=c.date;
  c.news.push({date:c.date,kind:'manager-media',mediaKey:key,clubId:c.clubId,text:`${derby?'Rivalry match: ':''}${type==='comment'?manager.name+' has spoken before your meeting. The press want your response.':'The press ask for your view of '+manager.name+' ahead of your next match.'}`});return e;
+}
+function pressCallback(pre,manager,result,derby){
+ const {outcome,penalties,us,them}=result;
+ const same=pre?.managerId===manager.id&&pre.status==='responded';
+ if(penalties&&outcome!=='draw')return {quote:outcome==='win'?'We took them all the way. It hurts to go out on kicks.':'You can practise penalties all week. It still takes nerve to step up.',question:'What did you say to the players after the shoot-out?'};
+ if(same&&pre.choice==='provoke')return {
+  quote:outcome==='loss'?'They asked us to prove it on the pitch. I think we have.':outcome==='win'?'I did not care for the build-up, but they deserved the result.':'All that talk and neither of us could find a winner.',
+  question:outcome==='loss'?'Do you regret challenging their manager before kick-off?':'Will you shake hands and put the comments behind you?'};
+ if(same&&pre.choice==='confident')return {question:outcome==='win'?'You backed your players to win. How did they repay that faith?':outcome==='loss'?'You said you expected to win. Did that put extra pressure on your players?':'You came for a win. Are you happy with a draw?'};
+ if(derby)return {question:outcome==='win'?'What will this win mean to the supporters when they get to work on Monday?':outcome==='loss'?'What would you say to the supporters after losing to your rivals?':'How do you think the supporters will take that derby draw?'};
+ if(Math.abs(us-them)>=3)return {question:outcome==='win'?'Did you expect to win by that margin?':'How will you lift the dressing room after a defeat like that?'};
+ return {};
 }
 export function postMatchMedia(c,league,report){
  const s=initialiseMedia(c);if(!s.enabled||report.friendly||report.date!==c.date||![report.homeId,report.awayId].includes(c.clubId)||pendingMedia(c))return null;
@@ -104,7 +126,8 @@ export function postMatchMedia(c,league,report){
  if(!derby&&!(pre?.status==='responded'&&['respect','confident','provoke'].includes(pre.choice))&&!(Math.abs(report.us-report.them)>=3&&(!s.lastPostCreated||days(s.lastPostCreated,c.date)>=14)))return null;
  const manager=managerFor(c,report.opponent);if(!manager)return null;
  const outcome=report.us>report.them?'win':report.us<report.them?'loss':report.penalties&&report.winner?(report.winner===c.clubId?'win':'loss'):'draw',result={us:report.us,them:report.them,outcome,penalties:!!report.penalties},personality=managerPersonality(manager.id);
- const e={key,phase:'post',date:c.date,matchDate:report.date,deadline:after(c.date,2),season:c.season,clubId:c.clubId,opponentId:report.opponent,managerId:manager.id,managerName:manager.name,personality,derby,type:'comment',quote:postQuote(personality,result),result,status:'pending',deferred:false,choice:null,changes:null,reply:null,responseDate:null,followUp:null,settled:false};
+ const callback=pressCallback(pre,manager,result,derby);
+ const e={key,phase:'post',date:c.date,matchDate:report.date,deadline:after(c.date,2),season:c.season,clubId:c.clubId,opponentId:report.opponent,managerId:manager.id,managerName:manager.name,personality,derby,type:'comment',quote:callback.quote||postQuote(personality,result),question:callback.question,result,status:'pending',deferred:false,choice:null,changes:null,reply:null,responseDate:null,followUp:null,settled:false};
  s.events.push(e);s.events=s.events.slice(-80);s.lastPostCreated=c.date;
  c.news.push({date:c.date,kind:'manager-media',mediaKey:key,clubId:c.clubId,text:`After the ${outcome==='win'?'win':outcome==='loss'?'defeat':'draw'}: ${manager.name} has spoken. The press ask for your assessment.`});return e;
 }

@@ -1,5 +1,5 @@
-import {createSimulation, setTactic, adjustPlan, instructPlayer} from './possession-sim.js?v=1.195.0';
-import {labAnchor, labShape} from './lab-tactics.js?v=1.169.0';
+import {createSimulation, setTactic, adjustPlan, instructPlayer} from './possession-sim.js?v=1.202.0';
+import {labAnchor, labShape} from './lab-tactics.js?v=1.202.0';
 import {formationSlots} from './formations.js?v=1.100.0';
 import {cornerOutput,isPitchCorner,penaltyIncidentText} from './match-incidents.js?v=1.193.0';
 
@@ -83,8 +83,8 @@ export function careerPitchResult(sim, clubs, homeSide) {
  }
  const totals=sim.stats[0].possession+sim.stats[1].possession;
  const cornerStats=cornerOutput(sim.events);
- const statLine=({shots,shotsOnTarget,yellows,reds,passes,completed,corners,penalties,fouls,offsides,saves,blocks})=>
-  ({shots,onTarget:shotsOnTarget,yellow:yellows,red:reds,passes,completed,corners,penalties,fouls,offsides,saves,blocks});
+ const statLine=({shots,shotsOnTarget,yellows,reds,passes,completed,corners,penalties,fouls,offsides,saves,blocks,crosses,cutbacks,longBalls,takeOns,throughBalls=0,throughBallsCompleted=0,oneTwos=0,oneTwosCompleted=0})=>
+  ({shots,onTarget:shotsOnTarget,yellow:yellows,red:reds,passes,completed,corners,penalties,fouls,offsides,saves,blocks,crosses,cutbacks,longBalls,takeOns,throughBalls,throughBallsCompleted,oneTwos,oneTwosCompleted});
  return {homeGoals:sim.score[homeSide],awayGoals:sim.score[1-homeSide],played,events,
   goalCounts:goals,assistCounts:assists,cardCounts:cards,injured,
   stats:{home:{...statLine(sim.stats[homeSide]),...cornerStats[homeSide]},

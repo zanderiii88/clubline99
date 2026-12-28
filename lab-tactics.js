@@ -86,6 +86,9 @@ export function labLineup(pool,shape='4-4-2'){
  return [...starters,...reserves];
 }
 export function applyLabLineups(s,lineups){
+ // Large squad differences compound at every touch. Compress only the shared
+ // rating gap, keeping the differences between individuals on a side.
+ const averages=lineups.map(xi=>xi.slice(0,11).reduce((sum,p)=>sum+(Number.isFinite(p.overall)?p.overall:70),0)/11);
  for(const [team,lineup] of lineups.entries()){
   const players=s.players.filter(p=>p.team===team);
   const shape=LAB_FORMATIONS[labShape(s.teams[team].shape)];
@@ -101,7 +104,13 @@ export function applyLabLineups(s,lineups){
     stamina:a.Stamina,strength:a.Strength,agility:a.Agility,acceleration:(a.Pace+a.Agility)/2,
     pace:3+a.Pace*.03
    };
-   for(const [key,value] of Object.entries(mapped))p.base[key]=p.base[key]*.35+value*.65;
+   const gap=averages[team]-averages[1-team];
+   const offset=Math.sign(gap)*Math.max(0,Math.abs(gap)-6)*.24;
+   for(const [key,value] of Object.entries(mapped)){
+    const scale=key==='pace'?.03:1;
+    const adjusted=value-offset*scale;
+    p.base[key]=p.base[key]*.35+adjusted*.65;
+   }
    Object.assign(p,{name:source.name,rosterId:source.id,shirtNumber:source.number??p.number,
     energy:clamp(source.fitness??100,25,100)});
    if(p.bench)p.role=labRoles[source.primary]??p.role;
