@@ -22,7 +22,7 @@ const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value)
 const count=value=>Number.isInteger(value)&&value>=0;
 const pair=value=>Array.isArray(value)&&value.length===2;
 
-const observationIds=['wide','fatigue','tempo'];
+const observationIds=['wide','fatigue','tempo','split','outlet','protect','chase','width','accuracy','regroup'];
 export function normalisePitchContinuity(playback,time){
  const handled=playback?.handledAdvice;
  const penalty=playback?.penalty;

@@ -1,9 +1,9 @@
 import {rivalryHistory,rivalryQuestion} from './rivalry-history.js?v=1.106.0';
-import {managerFor} from './managers.js?v=1.193.0';
+import {managerFor} from './managers.js?v=1.220.0';
 import {hash} from './player-attributes.js?v=1.74.0';
 
 // Existing transfer-rivalry pairings, shared by recruitment and media.
-export const RIVALRIES=[['C01','C18'],['C11','C08'],['C12','C47'],['C14','C21'],['C16','C28'],['C24','C02'],['C15','C07'],['C32','C27'],['C17','C39'],['EU002','EU004'],['EU007','EU009'],['EU001','SC01'],['SC02','SC03'],['SC05','SC11'],['EU051','SC01']];
+export const RIVALRIES=[['C01','C18'],['C11','C08'],['C12','C47'],['C14','C21'],['C16','C28'],['C24','C02'],['C15','C07'],['C32','C27'],['C17','C39'],['EU002','EU004'],['EU007','EU009'],['EU001','SC01'],['SC02','SC03'],['SC05','SC11'],['EU051','SC01'],['C09','C12'],['C11','C12'],['C05','C18'],['C19','C54'],['SC13','EU052'],['SC15','SC16'],['SC04','SC18'],['SC06','SC19']];
 export const clubRivals=(a,b)=>a!==b&&RIVALRIES.some(pair=>pair.includes(a)&&pair.includes(b));
 export const mediaFixtureKey=(season,date,f)=>[season,date,f.home,f.away,f.competition||'league',f.tie||'',f.leg||0].join(':');
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -26,6 +26,11 @@ function postQuote(personality,result){
  return lines[personality];
 }
 function managerReply(e,choiceId){
+ if(e.grudge&&choiceId==='respect')return 'Of course I will shake hands. We have disagreed before, but that can stay in the past.';
+ if(e.grudge&&choiceId==='provoke')return 'I thought we had moved on. Clearly I was wrong.';
+ if(e.closeFlag)return choiceId==='confident'?'It was close. We will probably still be arguing about it next week.':null;
+ if(e.pressure&&choiceId==='respect')return 'I appreciate that. We all know how quickly a few results can change things.';
+ if(e.pressure&&choiceId==='provoke')return 'My players have read those comments. That saves me a team talk.';
  if(!e.personality)return choiceId==='provoke'?'We will let the football do the talking.':choiceId==='respect'?'The respect is mutual. It should be a good contest.':null;
  if(choiceId==='respect')return e.personality==='gracious'?'That is appreciated. There is mutual respect between the two benches.':e.phase==='post'?'I appreciate that. We can assess the football without making it personal.':'The respect is mutual. It should be a good contest.';
  if(choiceId!=='provoke')return null;
@@ -42,17 +47,24 @@ function postBacking(e){
  if(e.derby)return r==='win'?'Our supporters will be talking about this all week. The lads gave them that.':r==='loss'?'We know how much this hurts. These players will work to give the supporters a better afternoon.':'They wanted the bragging rights. I hope they saw a side that fought for every ball.';
  return null;
 }
-export function mediaChoices(e){if(e.phase==='post'){const result=e.result.outcome;return [
+export function mediaChoices(e){
+ if(e.phase==='post'&&e.closeFlag)return [
+  {id:'respect',label:'Agree with the flag',text:'I thought he was just offside. A good spot.',morale:0,supporters:0,relationship:1,risk:false},
+  {id:'neutral',label:'Unsighted',text:'I could not tell from the dugout.',morale:0,supporters:0,relationship:0,risk:false},
+  {id:'confident',label:'Disagree',text:'He looked level to me. I would have let play go on.',morale:0,supporters:0,relationship:0,risk:false},
+  {id:'none',label:'No comment',text:'I have nothing to add.',morale:0,supporters:0,relationship:0,risk:false}
+ ];
+ if(e.phase==='post'){const result=e.result.outcome;return [
  {id:'respect',label:'Credit the opposition',text:result==='loss'?'They earned that result. Credit to their players and manager.':result==='win'?'They made us work for it. We respect the contest they gave us.':'Both sides worked hard. There was quality in the opposition as well.',morale:0,supporters:0,relationship:2,risk:false},
  {id:'neutral',label:'Keep perspective',text:'We will review the performance carefully and prepare for the next game.',morale:0,supporters:0,relationship:0,risk:false},
  {id:'confident',label:result==='win'?'Praise our players':result==='loss'?'Stand by our players':'Credit our effort',text:postBacking(e)??(result==='win'?'The players deserve the praise. They delivered when it mattered.':result==='loss'?'I stand by this group. We will work together to put things right.':'The effort was there. We will build on the positives.'),morale:1,supporters:0,relationship:0,risk:false},
  {id:'provoke',label:'Criticise the other manager',text:'I disagree with their assessment. They should concentrate on their own team.',morale:0,supporters:e.derby?1:0,relationship:-3,risk:false},
  {id:'none',label:'No comment',text:'I have nothing to add.',morale:0,supporters:0,relationship:0,risk:false}
  ];}return [
- {id:'respect',label:'Show respect',text:'They are a good side. We respect the work their manager is doing.',morale:0,supporters:0,relationship:2,risk:false},
+ {id:'respect',label:'Show respect',text:e.grudge?'Of course. We can disagree and still shake hands.':e.pressure?'A bad run happens to all of us. They deserve time to put it right.':'They are a good side. We respect the work their manager is doing.',morale:0,supporters:0,relationship:2,risk:false},
  {id:'neutral',label:'Focus on our team',text:'Our preparation is what matters. We will concentrate on our own performance.',morale:0,supporters:0,relationship:0,risk:false},
  {id:'confident',label:'Back our players',text:'I trust this group. We are going there to win.',morale:1,supporters:e.derby?1:0,relationship:0,risk:true},
- {id:'provoke',label:'Challenge the other manager',text:'They have plenty to say. Let us see whether their team can back it up.',morale:1,supporters:1,relationship:-3,risk:true},
+ {id:'provoke',label:'Challenge the other manager',text:e.grudge?'I will shake hands when I see some respect from the other bench.':e.pressure?'Results speak for themselves. Their supporters have every right to ask questions.':'They have plenty to say. Let us see whether their team can back it up.',morale:1,supporters:1,relationship:-3,risk:true},
  {id:'none',label:'No comment',text:'I have nothing to add.',morale:0,supporters:0,relationship:0,risk:false}
  ];}
 function applyReaction(c,morale,supporters){
@@ -97,11 +109,35 @@ export function mediaDay(c,league){
  if(!next||days(c.date,next.date)<1||days(c.date,next.date)>3)return null;
  const opponentId=next.home===c.clubId?next.away:next.home,manager=managerFor(c,opponentId);if(!manager)return null;
  const key=mediaFixtureKey(c.season,next.date,next),derby=clubRivals(c.clubId,opponentId);
- if(s.events.some(e=>e.key===key)||s.lastCreated&&days(s.lastCreated,c.date)<(derby?7:21))return null;
+ if(s.events.some(e=>e.key===key)||s.lastCreated&&days(s.lastCreated,c.date)<(derby||c.employment?.spells?.some(x=>x.clubId===opponentId)||Math.abs(s.relationships[manager.id]||0)>=4?7:21))return null;
  const relation=s.relationships[manager.id]||0,type=Math.abs(relation)>=4||hash(key)%2===0?'comment':'question';
  const history=rivalryHistory(c,opponentId,manager.id,next.date);
  const personality=managerPersonality(manager.id),quote=type==='question'?null:relation<=-4?'There has been enough talk from their side. They still have to face us on the pitch.':relation>=4?'We have had our battles, but I respect the way they go about the job. That will count for nothing once the whistle goes.':preQuote(personality,derby,key);
  const e={key,date:c.date,matchDate:next.date,season:c.season,clubId:c.clubId,opponentId,managerId:manager.id,managerName:manager.name,personality,context:history.text,question:rivalryQuestion(history,derby),derby,type,quote:quote&&history.lastChoice==='provoke'?'I remember the comments at our previous meeting. '+quote:quote,status:'pending',deferred:false,choice:null,changes:null,reply:null,responseDate:null,followUp:null,settled:false};
+ // Let previous exchanges take precedence over general press questions.
+ const former=c.employment?.spells?.some(spell=>spell.clubId===opponentId);
+ const oldBoss=manager.history?.some(spell=>spell.clubId===c.clubId);
+ if(relation<=-4){
+   e.question=history.lastChoice==='provoke'?'You challenged this manager last time. Will you shake hands before kick-off?':'There is history between the two dugouts. Will you shake hands before kick-off?';
+   e.grudge=true;
+  }
+ const appointment=(c.managerWorld.events||[]).findLast(x=>x.clubId===opponentId&&x.in===manager.id);
+ if(!history.lastChoice&&Math.abs(relation)<4){
+  if(former){
+   e.type='comment';e.quote='They know this dressing room well. A few of our lads have a point to prove.';
+   e.question=derby?'How do you expect your former supporters to react to the switch to their rivals?':'What will it feel like to face your old players?';
+  }else if(oldBoss){
+   e.type='comment';e.quote='I know what makes that team tick. We have worked together before.';
+   e.question='Does their manager know too much about your side?';
+  }else if(manager.pressureMonths>0){
+   e.type='comment';e.pressure=true;
+   e.quote='I know what is being said about my job. The dressing room is still behind me.';
+   e.question='Is the criticism of their manager fair?';
+  }else if(appointment&&days(appointment.date,c.date)<=28){
+   e.type='question';e.quote=null;
+   e.question=appointment.caretaker&&!appointment.confirmedOn?'Does facing a caretaker make this side harder to prepare for?':'What do you expect to change under their new manager?';
+  }
+ }
  s.events.push(e);s.events=s.events.slice(-80);s.lastCreated=c.date;
  c.news.push({date:c.date,kind:'manager-media',mediaKey:key,clubId:c.clubId,text:`${derby?'Rivalry match: ':''}${type==='comment'?manager.name+' has spoken before your meeting. The press want your response.':'The press ask for your view of '+manager.name+' ahead of your next match.'}`});return e;
 }
@@ -123,11 +159,17 @@ export function postMatchMedia(c,league,report){
  if(!f||f.homeGoals===null||f.awayGoals===null)return null;
  const base=mediaFixtureKey(c.season,report.date,f),key=base+':post',pre=s.events.find(e=>e.key===base),derby=clubRivals(c.clubId,report.opponent);
  if(s.events.some(e=>e.key===key)||pre?.choice==='none'||s.lastPostCreated&&days(s.lastPostCreated,c.date)<7)return null;
- if(!derby&&!(pre?.status==='responded'&&['respect','confident','provoke'].includes(pre.choice))&&!(Math.abs(report.us-report.them)>=3&&(!s.lastPostCreated||days(s.lastPostCreated,c.date)>=14)))return null;
+ const flag=Math.abs(report.us-report.them)<=1&&report.events?.findLast(x=>x.closeFlag&&x.type==='offside'&&x.minute>=65);
+ const former=c.employment?.spells?.some(spell=>spell.clubId===report.opponent);
+ if(!flag&&!former&&!derby&&!(pre?.status==='responded'&&['respect','confident','provoke'].includes(pre.choice))&&!(Math.abs(report.us-report.them)>=3&&(!s.lastPostCreated||days(s.lastPostCreated,c.date)>=14)))return null;
  const manager=managerFor(c,report.opponent);if(!manager)return null;
  const outcome=report.us>report.them?'win':report.us<report.them?'loss':report.penalties&&report.winner?(report.winner===c.clubId?'win':'loss'):'draw',result={us:report.us,them:report.them,outcome,penalties:!!report.penalties},personality=managerPersonality(manager.id);
  const callback=pressCallback(pre,manager,result,derby);
- const e={key,phase:'post',date:c.date,matchDate:report.date,deadline:after(c.date,2),season:c.season,clubId:c.clubId,opponentId:report.opponent,managerId:manager.id,managerName:manager.name,personality,derby,type:'comment',quote:callback.quote||postQuote(personality,result),question:callback.question,result,status:'pending',deferred:false,choice:null,changes:null,reply:null,responseDate:null,followUp:null,settled:false};
+ if(flag){
+  callback.quote=flag.team===c.clubId?'It looked level from some angles. I can understand why the flag went up.':'I thought our lad timed the run perfectly. That was a big call.';
+  callback.question='That offside decision ('+flag.minute+' min) looked tight. Did the linesman get it right?';
+ }else if(former&&!callback.question)callback.question='Did facing your old club make that result feel different?';
+ const e={key,phase:'post',closeFlag:!!flag,date:c.date,matchDate:report.date,deadline:after(c.date,2),season:c.season,clubId:c.clubId,opponentId:report.opponent,managerId:manager.id,managerName:manager.name,personality,derby,type:'comment',quote:callback.quote||postQuote(personality,result),question:callback.question,result,status:'pending',deferred:false,choice:null,changes:null,reply:null,responseDate:null,followUp:null,settled:false};
  s.events.push(e);s.events=s.events.slice(-80);s.lastPostCreated=c.date;
  c.news.push({date:c.date,kind:'manager-media',mediaKey:key,clubId:c.clubId,text:`After the ${outcome==='win'?'win':outcome==='loss'?'defeat':'draw'}: ${manager.name} has spoken. The press ask for your assessment.`});return e;
 }
@@ -166,4 +208,24 @@ export function validMedia(c,league){
   if(e.followUp!==null&&(!reaction(e.followUp)||!date(e.followUp.date)||e.followUp.date<e.matchDate||!str(e.followUp.text,500)||!e.settled)||e.settled&&e.followUp===null)return false;
  }
  return true;
+}
+
+// Keep supporter reaction independent of whether interviews are enabled.
+export function recordLocalReaction(c,r){
+ if(!r||r.friendly||!c.clubLife||![r.homeId,r.awayId].includes(c.clubId))return;
+ const derby=clubRivals(c.clubId,r.opponent),former=c.employment?.spells?.some(s=>s.clubId===r.opponent);
+ if(!derby&&!former)return;
+ const key=[c.season,r.date,r.homeId,r.awayId,r.competition].join(':');
+ if(c.lastLocalReport===key)return;
+ c.lastLocalReport=key;
+ const result=r.us===r.them&&r.penalties&&r.winner?(r.winner===c.clubId?1:-1):Math.sign(r.us-r.them);
+ if(!Number.isFinite(result))return;
+ const prev=c.clubLife.supporters,large=Math.abs(r.us-r.them)>=3;
+ const change=result*(derby&&large?2:1);
+ c.clubLife.supporters=clamp(prev+change,0,100);
+ const actual=c.clubLife.supporters-prev;
+ const headline=former?(result>0?'Manager gets the last word against former club':result<0?'Old club comes back to haunt manager':'Honours even against familiar faces'):
+ result>0?(large?'Derby rout gives fans bragging rights':'Fans celebrate derby victory'):
+ result<0?(large?'Fans demand answers after derby rout':'Rivals take the bragging rights'):'Derby ends all square';
+ c.news.push({date:r.date,clubId:c.clubId,kind:'derby-result',reportDate:r.date,text:headline+' · '+r.us+'–'+r.them+(r.penalties?' (pens)':'')+(actual?' · Supporters '+(actual>0?'+':'')+actual:'')});
 }

@@ -15,11 +15,11 @@ export function managerFor(c,id){return c.managerWorld?.people[c.managerWorld.jo
 function stat(m,gf,ga,expected){for(const r of [m.record,m.jobRecord]){r.played++;r.gf+=gf;r.ga+=ga;r[gf>ga?'won':gf<ga?'lost':'drawn']++;}m.recent.push({points:gf>ga?3:gf===ga?1:0,expected});m.recent=m.recent.slice(-10);}
 export function recordManagerResults(c,league){const w=c.managerWorld;if(w.season!==c.season){w.season=c.season;w.recorded={};}const clubs=new Map(league.clubs.map(t=>[t.id,t]));for(const r of c.schedule){if(r.date>c.date)continue;for(const f of r.fixtures){if(f.friendly||f.homeGoals===null||f.awayGoals===null)continue;const key=[r.date,f.home,f.away,f.competition,f.tie||'',f.leg||0].join(':');if(w.recorded[key])continue;w.recorded[key]=true;for(const id of [f.home,f.away]){const m=managerFor(c,id),other=id===f.home?f.away:f.home;if(!m||r.date<m.joined||!clubs.has(other))continue;const expected=clamp(1.35+(strength(clubs.get(id))-strength(clubs.get(other)))*.035+(f.neutral?0:id===f.home?.15:-.15),.55,2.25);stat(m,id===f.home?f.homeGoals:f.awayGoals,id===f.home?f.awayGoals:f.homeGoals,expected);}}}}
 function leave(c,m,reason){m.history.push({clubId:m.clubId,from:m.joined,to:c.date,reason,record:{...m.jobRecord}});m.history=m.history.slice(-12);delete c.managerWorld.jobs[m.clubId];m.clubId=null;}
-function hire(c,m,clubId){m.clubId=clubId;m.joined=c.date;m.jobRecord=emptyRecord();m.recent=[];m.pressureMonths=0;m.confidence=65;c.managerWorld.jobs[clubId]=m.id;}
-export function dismissPlayerManager(c,league){
+function hire(c,m,clubId){m.clubId=clubId;m.joined=c.date;m.jobRecord=emptyRecord();m.reviewedGames=0;m.recent=[];m.pressureMonths=0;m.confidence=65;c.managerWorld.jobs[clubId]=m.id;}
+export function dismissPlayerManager(c,league,reason="dismissed"){
  const old=managerFor(c,c.clubId),team=league.clubs.find(t=>t.id===c.clubId);
  if(!old||old.fictional||!team)return null;
- leave(c,old,'dismissed');old.lastExit=c.date;
+ leave(c,old,reason);old.lastExit=c.date;
  hire(c,replacement(c,league,team,false),team.id);
  return old.id;
 }
@@ -34,7 +34,55 @@ function replacement(c,league,t,allowMove=true){const w=c.managerWorld,eligible=
 export function changeManager(c,league,clubId,reason='dismissed',{caretaker=false}={}){if(clubId===c.clubId&&!c.employment?.dismissal)return false;const old=managerFor(c,clubId),t=league.clubs.find(x=>x.id===clubId);if(!old||!t)return false;leave(c,old,reason);old.lastExit=c.date;if(reason==='retired')old.retired=true;const incoming=replacement(c,league,t,!caretaker),from=incoming.clubId;let donorReplacement=null;if(from){leave(c,incoming,'moved');incoming.lastExit=c.date;const donor=league.clubs.find(x=>x.id===from);donorReplacement=replacement(c,league,donor,false);hire(c,donorReplacement,from);}hire(c,incoming,clubId);const names=id=>c.names?.[id]||league.clubs.find(x=>x.id===id)?.name||id;
  const text=`${names(clubId)}: ${old.name} ${reason==='dismissed'?'is dismissed':reason==='retired'?'retires':'steps down'}. ${incoming.name} ${caretaker?'takes caretaker charge':from?'moves from '+names(from):'takes charge'}.${from?' '+donorReplacement.name+' takes over at '+names(from)+'.':''}`;
  c.news.push({date:c.date,kind:'manager-change',clubId,important:true,text});c.managerWorld.events.push({date:c.date,clubId,out:old.id,in:incoming.id,from,reason,caretaker,text});c.managerWorld.events=c.managerWorld.events.slice(-100);return true;}
-export function managerDay(c,league){initialiseManagers(c,league);recordManagerResults(c,league);const w=c.managerWorld,month=c.date.slice(0,7);if(!monthEnd(c.date)||w.lastMonth===month)return;w.lastMonth=month;let changes=0;for(const t of league.clubs){if(t.id===c.clubId&&!c.employment?.dismissal)continue;const m=managerFor(c,t.id),n=m.recent.length,tenure=days(m.joined,c.date),delta=m.recent.reduce((a,r)=>a+r.points-r.expected,0);m.confidence=Math.round(clamp(65+delta*4,5,95));m.pressureMonths=n>=8&&m.confidence<30?m.pressureMonths+1:0;const summer=c.date.slice(5,7)==='06',age=Number(c.date.slice(0,4))-m.birthYear;let reason=null;if(m.pressureMonths>=2&&tenure>=90)reason='dismissed';else if(summer&&tenure>=365&&age>=68)reason='retired';else if(summer&&tenure>=540&&hash(m.id+month)%12===0)reason='resigned';if(reason&&changes<3){changeManager(c,league,t.id,reason,{caretaker:c.employment?.enabled===true});changes++;}}}
+function settleCaretakers(c,league){
+ const w=c.managerWorld;
+ for(const event of w.events){
+  if(!event.caretaker||event.confirmedOn||days(event.date,c.date)<=21)continue;
+  const id=event.clubId,m=managerFor(c,id);
+  if(!m||m.id!==event.in||m.joined!==event.date)continue;
+  if(c.employment?.dismissal&&c.employment.applications?.some(a=>a.clubId===id&&a.caretakerId===m.id&&['pending','offered'].includes(a.status)))continue;
+  event.confirmedOn=c.date;
+  if(days(event.date,c.date)>45)continue; // Do not replay old appointments on load.
+  const name=c.names?.[id]||league.clubs.find(t=>t.id===id)?.name||id;
+  c.news.push({date:c.date,kind:'manager-change',clubId:id,text:name+' have given '+m.name+' the job permanently.'});
+ }
+}
+export function managerDay(c,league){
+ initialiseManagers(c,league);recordManagerResults(c,league);
+ const w=c.managerWorld,month=c.date.slice(0,7);
+ if(w.checkedJobs!==c.date){settleCaretakers(c,league);w.checkedJobs=c.date;}
+ if(!monthEnd(c.date)||w.lastMonth===month)return;
+ w.lastMonth=month;
+ const candidates=[];
+ for(const t of league.clubs){
+  if(t.id===c.clubId&&!c.employment?.dismissal)continue;
+  const m=managerFor(c,t.id),n=m.recent.length,tenure=days(m.joined,c.date);
+  const delta=m.recent.reduce((a,r)=>a+r.points-r.expected,0);
+  const played=m.jobRecord.played;
+  if(m.reviewedGames!==played){
+   m.reviewedGames=played;
+   m.confidence=Math.round(clamp(65+delta*4,5,95));
+   const under=n>=8&&m.confidence<30;
+   if(under&&!m.pressureMonths){
+    const pts=m.recent.reduce((sum,r)=>sum+r.points,0);
+    c.news.push({date:c.date,kind:'manager-change',clubId:t.id,text:(c.names?.[t.id]||t.name)+' board review '+m.name+'’s position after '+pts+' points from '+n+' matches.'});
+   }
+   m.pressureMonths=under?(m.pressureMonths||0)+1:0;
+  }
+  const summer=c.date.slice(5,7)==='06',age=Number(c.date.slice(0,4))-m.birthYear;
+  let reason=null;
+  if(m.pressureMonths>=2&&tenure>=90)reason='dismissed';
+  else if(summer&&tenure>=365&&age>=68)reason='retired';
+  else if(summer&&tenure>=540&&hash(m.id+month)%12===0)reason='resigned';
+  if(reason)candidates.push({id:t.id,manager:m.id,reason,priority:reason==='dismissed'?m.confidence:100});
+ }
+ let changes=0;
+ for(const item of candidates.sort((a,b)=>a.priority-b.priority)){
+  if(changes>=3)break;
+  if(managerFor(c,item.id)?.id!==item.manager)continue;
+  if(changeManager(c,league,item.id,item.reason,{caretaker:true}))changes++;
+ }
+}
 export function pendingBoardReview(c){return c.managerReviewState?.reports.find(r=>!r.read);}
 export function boardReviewDay(c,a,{weekly=0}={}){const st=c.managerReviewState;if(!st||!monthEnd(c.date)||st.lastMonth===c.date.slice(0,7))return null;st.lastMonth=c.date.slice(0,7);const months=(Number(c.date.slice(0,4))-Number(st.anchor.slice(0,4)))*12+Number(c.date.slice(5,7))-Number(st.anchor.slice(5,7))+1;
  const pressing=(a.played>=6&&a.board<40)||c.balance<0||a.forecast<0,wasMonthly=st.monthly;st.monthly=pressing;if(months%3!==0&&!pressing&&!wasMonthly)return null;

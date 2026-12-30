@@ -20,11 +20,11 @@ export function settleClubFee(c,league,from,to,fee){
 }
 
 function lineup(pool,slots){const picks=assignSquad([...pool].sort((a,b)=>a.id.localeCompare(b.id)),slots,(p,pos)=>suitsRole(p,pos)?10000+effective(p,pos):-1e6),byId=new Map(pool.map(p=>[p.id,p]));return {filled:picks.filter(Boolean).length,quality:picks.reduce((n,id,i)=>n+(id?effective(byId.get(id),slots[i]):0),0)};}
-export function buyerAssessment(c,league,p,buyerId,fee=0){
+export function buyerAssessment(c,league,p,buyerId,fee=0,candidates=league.players){
  const buyer=league.clubs.find(x=>x.id===buyerId),no=reason=>({interested:false,acceptable:false,reason,maxFee:0,openingFee:0});
  if(!buyer||buyerId===c.clubId||!p||owner(c,p)===buyerId)return no('The player is no longer a transfer target for this club.');
  if(!active(c,p)||p.academy||(c.players?.[p.id]?.retirementAfterSeason||Infinity)<=c.season||c.players?.[p.id]?.unregistered||c.loans?.[p.id]||c.futureTransfers?.some(t=>t.id===p.id&&t.status==='agreed'))return no('The player is unavailable for a permanent transfer.');
- const registered=league.players.filter(x=>owner(c,x)===buyerId&&active(c,x)&&!c.players?.[x.id]?.unregistered);
+ const registered=candidates.filter(x=>owner(c,x)===buyerId&&active(c,x)&&!c.players?.[x.id]?.unregistered);
  if(registered.length>=26)return no('The buying club has reached its recruitment squad limit.');
  const leaving=x=>(c.players?.[x.id]?.retirementAfterSeason||Infinity)<=c.season||c.futureTransfers?.some(t=>t.id===x.id&&t.status==='agreed'&&t.to!==buyerId);
  const pool=registered.filter(x=>!x.academy&&!c.loans?.[x.id]&&!leaving(x)),slots=formationSlots(buyer.formation),before=lineup(pool,slots),after=lineup([...pool,p],slots),gain=after.quality-before.quality;
@@ -41,20 +41,87 @@ export function buyerAssessment(c,league,p,buyerId,fee=0){
  const acceptable=Number.isFinite(fee)&&fee>=0&&fee<=maxFee;
  return {interested:true,acceptable,reason:acceptable?reason:'The fee exceeds the club’s current valuation or wage-reserve limit.',role,upgrade,wage,reserve,funds,maxFee,openingFee};
 }
+// Recruitment preferences break ties only after the existing financial and squad checks.
+export function recruitmentFit(c,team,p){
+ const m=c.managerWorld?.people?.[c.managerWorld.jobs?.[team.id]];
+ const style=m?.style||team.style;
+ const role={Direct:['ST','CB','LW','RW'],Possession:['DM','CM','AM'],Counter:['ST','LW','RW','LB','RB'],'High press':['ST','CM','DM','LW','RW']}[style]||[];
+ const known=!!m?.history?.some(h=>h.clubId===owner(c,p)&&(!p.birthDate||Number(h.to.slice(0,4))-Number(p.birthDate.slice(0,4))>=16)&&!(c.transferHistory||[]).some(d=>d.id===p.id&&d.to===h.clubId&&d.date>h.to));
+ const fits=role.includes(p.primary);
+ return {bonus:(known?5:0)+(fits?3:0)+(style==='High press'&&p.age<25?1:0),reason:known?'Their manager previously worked at this club.':fits?'Fits their '+style.toLowerCase()+' system.':''};
+}
+const openBid=o=>!o.incoming&&['new','counter','pending'].includes(o.status);
+const level=t=>((t?.attack||65)+(t?.defence||65))/2;
+const nextDate=(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10);
+function submitBids(c,league,p,ids){
+ if(!p||owner(c,p)!==c.clubId||c.offers.some(o=>o.id===p.id&&openBid(o)))return;
+ const state=c.players?.[p.id],seller=league.clubs.find(t=>t.id===c.clubId);
+ const bids=[];
+ for(const id of ids){
+  const t=league.clubs.find(x=>x.id===id);
+  if(!t)continue;
+  const a=buyerAssessment(c,league,p,id);
+  if(!a.interested)continue;
+  const fee=bids.length?Math.min(a.maxFee,Math.max(a.openingFee,Math.round(bids[0].fee*1.06/1000)*1000)):a.openingFee;
+  if(!fee||fee>a.maxFee)continue;
+  const pull=!!state?.ambitious&&level(t)>=level(seller)+6&&a.upgrade;
+  const fit=recruitmentFit(c,t,p);
+  const offer={id:p.id,clubId:id,fee,status:'new',feedback:a.reason,detail:fit.reason,pull,submitted:c.date};
+  bids.push(offer);
+  c.offers.push(offer);
+  c.news.push({date:c.date,kind:'offer',playerId:p.id,clubId:c.clubId,buyerId:id,text:t.name+(bids.length>1?' enter the bidding for ':' bid for ')+p.name+' at £'+fee.toLocaleString('en-GB')+'. '+(pull?'The player is keen to talk.':fit.reason||a.reason)});
+ }
+ if(!bids.length)c.news.push({date:c.date,kind:'transfer',clubId:c.clubId,playerId:p.id,text:'Interest in '+p.name+' has cooled. No bid followed.'});
+}
+export function declineBid(c,league,o){
+ if(!o||!['new','counter'].includes(o.status))return;
+ o.status='rejected';
+ const state=c.players?.[o.id],p=league.players.find(x=>x.id===o.id);
+ if(!o.pull||o.incoming||!state||!p||owner(c,p)!==c.clubId||state.lastBlockedBid===o.submitted)return;
+ state.lastBlockedBid=o.submitted;
+ state.happiness=Math.max(0,(state.happiness??70)-5);
+ state.reason='Disappointed that the club turned down a move.';
+ if(state.happiness<35&&!state.request)state.request='transfer';
+ c.news.push({date:c.date,kind:'transfer',clubId:c.clubId,playerId:p.id,text:p.name+' is disappointed at the rejected bid. Happiness '+state.happiness+'/100.'+(state.request==='transfer'?' Wants a transfer.':'')});
+}
 export function transferOfferDay(c,league,random=Math.random,generate=true){
  for(const o of (c.offers||[]).filter(x=>!x.incoming&&x.status==='pending')){
   const p=league.players.find(x=>x.id===o.id),assessment=p&&owner(c,p)===c.clubId?buyerAssessment(c,league,p,o.clubId,o.fee):null;
   o.status=assessment?.acceptable?'new':'rejected';o.feedback=assessment?.reason||'The player is no longer available from your club.';
   c.news.push({date:c.date,kind:'offer',playerId:o.id,clubId:c.clubId,buyerId:o.clubId,text:`${league.clubs.find(x=>x.id===o.clubId)?.name||'Buying club'} ${o.status==='new'?'accepted':'declined'} your counter proposal for ${p?.name||'the player'}. ${o.feedback}`});
  }
- if(!generate||random()>=(c.managementMode==='streamlined'?.025:.10)||(c.offers||[]).filter(o=>['new','counter'].includes(o.status)).length>=2)return;
- const candidates=league.players.filter(p=>owner(c,p)===c.clubId&&active(c,p)&&!p.academy&&!c.players?.[p.id]?.unregistered&&!c.loans?.[p.id]&&!c.futureTransfers?.some(t=>t.id===p.id&&t.status==='agreed')&&!c.offers.some(o=>o.id===p.id&&['new','pending','counter'].includes(o.status)));
+ const lead=c.marketLead;
+ if(lead){
+  if(!Array.isArray(lead.buyers)||!/^\d{4}-\d{2}-\d{2}$/.test(lead.due)||!Number.isFinite(Date.parse(lead.due))||lead.clubId!==c.clubId||lead.season!==c.season){delete c.marketLead;}
+  else if(c.date>=lead.due){
+   delete c.marketLead;
+   if(c.date<=nextDate(lead.due,5))submitBids(c,league,league.players.find(p=>p.id===lead.id),lead.buyers);
+   return;
+  }else return;
+ }
+ if(!generate||random()>=(c.managementMode==='streamlined'?.025:.10)||c.offers.some(openBid))return;
+ const candidates=league.players.filter(p=>owner(c,p)===c.clubId&&active(c,p)&&!p.academy&&!(c.players?.[p.id]?.retainedUntil>c.date)&&!c.players?.[p.id]?.unregistered&&!c.loans?.[p.id]&&!c.futureTransfers?.some(t=>t.id===p.id&&t.status==='agreed')&&!c.offers.some(o=>o.id===p.id&&(openBid(o)||o.submitted&&nextDate(o.submitted,30)>c.date)));
  if(!candidates.length)return;
  const start=Math.floor(random()*candidates.length);
- for(let n=0;n<candidates.length;n++){
-  const p=candidates[(start+n)%candidates.length],buyers=league.clubs.map(b=>({id:b.id,a:buyerAssessment(c,league,p,b.id)})).filter(x=>x.a.interested);
-  if(!buyers.length)continue;const pick=buyers[Math.floor(random()*buyers.length)];
-  c.offers.push({id:p.id,clubId:pick.id,fee:pick.a.openingFee,status:'new',feedback:pick.a.reason});
-  c.news.push({date:c.date,kind:'offer',playerId:p.id,clubId:c.clubId,buyerId:pick.id,text:`${league.clubs.find(x=>x.id===pick.id).name} offered for ${p.name}. ${pick.a.reason} Review the proposal in Squad → Transfers.`});break;
+ // Only these players affect a buyer's XI, wage comparisons and loan shares.
+ const rosters=new Map(league.clubs.map(t=>[t.id,[]]));
+ for(const q of league.players){
+  const team=owner(c,q),parent=c.loans?.[q.id]?.parent;
+  rosters.get(team)?.push(q);
+  if(parent&&parent!==team)rosters.get(parent)?.push(q);
+ }
+ // Limit background work on a calendar tick.
+ for(let n=0;n<Math.min(candidates.length,3);n++){
+  const p=candidates[(start+n)%candidates.length];
+  const buyers=league.clubs.filter(b=>b.id!==c.clubId).map(b=>({b,a:buyerAssessment(c,{clubs:league.clubs,players:rosters.get(b.id)},p,b.id)})).filter(x=>x.a.interested)
+   .map(({b,a})=>({b,score:recruitmentFit(c,b,p).bonus+(a.upgrade?4:0)+random()*5})).sort((a,b)=>b.score-a.score);
+  if(!buyers.length)continue;
+  const shortlist=buyers.slice(0,buyers.length>1&&random()<.42?2:1);
+  const ids=shortlist.map(x=>x.b.id);
+  if(!c.managerWorld){submitBids(c,league,p,ids);return;}
+  c.marketLead={id:p.id,clubId:c.clubId,season:c.season,buyers:ids,due:nextDate(c.date,2)};
+  const names=shortlist.map(x=>x.b.name).join(' and ');
+  c.news.push({date:c.date,kind:'transfer',clubId:c.clubId,playerId:p.id,text:'Transfer rumour · '+names+' tracking '+p.name+'. No offer yet.'});
+  return;
  }
 }

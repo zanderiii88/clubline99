@@ -1,7 +1,7 @@
 export const SCOTTISH_EXISTING=['EU001','EU051','EU052','EU053'];
 export const scottishClub=id=>SCOTTISH_EXISTING.includes(id)||/^SC\d{2}$/.test(id);
 export const scottishPlayable=id=>SCOTTISH_EXISTING.includes(id)||/^SC(0[1-6]|1[1-9]|20)$/.test(id);
-export const scottishCareer=c=>scottishClub(c?.clubId);
+export const scottishCareer=c=>scottishClub(c?.cupNation&&c.cupNation.season===c.season?c.cupNation.clubId:c?.clubId);
 export const domesticCupName=(c,id)=>id==='fa-cup'?(scottishCareer(c)?'Scottish Cup':'FA Cup'):(scottishCareer(c)?'Scottish League Cup':'League Cup');
 export const HAMPDEN_ID='hampstead-park';
 export function mergeScotland(league,data){

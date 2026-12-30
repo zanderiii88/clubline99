@@ -1,5 +1,5 @@
-import {createSimulation, setTactic, adjustPlan, instructPlayer} from './possession-sim.js?v=1.202.0';
-import {labAnchor, labShape} from './lab-tactics.js?v=1.202.0';
+import {createSimulation, setTactic, adjustPlan, instructPlayer} from './possession-sim.js?v=1.220.0';
+import {labAnchor, labShape} from './lab-tactics.js?v=1.220.0';
 import {formationSlots} from './formations.js?v=1.100.0';
 import {cornerOutput,isPitchCorner,penaltyIncidentText} from './match-incidents.js?v=1.193.0';
 
@@ -44,9 +44,11 @@ export function careerPitchResult(sim, clubs, homeSide) {
  const resolvedShots=new Set();
  const minuteAt=seconds=>Math.max(1,Math.min(90,Math.ceil(seconds/60)));
  for(const e of sim.events){
-  const minute=minuteAt(e.second), playerId=ids.get(e.actorId), team=clubs[e.team];
-  const note={minute,playerId,team,text:e.text};
-  if(e.type==='substitution'){
+  const minute=e.matchMinute??minuteAt(e.second), playerId=ids.get(e.actorId), team=clubs[e.team];
+  const note={minute,playerId,team,text:e.text,...(typeof e.minuteLabel==="string"?{addedLabel:e.minuteLabel}:{})};
+  if(e.type==='offside'&&e.releasePosition?.margin<.6){
+   events.push({...note,type:'offside',closeFlag:true});
+  }else if(e.type==='substitution'){
    const out=ids.get(e.outgoingId);
    played[out].end??=minute;
    played[playerId]={start:minute,end:null};
@@ -83,8 +85,8 @@ export function careerPitchResult(sim, clubs, homeSide) {
  }
  const totals=sim.stats[0].possession+sim.stats[1].possession;
  const cornerStats=cornerOutput(sim.events);
- const statLine=({shots,shotsOnTarget,yellows,reds,passes,completed,corners,penalties,fouls,offsides,saves,blocks,crosses,cutbacks,longBalls,takeOns,throughBalls=0,throughBallsCompleted=0,oneTwos=0,oneTwosCompleted=0})=>
-  ({shots,onTarget:shotsOnTarget,yellow:yellows,red:reds,passes,completed,corners,penalties,fouls,offsides,saves,blocks,crosses,cutbacks,longBalls,takeOns,throughBalls,throughBallsCompleted,oneTwos,oneTwosCompleted});
+ const statLine=({woodwork=0,shots,shotsOnTarget,yellows,reds,passes,completed,corners,penalties,fouls,offsides,saves,blocks,crosses,cutbacks,longBalls,takeOns,throughBalls=0,throughBallsCompleted=0,oneTwos=0,oneTwosCompleted=0})=>
+  ({woodwork,shots,onTarget:shotsOnTarget,yellow:yellows,red:reds,passes,completed,corners,penalties,fouls,offsides,saves,blocks,crosses,cutbacks,longBalls,takeOns,throughBalls,throughBallsCompleted,oneTwos,oneTwosCompleted});
  return {homeGoals:sim.score[homeSide],awayGoals:sim.score[1-homeSide],played,events,
   goalCounts:goals,assistCounts:assists,cardCounts:cards,injured,
   stats:{home:{...statLine(sim.stats[homeSide]),...cornerStats[homeSide]},
