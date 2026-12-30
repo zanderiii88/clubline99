@@ -1,5 +1,5 @@
-import {createSimulation, setTactic, adjustPlan, instructPlayer} from './possession-sim.js?v=1.220.0';
-import {labAnchor, labShape} from './lab-tactics.js?v=1.220.0';
+import {createSimulation, setTactic, adjustPlan, instructPlayer} from './possession-sim.js?v=1.221.0';
+import {labAnchor, labShape} from './lab-tactics.js?v=1.221.0';
 import {formationSlots} from './formations.js?v=1.100.0';
 import {cornerOutput,isPitchCorner,penaltyIncidentText} from './match-incidents.js?v=1.193.0';
 

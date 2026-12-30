@@ -1,7 +1,7 @@
 import {clubMovements,recordTransfer} from './transfer-history.js?v=1.194.1';
 import {cycleStadiumField,stadiumChoice,buildDurationLabel} from './stadium-cycling.js?v=1.126.0';
 import {passageOfPlay} from './match-commentary.js?v=1.125.0';
-import {applyHistoricalManagers,managerNameText} from './historical-managers.js?v=1.220.0';
+import {applyHistoricalManagers,managerNameText} from './historical-managers.js?v=1.221.0';
 import {stadiumSectionReview} from './stadium-review.js?v=1.120.0';
 let stadiumVisual='preview';
 function stadiumVisualMode(){return stadiumVisual==='target'&&!career.stadiumBlueprint?'preview':stadiumVisual;}
@@ -28,14 +28,14 @@ import {stadiumProject,activeStadiumProject} from './stadium-project.js?v=1.108.
 import {youthOpportunities} from './youth-opportunities.js?v=1.116.0';
 import {recordTacticalState,recordTacticalMinute,sealTacticalRecord,tacticalSpells} from './tactical-review.js?v=1.102.0';
 import {sellerAssessment} from './seller-assessment.js?v=1.101.0';
-import {initialiseAIFunding,refreshAIFunding} from './ai-transfer-funding.js?v=1.124.0';
-import {declineBid,buyerAssessment,clubTransferFunds,settleClubFee,transferOfferDay} from './transfer-interest.js?v=1.220.0';
+import {initialiseAIFunding,refreshAIFunding} from './ai-transfer-funding.js?v=1.221.0';
+import {declineBid,buyerAssessment,clubTransferFunds,settleClubFee,transferOfferDay} from './transfer-interest.js?v=1.221.0';
 import {successionPlan} from './succession-planning.js?v=1.116.0';
-import {recordLocalReaction,clubRivals,initialiseMedia,refreshMedia,mediaDay,pendingMedia,respondMedia,mediaChoices,postMatchMedia,settleMediaResults,validMedia,relationshipLabel,managerPersonality} from './manager-media.js?v=1.220.0';
+import {recordLocalReaction,clubRivals,initialiseMedia,refreshMedia,mediaDay,pendingMedia,respondMedia,mediaChoices,postMatchMedia,settleMediaResults,validMedia,relationshipLabel,managerPersonality} from './manager-media.js?v=1.221.0';
 let mediaOpen=null;
 import {retirementOutlook} from './retirement-planning.js?v=1.95.0';
 import {registerRealNames,applyRealNames,nameTranslator} from './real-names.js?v=1.93.0';
-import {normalisePitchContinuity,restoreMatchControl,validLiveMatch} from './match-control.js?v=1.220.0';
+import {normalisePitchContinuity,restoreMatchControl,validLiveMatch} from './match-control.js?v=1.221.0';
 import {developmentAssessment} from './development-context.js?v=1.91.0';
 import {commercialIncome,runningCosts,transferFunds,attendanceShare,financeWeek,cashOutlook} from './finance-model.js?v=1.124.0';
 import {mergeScotland,scottishClub,scottishCareer,domesticCupName,HAMPDEN_CLUB} from './scottish-world.js?v=1.89.0';
@@ -50,13 +50,13 @@ import {initialisePlayerProgress,trackPlayer,recordPlayerProgress,progressSummar
 import {SQUAD_ROLES,expectedRole,termsDemand,negotiationStatus,negotiateTerms,validTerms,commitTerms,roleAssessment} from './negotiations.js?v=1.90.0';
 import {HISTORICAL_WINNERS} from './historical-winners.js?v=1.74.0';
 import {generatedIdentity,COUNTRIES,flagMarkup,initialiseNationalities} from './nationalities.js?v=1.89.0';
-import {dismissPlayerManager,initialiseManagers,managerFor,managerDay,recordManagerResults,boardReviewDay,pendingBoardReview,appointPlayerManager} from './managers.js?v=1.220.0';
+import {dismissPlayerManager,initialiseManagers,managerFor,managerDay,recordManagerResults,boardReviewDay,pendingBoardReview,appointPlayerManager} from './managers.js?v=1.221.0';
 import {applyForManagerJob,availableManagerJobs,managerJobOffer,reviewEmployment,updateManagerMarket,validEmployment} from './employment.js?v=1.193.0';
 let boardReviewOpen=null;
 import {encodeCareer,decodeCareer} from './career-storage.js?v=1.74.0';
-import {worldTransferDay} from './world-transfers.js?v=1.220.0';
-import {youthReadiness} from './world-development.js?v=1.220.0';
-import {registerNumber,loanCandidates,loanDestinations,acceptLoan,returnLoan,recordLoanMinutes,loanDay} from './loans.js?v=1.220.0';
+import {worldTransferDay} from './world-transfers.js?v=1.221.0';
+import {youthReadiness} from './world-development.js?v=1.221.0';
+import {registerNumber,loanCandidates,loanDestinations,acceptLoan,returnLoan,recordLoanMinutes,loanDay} from './loans.js?v=1.221.0';
 let loanReviewPlayer=null;
 import {attributes,attributeGroups,attributeEstimate,attributeImpact} from './player-attributes.js?v=1.74.0';
 import {normaliseName,playerAliases} from './player-aliases.js?v=1.74.0';
@@ -86,7 +86,7 @@ const competitionId=()=>browsedDivision||divisionOf(career);
 const ownDivisionName=()=>divisionInfo(divisionOf(career)).name;
 const ownLeague=()=>divisionLeague(career,source);
 import {updateChecklist,checklistRows,setChecklistChecked} from './manager-checklist.js?v=1.74.0';
-import {dressingRoomStyle,CLUB_STORIES,BOOKING_TYPES,validClubLife,initialiseClubLife,advanceClubLife,resolveClubStory,respondToBooking,activeStadiumEvent,bookingConflict,bookingWindow} from './club-events.js?v=1.220.0';
+import {dressingRoomStyle,CLUB_STORIES,BOOKING_TYPES,validClubLife,initialiseClubLife,advanceClubLife,resolveClubStory,respondToBooking,activeStadiumEvent,bookingConflict,bookingWindow} from './club-events.js?v=1.221.0';
 import {clubPayroll,clubWageOutlook} from './wage-planning.js?v=1.116.0';
 import {WELCOME_STOPS,topClubPlayers} from './career-guidance.js?v=1.74.0';
 import {formationPitch} from './formation-board.js?v=1.74.0';
@@ -103,11 +103,11 @@ let playerReturnRoute=null,swapFeedback=null,outcomeCard=null,streamDecisionOpen
 const isStreamlined=()=>career?.managementMode==='streamlined';
 const preparedSurfaces=new WeakSet();
 import {TRAINING_MODES,TRAINING_POSITIONS,initialiseTraining,trainingMode,beginTrainingDay,trainingDay,setPositionTraining} from './training.js?v=1.91.0';
-import {estimatedBid,saleAssessment,signingAssessment,recruitmentRecommendations,recruitmentAlternatives,suitsRole} from './recruitment.js?v=1.220.0';
+import {estimatedBid,saleAssessment,signingAssessment,recruitmentRecommendations,recruitmentAlternatives,suitsRole} from './recruitment.js?v=1.221.0';
 let recruitmentPosition='priority',preMatchBriefOpen=false;
 import {initialiseContracts,contractStatus,contractEnd,renewalDemand,renewContract,contractReminders,squadCover} from './contracts.js?v=1.90.0';
 let renewalPlayer=null;
-import {parseBackup,createBackup} from './career-backup.js?v=1.220.0';
+import {parseBackup,createBackup} from './career-backup.js?v=1.221.0';
 import {initialiseExpectations,assessSeason,updateExpectations} from './season-board.js?v=1.124.0';
 let simulationBatch=false;
 import {notifyEnabled,setNotification,notificationOptions,gettingStarted,checklistVisible,setChecklistVisible,realNamesEnabled,setRealNames} from './preferences.js?v=1.125.0';
@@ -129,7 +129,7 @@ import {initialiseDevelopment,promoteProspect,callUpProspect,returnProspect,deve
 import {sceneSvg,stadiumProfile} from './scene.js?v=1.193.0';
 import {SECTIONS,STANDS,ROOFS,REARS,FINISHES,defaultLayout,normaliseLayout,capacity,changeCost} from './stadium-model.js?v=1.74.0';
 
-const APP_VERSION='1.220.0';
+const APP_VERSION='1.221.0';
 const SAVE_KEY='clubline-career-98-r1';
 const SITES=SITE_CATALOGUE.map(s=>[s.id,s.name,s.limit]);
 const availableSites=c=>fixedSurroundings(c.id)?[[fixedSurroundings(c.id).id,fixedSurroundings(c.id).name,75000]]:SITES.filter(([, ,limit])=>c.capacity<=limit);
@@ -464,7 +464,7 @@ async function readCareerFile(input){const file=input.files?.[0];input.value='';
 function restorePreview(){if(!pendingRestore)return '';const c=pendingRestore.career;return `<div class="overlay restore-preview" role="dialog" aria-modal="true" aria-label="Restore career"><div class="modal"><h2>Restore this career?</h2><p><b>${html(c.names?.[c.clubId]||club(c.clubId)?.name)}</b> · Season ${c.season||1}</p><p>${fmtDate(c.date)} · Balance ${fmtMoney(c.balance)}</p><p>This replaces the current career on this device. A copy of your previous career will remain available to download in Options. Music, FX and notification settings are retained.</p>${pendingRestore.match?.phase==='live'?'<p>Your live match will be restored paused.</p>':''}<div class="modal-actions"><button class="btn primary" data-action="backup-confirm">Restore career</button><button class="btn" data-action="backup-cancel">Cancel</button></div></div></div>`}
 function restoreCareer(){if(!pendingRestore)return;const incoming=structuredClone(pendingRestore),priorCareer=career,priorSource=source,priorMatch=match;let old,previous;restoreMatchControl(incoming.match);try{old=localStorage.getItem(SAVE_KEY);previous=localStorage.getItem('clubline-before-restore');if(old)localStorage.setItem('clubline-before-restore',old);localStorage.setItem(SAVE_KEY,encodeCareer(incoming));if(!load())throw Error('Could not load this career.');pendingRestore=null;navOpen=false;focusMode=false;noticesOpen=false;titleOptionsOpen=false;transferReview=null;instructionPlayer=null;selectedPlayer=null;selectedSlot=null;clearInterval(timer);clearTimeout(autoResumeTimer);rotationScroll.clear();view='career';save();render();toast('Career restored.')}catch{career=priorCareer;source=priorSource;match=priorMatch;try{if(old!==undefined){if(old)localStorage.setItem(SAVE_KEY,old);else localStorage.removeItem(SAVE_KEY);if(previous)localStorage.setItem('clubline-before-restore',previous);else localStorage.removeItem('clubline-before-restore');if(old)load()}}catch{}pendingRestore=null;render();toast('Restore failed. Your previous save has been retained.')}}
 function titleView(){const saved=hasSave();return `<div class="app-shell title-screen artwork-title"><div class="cover-haze" aria-hidden="true"></div><div class="cover-frame"><picture class="cover-picture"><source media="(orientation:portrait)" srcset="assets/clubline-99-cover-mobile.webp?v=${APP_VERSION}"><img class="cover-art" src="assets/clubline-99-cover.webp?v=${APP_VERSION}" alt="Clubline 99: retro football club management artwork"></picture><img class="cover-logo" src="assets/clubline-logo.png?v=1.74.0" alt="CLUBLINE 99"><nav class="cover-menu" aria-label="Main menu"><span class="cover-menu-heading">Your club. Your call.</span> ${saved?'<button class="btn primary" data-action="continue">Continue career</button>':''}
-  <button class="btn ${saved?'':'primary'}" data-action="new-game">New career</button><button class="btn" data-action="title-options">Options</button><button class="btn" data-action="check-update" ${checkingUpdate?'disabled':''}>${checkingUpdate?'Checking…':'Updates'}</button>${availableVersion?'<button class="btn primary" data-action="load-update">Load update</button>':''}<div class="start-audio" data-audio-controls><label><input type="checkbox" data-audio-setting="musicMuted" ${audioState().musicMuted?'checked':''}> Music off</label><label><input type="checkbox" data-audio-setting="effectsMuted" ${audioState().effectsMuted?'checked':''}> FX off</label></div><span class="cover-build">v${APP_VERSION}</span>${updateMessage?`<p class="cover-update-status" role="status">${html(updateMessage)}</p>`:''}</nav></div>${titleOptionsOpen?`<div class="overlay title-options-overlay" role="dialog" aria-modal="true" aria-label="Options"><div class="modal"><div class="modal-head"><h2>Options</h2><button class="btn slim" data-action="close-title-options">Close ×</button></div>${audioControls()}<club-screen-awake></club-screen-awake>${notificationOptions()}${backupControls()}${gettingStarted()}${leagueRules()}<a class="btn lab-shortcut" href="match-lab.html?v=1.220.0">Developer · Match test</a></div></div>`:''}${restorePreview()}</div>`}
+  <button class="btn ${saved?'':'primary'}" data-action="new-game">New career</button><button class="btn" data-action="title-options">Options</button><button class="btn" data-action="check-update" ${checkingUpdate?'disabled':''}>${checkingUpdate?'Checking…':'Updates'}</button>${availableVersion?'<button class="btn primary" data-action="load-update">Load update</button>':''}<div class="start-audio" data-audio-controls><label><input type="checkbox" data-audio-setting="musicMuted" ${audioState().musicMuted?'checked':''}> Music off</label><label><input type="checkbox" data-audio-setting="effectsMuted" ${audioState().effectsMuted?'checked':''}> FX off</label></div><span class="cover-build">v${APP_VERSION}</span>${updateMessage?`<p class="cover-update-status" role="status">${html(updateMessage)}</p>`:''}</nav></div>${titleOptionsOpen?`<div class="overlay title-options-overlay" role="dialog" aria-modal="true" aria-label="Options"><div class="modal"><div class="modal-head"><h2>Options</h2><button class="btn slim" data-action="close-title-options">Close ×</button></div>${audioControls()}<club-screen-awake></club-screen-awake>${notificationOptions()}${backupControls()}${gettingStarted()}${leagueRules()}<a class="btn lab-shortcut" href="match-lab.html?v=1.221.0">Developer · Match test</a></div></div>`:''}${restorePreview()}</div>`}
 async function checkForUpdates(){
  if(checkingUpdate)return;
  checkingUpdate=true;updateMessage='';availableVersion=null;render();
@@ -1782,7 +1782,7 @@ function reportStatistics(r){
 }
 function reportHeadline(r){const best=r.playerOfMatch||r.performances.slice().sort((a,b)=>b.rating-a.rating)[0];return `${r.replayRequired?`<p class="decision-note">Replay arranged: ${fmtDate(r.replayDate)}.</p>`:r.decision&&r.decision!=='full time'?`<p class="decision-note">Decided by ${html(r.decision)}${r.penalties?' · '+r.penalties.home+'–'+r.penalties.away+' on penalties':''}.</p>`:''}<p class="report-highlight">${best?(r.playerOfMatch?'Player of the match: ':'Your standout: ')+html(player(best.id)?.name)+(best.clubId?' ('+html(clubName(best.clubId))+')':'')+' · '+Number(best.rating).toFixed(1):''}${r.home?' · '+Math.round(r.attendance/(r.usableCapacity||myClub().capacity)*100)+'% of available seats filled':''}</p>`}
 function matchOverlay(includeGround=true){
- if(match.phase==='live'&&match.pitch)return '<div class="career-pitch-overlay" role="dialog" aria-modal="true" aria-label="Career pitch match"><iframe data-career-pitch title="Career pitch match" src="match-lab.html?career=1&amp;v=1.220.0"></iframe></div>';
+ if(match.phase==='live'&&match.pitch)return '<div class="career-pitch-overlay" role="dialog" aria-modal="true" aria-label="Career pitch match"><iframe data-career-pitch title="Career pitch match" src="match-lab.html?career=1&amp;v=1.221.0"></iframe></div>';
  const other=opposition(match,career.clubId),home=match.home===career.clubId;
  let body='';
  if(match.phase==='choice'&&!isStreamlined())body=`<span class="eyebrow date-pill ${Date.now()<dateFlashUntil?'date-flash':''}">${match.kind==='cup'?cupStage(match):match.friendly?'Pre-season friendly':'Matchday'} / ${fmtDate(career.date)} · ${career.time}</span><h2>${match.neutral?(match.kind==='cup'?cupStage(match)+' · ':'Neutral playoff final · '):match.friendly?'Friendly · ':''}${match.neutral?html(matchVenue().name):home?'Home at '+html(matchVenue().name):'Away at '+html(matchVenue().name)}</h2><div class="scoreline"><span>${html(clubName(match.home))}</span><strong>v</strong><span>${html(clubName(match.away))}</span></div>${!career.matchday?fixtureDayMarkup(match.fixtureDate):''}${matchReadinessBrief()}${isStreamlined()?'':preMatchBrief()}<p>Watch or simulate. Choose who handles injuries, cards and subs.</p><label class="assistant-choice"><input type="checkbox" data-assistant-choice ${match.assistant?'checked':''}> Delegate in-match decisions to assistant manager</label>${!validLineup()?'<div class="empty-note">Your XI or bench needs an available replacement. Auto pick an available side or review it before kick-off.</div>':''}<div class="modal-actions"><button class="btn primary arrow" data-action="watch-match">Watch match</button>${pitchCommentaryChoice()}<button class="btn" data-action="simulate-match" ${!validLineup()?'disabled':''}>Simulate</button><button class="btn" data-action="auto-lineup">Auto pick available XI</button><button class="btn ghost" data-action="close-choice">Back to club</button></div>`;
@@ -2731,7 +2731,7 @@ async function openCareerPitch(control=null,announced=null){
  const label=control?.textContent;
  if(control){control.disabled=true;control.textContent='Opening match…';}
  try{
-  const {createCareerPitch}=await import('./career-pitch.js?v=1.220.0');
+  const {createCareerPitch}=await import('./career-pitch.js?v=1.221.0');
   if(view!=='career'||match!==fixture||!['choice','confirm'].includes(match.phase)||!validLineup())return;
   const rival=opposition(match,career.clubId);
   const ids=[career.clubId,rival],homeSide=ids.indexOf(match.home);
@@ -2789,7 +2789,7 @@ globalThis.clublineCareerPitch={
  },
  async finish(frame,state){
   if(!activePitchFrame(frame)||state.phase!=='ended')return false;
-  const {careerPitchResult}=await import('./career-pitch.js?v=1.220.0');
+  const {careerPitchResult}=await import('./career-pitch.js?v=1.221.0');
   if(!activePitchFrame(frame))return false;
   const fixture=career.schedule.filter(r=>r.date===match.fixtureDate).flatMap(r=>r.fixtures)
    .find(f=>f.home===match.home&&f.away===match.away&&f.competition===match.competition);

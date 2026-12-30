@@ -1,7 +1,7 @@
 import {transferFee} from './transfer-search.js?v=1.93.0';
 import {assignSquad} from './squad-selection.js?v=1.87.0';
 import {commitTerms,validTerms} from './negotiations.js?v=1.90.0';
-import {recruitmentFit,buyerAssessment,clubTransferFunds,settleClubFee} from './transfer-interest.js?v=1.220.0';
+import {recruitmentFit,buyerAssessment,clubTransferFunds,settleClubFee} from './transfer-interest.js?v=1.221.0';
 import {sellerAssessment} from './seller-assessment.js?v=1.101.0';
 import {contractStatus} from './contracts.js?v=1.90.0';
 import {formationSlots} from './formations.js?v=1.100.0';
@@ -9,7 +9,7 @@ import {suitsRole} from './recruitment.js?v=1.93.0';
 import {divisionOf} from './divisions.js?v=1.93.0';
 import {clubPayroll} from './wage-planning.js?v=1.116.0';
 import {hash} from './player-attributes.js?v=1.74.0';
-import {registerNumber,startLoan} from './loans.js?v=1.220.0';
+import {registerNumber,startLoan} from './loans.js?v=1.221.0';
 import {recordTransfer} from './transfer-history.js?v=1.194.1';
 
 const owner = (c,p) => c.owners[p.id] || p.clubId;

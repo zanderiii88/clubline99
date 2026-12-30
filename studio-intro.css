@@ -57,12 +57,14 @@ body:has(.studio-intro) { background: #000; }
  background: radial-gradient(circle, #f1f4dc 0 3px, transparent 4px);
 }
 
+.studio-grass { position:absolute; inset:0; width:100%; height:100%; }
+.studio-grass ~ .studio-circle { display:none; }
 .studio-floodlight {
  position: absolute;
  inset: 0;
  background:
-  radial-gradient(circle at var(--x) var(--y), #f2ffe47a, #e1ffc030 9%, transparent 33%),
-  radial-gradient(ellipse at var(--x) var(--y), #dbffc230, transparent 65%);
+  radial-gradient(circle at var(--x) var(--y), #f6ffffef, #dcfcff55 4%, #c4faff16 14%, transparent 32%),
+  radial-gradient(ellipse at var(--x) var(--y), #ddffe51a, transparent 58%);
  opacity: .65;
  animation: studio-lamp .48s ease-out var(--delay) both;
 }
@@ -76,7 +78,7 @@ body:has(.studio-intro) { background: #000; }
  position: relative;
  width: min(74vw, 71vh, 560px);
  height: auto;
- filter: drop-shadow(0 4px 9px #020703) drop-shadow(0 1px 3px #020703);
+ filter: drop-shadow(0 0 1px #fffde1) drop-shadow(0 0 1px #fffde1) drop-shadow(0 0 5px #fffad9aa) drop-shadow(0 4px 5px #001408);
  animation: studio-logo-in .75s ease-out 1.85s both;
 }
 
