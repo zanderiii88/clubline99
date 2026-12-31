@@ -1,7 +1,7 @@
 import {scottishClub,scottishCareer} from './scottish-world.js?v=1.89.0';
 import {insertCupFixture,cupAfter} from './cup-scheduling.js?v=1.193.0';
 import {divisionTable,domesticClub} from './divisions.js?v=1.93.0';
-import {clQualified} from './champions-league.js?v=1.93.0';
+import {clQualified} from './champions-league.js?v=1.233.0';
 export const UC_ID='uefa-cup';
 export const UC_OPENING_ENGLISH=['C02','C03','C09','C11','EU001','SC01','SC05','EU052'];
 export const ucFixtures=c=>c.schedule.flatMap(r=>r.fixtures.filter(f=>f.competition===UC_ID).map(f=>({...f,date:r.date})));
@@ -31,7 +31,7 @@ export function selectUCEntrants(c,league){
  const count=yearOf(c)===1998?64:96,cl=new Set(c.championsLeague?.entrants||[]),english=yearOf(c)===1998?UC_OPENING_ENGLISH:c.ucQualified?.clubs||ucQualified(c,league,yearOf(c),[...cl].filter(domesticClub)).clubs;
  const selected=english.filter(id=>!cl.has(id)),pool=league.clubs.filter(x=>x.foreign&&!cl.has(x.id));const rng=randomFor(c.ucSeed+':entries:'+c.season);
  const holder=c.ucHistory?.at(-1)?.winner;if(holder&&pool.some(x=>x.id===holder)&&!selected.includes(holder))selected.push(holder);
- const ranked=pool.filter(x=>!selected.includes(x.id)).map(x=>({x,key:Math.pow(rng(),1/Math.max(1,(x.attack+x.defence)/2-55))})).sort((a,b)=>b.key-a.key);
+ const ranked=pool.filter(x=>!selected.includes(x.id)).map(x=>({x,key:Math.pow(rng(),1/Math.max(1,(x.attack+x.defence)/2-55+12*(c.backgroundFinish?.[x.id]??0)))})).sort((a,b)=>b.key-a.key);
  // Country weights choose a changing field; no complete foreign domestic leagues are simulated.
  selected.push(...ranked.slice(0,count-selected.length).map(x=>x.x.id));
  if(selected.length!==count||new Set(selected).size!==count)throw Error('UEFA Cup period pool cannot fill the field');return selected;

@@ -1,3 +1,4 @@
+import {clubPayroll} from './wage-planning.js?v=1.116.0';
 import {clubTransferFunds} from './transfer-interest.js?v=1.116.0';
 import {commercialIncome} from './finance-model.js?v=1.124.0';
 
@@ -20,7 +21,15 @@ export function refreshAIFunding(c,league){
  let clubs=0,total=0;c.aiBudgets??={};
  for(const club of league.clubs){
   if(club.id===c.clubId)continue;
-  const factor=club.commercialWeekly>0?commercialIncome(c,club)/club.commercialWeekly:1,reference=Math.max(0,club.budget||0)*Math.max(.25,Math.min(4,factor)),funds=clubTransferFunds(c,league,club.id),allowance=Math.floor(Math.max(0,Math.min(reference*(.25+boardBonus(c,club.id)),reference*2-funds))/1000)*1000;
+  const factor=club.commercialWeekly>0?commercialIncome(c,club)/club.commercialWeekly:1,reference=Math.max(0,club.budget||0)*Math.max(.25,Math.min(4,factor)),funds=clubTransferFunds(c,league,club.id);
+  // Estimate sustainable weekly wages from sponsorship and the board's budget.
+  // Retain a minimum grant even when inherited contracts are expensive.
+  const wages=clubPayroll(c,league,club.id);
+  const target=Math.max(5000,commercialIncome(c,club)+reference/45);
+  const flexibility=Math.max(.55,Math.min(1.10,1.2-.2*wages/target));
+  const reserve=Math.min(reference*.15,Math.max(0,funds-reference)*.15);
+  const grant=reference*(.25*flexibility+boardBonus(c,club.id))-reserve;
+  const allowance=Math.floor(Math.max(0,Math.min(grant,reference*2-funds))/1000)*1000;
   if(!allowance)continue;c.aiBudgets[club.id]=funds+allowance;total+=allowance;clubs++;
  }
  funding.season=c.season;funding.allocated+=total;

@@ -1,4 +1,5 @@
-import {labAnchor} from './lab-tactics.js?v=1.221.0';
+import {boxAttempt,sustainedPressure} from './possession-sim.js?v=1.233.0';
+import {labAnchor} from './lab-tactics.js?v=1.233.0';
 
 const active=p=>p.team===0&&!p.bench&&!p.subbedOff&&!p.sentOff&&!p.injuredOff;
 const windowSeconds=720;
@@ -46,7 +47,15 @@ export function matchObservation(sim,shown=new Set()){
   offer('protect','tempo','normal','Slow the tempo','One up with little time left. Take more time on the ball.');
  if(late&&margin<0&&shots.length<2)
   offer('chase','tempo','quick','Raise tempo','Behind with '+(shots.length?'only one shot':'no shots')+' '+when+'. Move it forward sooner.');
- const distant=shots.filter(e=>e.start?.x<88.5&&e.delivery!=='free-kick').length;
+ if(!late||margin>=0){
+  if(plan.fullbacks!=='stay'&&sustainedPressure(sim,0))
+   offer('boxPressure','fullbacks','stay','Hold full-backs','Four shots inside our box in 15 minutes or less. Keep cover back.');
+ }
+ const blocked=new Set(recent.filter(e=>e.type==='block'&&e.team===1).map(e=>e.shotId));
+ const crowded=shots.filter(e=>blocked.has(e.id)).length;
+ if(crowded>=3&&crowded*2>=shots.length&&sim.players.some(p=>active(p)&&p.role==='W'))
+  offer('traffic','width','wide','Use width',crowded+' of our '+shots.length+' shots blocked '+when+'. Stretch their back line.');
+ const distant=shots.filter(e=>e.start&&!boxAttempt(e)&&e.delivery!=='free-kick').length;
  if(!lead&&shots.length>=3&&distant===shots.length&&sim.players.some(p=>active(p)&&p.role==='W'))
   offer('width','width','wide','Use width','All '+shots.length+' shots '+when+' came from outside the box. Stretch them with the wingers.');
  if(interval&&shots.length>=5&&!sim.stats[0].shotsOnTarget&&plan.tempo==='quick')
@@ -56,7 +65,17 @@ export function matchObservation(sim,shown=new Set()){
  const count=recent.filter(e=>e.type==='complete'&&e.team===0&&passes.get(e.deliveryEvent)?.start?.x>52.5).length;
  if(!lead&&count>=8&&!shots.length)
   offer('tempo','tempo','quick','Raise tempo',count+' passes in their half '+when+' without a shot. Move it quicker.');
- const priority=['split','fatigue','regroup','outlet','chase','protect','accuracy','wide','width','tempo'];
+ const won=new Set(recent.filter(e=>e.type==='complete').map(e=>e.deliveryEvent));
+ const long=recent.filter(e=>e.type==='long-ball'&&e.team===0&&e.second<sim.time-5);
+ const kept=long.filter(e=>won.has(e.id)).length;
+ if(!late&&plan.passing==='direct'&&long.length>=(interval?12:6)&&kept*4<long.length)
+  offer('long','passing','mixed','Mix passing','Only '+kept+' of '+long.length+' long balls controlled '+when+'. Try a shorter outlet.');
+ const theirPlan=sim.teams[1]?.coach?.mode;
+ if(!interval&&margin<0&&theirPlan==='protect'&&shots.length<2&&plan.width!=='wide'&&sim.players.some(p=>active(p)&&p.role==='W'))
+  offer('block','width','wide','Use width','Their full-backs are staying back. Stretch them with the wingers.');
+ if(!interval&&margin>0&&['urgent','chase'].includes(theirPlan)&&plan.fullbacks==='attack')
+  offer('counterRisk','fullbacks','balanced','Check cover','They are pushing forward. Keep a full-back in cover.');
+ const priority=['counterRisk','boxPressure','block','traffic','long','split','fatigue','regroup','outlet','chase','protect','accuracy','wide','width','tempo'];
  return options.sort((a,b)=>priority.indexOf(a.id)-priority.indexOf(b.id))[0]??null;
 }
 

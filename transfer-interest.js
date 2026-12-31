@@ -95,7 +95,14 @@ export function transferOfferDay(c,league,random=Math.random,generate=true){
   if(!Array.isArray(lead.buyers)||!/^\d{4}-\d{2}-\d{2}$/.test(lead.due)||!Number.isFinite(Date.parse(lead.due))||lead.clubId!==c.clubId||lead.season!==c.season){delete c.marketLead;}
   else if(c.date>=lead.due){
    delete c.marketLead;
-   if(c.date<=nextDate(lead.due,5))submitBids(c,league,league.players.find(p=>p.id===lead.id),lead.buyers);
+   if(c.date<=nextDate(lead.due,5)){
+    const subject=league.players.find(p=>p.id===lead.id);
+    // Keep the follow-up if the career was loaded between a rumour and the bid.
+    if(subject&&owner(c,subject)===c.clubId){
+     for(const id of lead.buyers.slice(0,2))noteInterest(c,subject,c.clubId,id,'transfer',nextDate(lead.due,-2));
+    }
+    submitBids(c,league,subject,lead.buyers);
+   }
    return;
   }else return;
  }
@@ -120,8 +127,56 @@ export function transferOfferDay(c,league,random=Math.random,generate=true){
   const ids=shortlist.map(x=>x.b.id);
   if(!c.managerWorld){submitBids(c,league,p,ids);return;}
   c.marketLead={id:p.id,clubId:c.clubId,season:c.season,buyers:ids,due:nextDate(c.date,2)};
+  for(const id of ids)noteInterest(c,p,c.clubId,id,"transfer");
+  const fit=recruitmentFit(c,shortlist[0].b,p);
+  const link=fit.reason?' '+shortlist[0].b.name+' · '+fit.reason:'';
   const names=shortlist.map(x=>x.b.name).join(' and ');
-  c.news.push({date:c.date,kind:'transfer',clubId:c.clubId,playerId:p.id,text:'Transfer rumour · '+names+' tracking '+p.name+'. No offer yet.'});
+  c.news.push({date:c.date,kind:'transfer',clubId:c.clubId,playerId:p.id,text:'Transfer rumour · '+names+' tracking '+p.name+'. No offer yet.'+link});
   return;
  }
+}
+
+// Store only club/player IDs. A change of display names also updates old stories.
+export function noteInterest(c,p,from,to,kind,date=c.date){
+ const old=Array.isArray(c.pressLinks)?c.pressLinks:[];
+ if(old.some(x=>x?.id===p.id&&x.from===from&&x.to===to&&x.date>=nextDate(c.date,-21)))return;
+ const angle=c.players?.[p.id]?.request==='transfer'?'request':c.transferList?.includes(p.id)?'listed':
+  recruitmentFit(c,{id:to},p).reason.startsWith('Fits')?'fit':'';
+ c.pressLinks=[{id:p.id,from,to,kind,angle,date},...old].slice(0,32);
+ return true;
+}
+export function pressStories(c,league){
+ const clubs=new Set(league.clubs.map(t=>t.id)),rows=[],seen=new Set(),hot=new Set(c.hotList||[]);
+ const tips=Array.isArray(c.pressLinks)?c.pressLinks.slice(0,32):[];
+ // A save from before the column existed may already have an unresolved story.
+ const lead=c.marketLead;
+ if(lead?.clubId===c.clubId&&Array.isArray(lead.buyers)&&Number.isFinite(Date.parse(lead.due))&&lead.due>=c.date){
+  for(const to of lead.buyers.slice(0,2)){
+   if(!tips.some(x=>x?.id===lead.id&&x.to===to&&x.from===c.clubId&&x.date===nextDate(lead.due,-2)))
+    tips.unshift({id:lead.id,from:c.clubId,to,date:nextDate(lead.due,-2),kind:'transfer'});
+  }
+ }
+ const cutoff=nextDate(c.date,-30),active=nextDate(c.date,-10);
+ for(const link of tips){
+  if(!link||!clubs.has(link.to)||!(link.from==='FREE'||clubs.has(link.from))||
+   !/^\d{4}-\d\d-\d\d$/.test(link.date)||link.date<cutoff||link.date>c.date)continue;
+  const p=league.players.find(x=>x.id===link.id);
+  if(!p||seen.has(p.id)||c.players?.[p.id]?.retired)continue;
+  const links=tips.filter(x=>x?.id===p.id&&x.date===link.date&&x.from===link.from&&clubs.has(x.to));
+  const buyers=[...new Set(links.map(x=>x.to))];
+  const deal=c.transferHistory?.find(d=>d.id===p.id&&d.date>=link.date&&d.from===link.from);
+  const loan=c.loans?.[p.id],dest=deal?.to||loan?.to||owner(c,p);
+  const watched=hot.has(p.id);
+  const ours=buyers.includes(c.clubId)||link.from===c.clubId||dest===c.clubId;
+  const bids=link.from===c.clubId?(c.offers||[]).filter(o=>o.id===p.id&&!o.incoming&&buyers.includes(o.clubId)&&o.submitted>=link.date):[];
+  const live=bids.filter(openBid);
+  const status=dest==='FREE'&&dest!==link.from?'Released':dest!==link.from?(buyers.includes(dest)?(loan&&!deal?'Loan agreed':'Signed'):'Moved elsewhere'):
+   live.length?'Bid in':bids.length&&bids.every(o=>o.status==='rejected')?'Rejected':
+   link.date<active||link.from===c.clubId&&c.marketLead?.id!==p.id?'Gone quiet':'Linked';
+  seen.add(p.id);
+  const updated=deal?.date||loan?.start||live[0]?.submitted||link.date;
+  const priority=(ours?8:watched?4:0)+(live.length?3:status==='Linked'?2:status==='Gone quiet'?0:1);
+  rows.push({...link,p,buyers,dest,status,fee:deal?.fee,live:live.map(o=>o.clubId),ours,watched,priority,updated});
+ }
+ return rows.sort((a,b)=>b.priority-a.priority||b.updated.localeCompare(a.updated));
 }

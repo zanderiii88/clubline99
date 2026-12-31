@@ -3,6 +3,7 @@ import {attributes} from './player-attributes.js?v=1.74.0';
 import {assignSquad} from './squad-selection.js?v=1.87.0';
 // Experimental match-lab plans and fictional squad profiles; independent of careers.
 export const PRESETS={
+ direct:{label:'Direct',fullbacks:'balanced',keeper:'long',passing:'direct',tempo:'quick',width:'wide',press:'normal',freedom:'balanced',win:'counter',loss:'regroup'},
  balanced:{label:'Balanced',fullbacks:'balanced',keeper:'mixed',passing:'mixed',tempo:'normal',width:'normal',press:'normal',freedom:'balanced',win:'hold',loss:'regroup'},
  possession:{label:'Possession',fullbacks:'balanced',keeper:'short',passing:'short',tempo:'patient',width:'wide',press:'normal',freedom:'balanced',win:'hold',loss:'counterpress'},
  counter:{label:'Counterattack',fullbacks:'stay',keeper:'long',passing:'direct',tempo:'quick',width:'normal',press:'deep',freedom:'balanced',win:'counter',loss:'regroup'},
@@ -105,7 +106,7 @@ export function applyLabLineups(s,lineups){
     pace:3+a.Pace*.03
    };
    const gap=averages[team]-averages[1-team];
-   const offset=Math.sign(gap)*Math.max(0,Math.abs(gap)-6)*.24;
+   const offset=Math.sign(gap)*Math.max(0,Math.abs(gap)-6)*.37;
    for(const [key,value] of Object.entries(mapped)){
     const scale=key==='pace'?.03:1;
     const adjusted=value-offset*scale;

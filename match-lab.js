@@ -1,10 +1,10 @@
 import {createAmbience} from './ambience.js?v=1.172.0';
-import {PRESETS,PLAN_OPTIONS,PROFILES,STRENGTHS,assessPlan,labShape,matchShirtColours} from './lab-tactics.js?v=1.221.0';
-import {createSimulation,stepSimulation,matchFlow,startSecondHalf,simulationSnapshot,setTactic,adjustPlan,instructPlayer,formationPosition,formationGrid,snapFormationPosition,moveFormationPosition,resetFormationPositions,assessBuildUp,onPitch,requestSubstitution,continueAfterInjury,cancelQueuedSubstitutions,suggestedReplacement,STEP} from './possession-sim.js?v=1.221.0';
+import {PRESETS,PLAN_OPTIONS,PROFILES,STRENGTHS,assessPlan,labShape,matchShirtColours} from './lab-tactics.js?v=1.233.0';
+import {boxAttempt,createSimulation,stepSimulation,matchFlow,startSecondHalf,simulationSnapshot,setTactic,adjustPlan,instructPlayer,formationPosition,formationGrid,snapFormationPosition,moveFormationPosition,resetFormationPositions,assessBuildUp,onPitch,requestSubstitution,continueAfterInjury,cancelQueuedSubstitutions,suggestedReplacement,STEP} from './possession-sim.js?v=1.233.0';
 import {registerRealNames,applyRealNames} from './real-names.js?v=1.93.0';
 import {realNamesEnabled} from './preferences.js?v=1.125.0';
 import {normalisePitchContinuity} from './match-control.js?v=1.221.0';
-import {matchObservation, intervalReview} from './match-assistant.js?v=1.221.0';
+import {matchObservation, intervalReview} from './match-assistant.js?v=1.233.0';
 import {cornerOutput,isPitchCorner,pitchPenaltyShot,penaltyIncidentText,penaltyReplayMoment} from './match-incidents.js?v=1.193.0';
 import {scottishPlayable} from './scottish-world.js?v=1.89.0';
 const root=document.querySelector('#match-lab'),query=selector=>root.querySelector(selector),svgNS='http://www.w3.org/2000/svg';
@@ -409,7 +409,7 @@ async function toggleClubRatings(){
  restart();
 }
 
-const descriptions={balanced:'A middle block and mixed passing. A starting point for most sides.',possession:'Short, patient passing. Composure matters when opponents press.',counter:'Defend deeper and break quickly. Trades territory for space to attack.',press:'Win the ball high up the pitch. Costs energy and can leave space behind.'};
+const descriptions={direct:'Long kicks and early balls into wide areas. Back the forwards to win second balls.',balanced:'A middle block and mixed passing. A starting point for most sides.',possession:'Short, patient passing. Composure matters when opponents press.',counter:'Defend deeper and break quickly. Trades territory for space to attack.',press:'Win the ball high up the pitch. Costs energy and can leave space behind.'};
 const pendingPlan=()=>JSON.stringify(draftPlan)!==JSON.stringify(appliedPlan)||draftPreset!==appliedPreset;
 function updateAdvice(){
  const preview={...sim,teams:[{...sim.teams[0],plan:draftPlan},sim.teams[1]]},assessment=assessPlan(preview);
@@ -511,8 +511,8 @@ function celebrationRuns(players,event,score){
  const cx=Math.max(7,Math.min(98,scorer.x+(urgent?-8:3)*dir));
  const cy=Math.max(6,Math.min(62,scorer.y+(urgent?Math.sign(34-scorer.y):sign)*6));
  const dist=p=>Math.hypot(p.x-cx,p.y-cy);
- const group=players.filter(p=>p.onField&&p.team===scorer.team&&p.id!==scorer.id&&p.role!=='GK'&&dist(p)<32)
-  .sort((a,b)=>dist(a)-dist(b)).slice(0,urgent?2:6);
+ const group=players.filter(p=>p.onField&&p.team===scorer.team&&p.id!==scorer.id&&p.role!=='GK'&&dist(p)<(p.id===event.assistId?40:32))
+  .sort((a,b)=>Number(b.id===event.assistId)-Number(a.id===event.assistId)||dist(a)-dist(b)).slice(0,urgent?2:6);
  const paths=new Map([[scorer.id,{x:cx,y:cy,delay:0,speed:5.8}]]);
  group.forEach((p,i)=>{
   const angle=2*Math.PI*i/Math.max(4,group.length)+.35;
@@ -885,6 +885,26 @@ function paintAssistant(){
   if(message.textContent!==copy)message.textContent=copy;
  }
 }
+// Ignore repeated animation frames. Rebuild on a restore or a new incident.
+const shotCache=new WeakMap();
+function updateShotBreakdown(game){
+ const last=game.events.at(-1);
+ const previous=shotCache.get(game);
+ if(previous?.last===last&&previous?.length===game.events.length)return;
+ const inside=[0,0],blocked=[0,0],shots=new Map();
+ for(const e of game.events){
+  if(e.type==='shot'){
+   shots.set(e.id,e.team);
+   if(boxAttempt(e))inside[e.team]++;
+  }else if(e.type==='block'&&shots.has(e.shotId)){
+   blocked[shots.get(e.shotId)]++;
+   shots.delete(e.shotId);
+  }
+ }
+ query('[data-inside-box]').textContent=inside.join(' – ');
+ query('[data-shots-blocked]').textContent=blocked.join(' – ');
+ shotCache.set(game,{last,length:game.events.length});
+}
 const intervalRows=[
  ['shots','Shots'],['shotsOnTarget','On target'],['corners','Corners'],
  ['saves','Saves'],['fouls','Fouls'],['offsides','Offsides'],['woodwork','Woodwork'],['yellow','Bookings']
@@ -1057,6 +1077,7 @@ function paint(alpha=1){
   `${row.throughBallsCompleted||0}/${row.throughBalls||0}`).join(' – ');
  query('[data-one-twos]').textContent=sim.stats.map(row=>
   `${row.oneTwosCompleted||0}/${row.oneTwos||0}`).join(' – ');
+ updateShotBreakdown(sim);
  const accuracy=sim.stats.map(row=>row.shots?Math.round(100*(row.shotsOnTarget||0)/row.shots)+'%':'—').join(' – ');
  query('[data-hit-post]').textContent=sim.stats.map(s=>s.woodwork||0).join(' – ');
  const accuracyCell=query('[data-shot-accuracy]');
@@ -1214,7 +1235,7 @@ function frame(timestamp){
   }else if(running&&clip){
    // Playback speed only affects the run-up. Keep celebrations readable even at 8x.
    const end=clip.frames.length-1;
-   const pace=clip.instant ? .86 :clip.cursor>=end?1.5:careerPitch?speed:1.5;
+   const pace=clip.instant ? ((end-clip.cursor)*STEP<1.5?.68:1) :clip.cursor>=end?1.5:careerPitch?speed:1.5;
    const next=clip.cursor+elapsed*pace/STEP;
    clip.cursor=clip.cursor<end?Math.min(end,next):next;
    if(clip.cursor>=clip.frames.length-1&&!clip.audioPlayed){
@@ -1224,9 +1245,9 @@ function frame(timestamp){
    }
    const goal=careerPitch&&clip.event.type==='goal';
    const hold=goal?(clip.instant ? .75 : 5.4):(clip.celebration?3:1.33);
-   if(clip.cursor>=clip.frames.length-1+hold*(clip.instant ? .86 : 1.5)/STEP){
+   if(clip.cursor>=clip.frames.length-1+hold*(clip.instant ? .68 : 1.5)/STEP){
     if(goal&&!clip.instant&&tv.replay(clip.event)&&!tv.stats()&&clip.frames.length>2){
-     clip.instant=true;clip.cursor=0;clip.celebration=null;tv.reset();
+     clip.instant=true;clip.cursor=Math.max(0,end-Math.round(8/STEP));clip.celebration=null;tv.reset();
      query('[data-goal-strip]').hidden=true;root.removeAttribute('data-celebrate');
     }else{clearClip();previous=simulationSnapshot(sim);}
    }

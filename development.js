@@ -1,7 +1,7 @@
 import {repairGeneratedIdentities} from './generated-identities.js?v=1.116.0';
-import {developmentAssessment} from './development-context.js?v=1.91.0';
+import {developmentAssessment} from './development-context.js?v=1.233.0';
 import {initialiseNationalities} from './nationalities.js?v=1.89.0';
-import {worldRollover,youthReadiness} from './world-development.js?v=1.116.0';
+import {worldRollover,youthReadiness} from './world-development.js?v=1.233.0';
 import {returnLoan} from './loans.js?v=1.74.0';
 // Career-owned youth and development data; saved with the existing career.
 const POS=['GK','LB','CB','RB','DM','CM','AM','LW','RW','ST'];
@@ -77,7 +77,7 @@ export function developmentDay(c,league,next){
    const state=c.players[p.id],form=state.form.slice(-5),average=form.length?form.reduce((a,b)=>a+b,0)/form.length:6.5;
    const {change}=developmentAssessment(c,league,p,next);
    state.developmentProgress=(state.developmentProgress||0)+change;
-   if(Math.abs(state.developmentProgress)>=1){const delta=Math.sign(state.developmentProgress);p.overall=clamp(p.overall+delta,40,p.potential);for(const pos of POS)p.positions[pos]=pos===p.primary?p.overall:clamp(p.positions[pos]+delta,10,p.overall);state.developmentProgress-=delta;persist(c,p)}
+   if(Math.abs(state.developmentProgress)>=1){const delta=Math.sign(state.developmentProgress);const before=p.overall;p.overall=clamp(before+delta,40,p.potential);if(before!==p.overall)for(const pos of POS)p.positions[pos]=pos===p.primary?p.overall:clamp(p.positions[pos]+delta,10,p.overall);state.developmentProgress-=delta;persist(c,p)}
    if(state.positionTrial){const pos=state.positionTrial,used=(state.trialMinutes||0)-(state.trialStartMinutes||0);if(used>=180){p.positions[pos]=Math.max(p.positions[pos],Math.min(Math.round(p.overall*.9),p.positions[pos]+1));state.trialStartMinutes=state.trialMinutes||0;persist(c,p)}}
   }
   for(const p of c.prospects.filter(x=>!x.promoted&&!x.calledUp)){

@@ -1,4 +1,4 @@
-import {youthReadiness} from './world-development.js?v=1.116.0';
+import {youthReadiness} from './world-development.js?v=1.233.0';
 import {suitsRole} from './recruitment.js?v=1.93.0';
 const owner=(c,p)=>c.owners?.[p.id]||p.clubId;
 const owned=(c,p)=>owner(c,p)===c.clubId||c.loans?.[p.id]?.parent===c.clubId;
@@ -20,20 +20,22 @@ export function initialisePlayerProgress(c,league){
  return c.playerProgress;
 }
 export function recordPlayerProgress(c,league,report,{season=c.season,start=c.seasonStart,announce=true}={}){
- if(report.friendly)return [];const state=c.playerProgress||initialisePlayerProgress(c,league),key=[season,report.date,report.homeId||c.clubId,report.awayId||report.opponent,report.competition||'league'].join(':');
+ if(report.friendly||report.homeId&&report.awayId&&![report.homeId,report.awayId].includes(c.clubId))return [];const state=c.playerProgress||initialisePlayerProgress(c,league),key=[season,report.date,report.homeId||c.clubId,report.awayId||report.opponent,report.competition||'league'].join(':');
  if(state.processed.includes(key))return [];state.processed.push(key);state.processed=state.processed.slice(-600);const events=[];
  const known=new Map(league.players.map(p=>[p.id,p]));
  for(const perf of report.performances||[]){if(!known.has(perf.id)||!Number.isFinite(perf.minutes)||perf.minutes<=0)continue;
   let row=state.records.find(r=>r.id===perf.id&&r.season===season&&r.clubId===c.clubId);if(!row){row={id:perf.id,clubId:c.clubId,season,start,apps:0,goals:0,assists:0,minutes:0,ratingTotal:0,ratedMinutes:0};state.records.push(row);}
   const prior=playerTotals(c,perf.id);row.apps++;row.goals+=perf.goals||0;row.assists+=perf.assists||0;row.minutes+=perf.minutes;if(Number.isFinite(perf.rating)){row.ratingTotal+=perf.rating*perf.minutes;row.ratedMinutes+=perf.minutes;}
   const after=playerTotals(c,perf.id);
-  for(const [field,values]of Object.entries(thresholds))for(const value of values){if(prior[field]>=value||after[field]<value)continue;const milestoneKey=`${c.clubId}:${perf.id}:${field}:${value}`;if(state.milestones.some(m=>m.key===milestoneKey))continue;const title=field==='appearances'?(value===1?'Competitive club debut':`${value} competitive club appearances`):(value===1?'First competitive club goal':`${value} competitive club goals`),event={key:milestoneKey,id:perf.id,clubId:c.clubId,type:field,value,date:report.date,season,title};state.milestones.push(event);events.push(event);if(announce)c.news.push({date:report.date,kind:'milestone',clubId:c.clubId,playerId:perf.id,text:field==='appearances'&&value===1&&c.prospects?.some(p=>p.id===perf.id)
+  for(const [field,values]of Object.entries(thresholds))for(const value of values){if(prior[field]>=value||after[field]<value)continue;const milestoneKey=`${c.clubId}:${perf.id}:${field}:${value}`;if(state.milestones.some(m=>m.key===milestoneKey))continue;const title=field==='appearances'?(value===1?'Competitive club debut':`${value} competitive club appearances`):(value===1?'First competitive club goal':`${value} competitive club goals`),event={key:milestoneKey,id:perf.id,clubId:c.clubId,type:field,value,date:report.date,season,title};state.milestones.push(event);events.push(event);if(announce&&(value!==1||field!=='appearances'||known.get(perf.id).age<=21||state.players[perf.id]?.origin==='joined'))c.news.push({date:report.date,kind:'milestone',clubId:c.clubId,playerId:perf.id,text:field==='appearances'&&value===1&&c.prospects?.some(p=>p.id===perf.id)
    ?`Academy player ${known.get(perf.id).name} made their competitive club debut, playing ${perf.minutes} minutes.`
    :`${known.get(perf.id).name}: ${title.toLowerCase()}.`});}
+  if(announce&&known.get(perf.id).age<=21&&prior.minutes<900&&after.minutes>=900)
+   c.news.push({date:report.date,kind:'milestone',clubId:c.clubId,playerId:perf.id,text:known.get(perf.id).name+' reaches 900 competitive minutes here, the equivalent of ten full matches.'});
  }
  return events;
 }
-export function playerTotals(c,id){return (c.playerProgress?.records||[]).filter(r=>r.id===id).reduce((a,r)=>({appearances:a.appearances+r.apps,goals:a.goals+r.goals,assists:a.assists+r.assists,minutes:a.minutes+r.minutes}),{appearances:0,goals:0,assists:0,minutes:0});}
+export function playerTotals(c,id){return (c.playerProgress?.records||[]).filter(r=>r.id===id&&r.clubId===c.clubId).reduce((a,r)=>({appearances:a.appearances+r.apps,goals:a.goals+r.goals,assists:a.assists+r.assists,minutes:a.minutes+r.minutes}),{appearances:0,goals:0,assists:0,minutes:0});}
 export function progressSummary(c,p){const r=c.playerProgress?.players[p.id];return r?{...r,sinceChange:p.overall-r.baseline,seasonChange:p.overall-r.seasonBaseline,seasonLabel:seasonLabel(c.seasonStart),records:(c.playerProgress.records||[]).filter(r=>r.id===p.id).sort((a,b)=>b.season-a.season),milestones:(c.playerProgress.milestones||[]).filter(m=>m.id===p.id).slice(-5).reverse()}:null;}
 export function youthAdvice(c,league,p){
  const estimate=youthReadiness(c,league,p),pool=league.players.filter(x=>x.id!==p.id&&owner(c,x)===c.clubId&&!c.players?.[x.id]?.retired&&!c.players?.[x.id]?.unregistered&&!c.players?.[x.id]?.academyOnly&&!c.players?.[x.id]?.injuryDays&&!c.players?.[x.id]?.suspensionMatches&&!c.loans?.[x.id]&&suitsRole(x,p.primary)),effective=x=>Math.round(x.overall*(x.primary===p.primary?1:(x.positions?.[p.primary]||0)/x.overall)),best=[...pool].sort((a,b)=>effective(b)-effective(a))[0],target=best?effective(best):null,space=league.players.filter(x=>owner(c,x)===c.clubId&&!c.players?.[x.id]?.retired&&!c.players?.[x.id]?.unregistered&&!c.players?.[x.id]?.academyOnly).length;

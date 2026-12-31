@@ -1,3 +1,4 @@
+import {turningPoint} from './assistant-report.js?v=1.233.0';
 import {rivalryHistory,rivalryQuestion} from './rivalry-history.js?v=1.106.0';
 import {managerFor} from './managers.js?v=1.221.0';
 import {hash} from './player-attributes.js?v=1.74.0';
@@ -41,6 +42,11 @@ function postBacking(e){
  const r=e.result.outcome;
  if(!e.question)return null;
  if(e.result.penalties)return r==='win'?'I told them I was proud of the nerve they showed from the spot.':'I told them we lost as a team. Nobody who stepped up should carry that alone.';
+ if(e.question.startsWith('What did you ask'))return 'I asked him to find space in the box. He did exactly that.';
+ if(e.question.startsWith('Was there time'))return 'Their substitute found a gap. It is my job to help us deal with that.';
+ if(e.question.startsWith('What changed'))return 'We kept our heads and started giving the man on the ball more options.';
+ if(e.question.startsWith('Where did')||e.question.startsWith('What happened'))return 'We needed to see it out together. I will not single anyone out.';
+ if(e.question.startsWith('How did you keep'))return 'They knew one chance could change it. They kept going right to the end.';
  if(e.question.startsWith('Do you regret'))return 'I chose those words. Put the blame on me and leave the players out of it.';
  if(e.question.startsWith('Will you shake'))return 'Of course. We both wanted to win. My players gave everything for me today.';
  if(e.question.startsWith('You said'))return 'The pressure was mine. I still believe in these players and I told them that afterwards.';
@@ -129,6 +135,9 @@ export function mediaDay(c,league){
   }else if(oldBoss){
    e.type='comment';e.quote='I know what makes that team tick. We have worked together before.';
    e.question='Does their manager know too much about your side?';
+  }else if(closeMeetings(c,opponentId,next.date)){
+   e.type='comment';e.quote='There has been very little between us the last two times. One mistake could settle it.';
+   e.question='Their manager expects another tight game. Do you agree?';
   }else if(manager.pressureMonths>0){
    e.type='comment';e.pressure=true;
    e.quote='I know what is being said about my job. The dressing room is still behind me.';
@@ -165,6 +174,13 @@ export function postMatchMedia(c,league,report){
  const manager=managerFor(c,report.opponent);if(!manager)return null;
  const outcome=report.us>report.them?'win':report.us<report.them?'loss':report.penalties&&report.winner?(report.winner===c.clubId?'win':'loss'):'draw',result={us:report.us,them:report.them,outcome,penalties:!!report.penalties},personality=managerPersonality(manager.id);
  const callback=pressCallback(pre,manager,result,derby);
+ const point=turningPoint(report,c.clubId);
+ if(point&&!former&&!['confident','provoke'].includes(pre?.choice)){
+  const ours=point.ours;
+  callback.question=point.type==='bench'?(ours?'What did you ask the substitute to change?':'Was there time to adjust when they made the change?'):
+   point.type==='comeback'?(ours?'What changed after you went behind?':'Where did the lead slip away?'):
+   ours?'How did you keep your players believing so late on?':'What happened in those final minutes?';
+ }
  if(flag){
   callback.quote=flag.team===c.clubId?'It looked level from some angles. I can understand why the flag went up.':'I thought our lad timed the run perfectly. That was a big call.';
   callback.question='That offside decision ('+flag.minute+' min) looked tight. Did the linesman get it right?';
@@ -211,10 +227,18 @@ export function validMedia(c,league){
 }
 
 // Keep supporter reaction independent of whether interviews are enabled.
-export function recordLocalReaction(c,r){
+function closeMeetings(c,id,date){
+ const pair=(c.reports||[]).filter(x=>!x.friendly&&x.date<date&&days(x.date,date)<=540&&x.opponent===id&&[x.homeId,x.awayId].includes(c.clubId)).slice(-2);
+ return pair.length===2&&pair.every(x=>Math.abs(x.us-x.them)<=1);
+}
+export function recordLocalReaction(c,r,league){
  if(!r||r.friendly||!c.clubLife||![r.homeId,r.awayId].includes(c.clubId))return;
  const derby=clubRivals(c.clubId,r.opponent),former=c.employment?.spells?.some(s=>s.clubId===r.opponent);
- if(!derby&&!former)return;
+ const tight=Math.abs(r.us-r.them)<=1&&closeMeetings(c,r.opponent,r.date);
+ const goal=(r.events||[]).find(e=>e.type==='goal'&&!e.ownGoal&&[c.clubId,r.opponent].includes(e.team)&&
+  (c.transferHistory||[]).some(d=>d.id===e.playerId&&d.to===e.team&&d.from===(e.team===c.clubId?r.opponent:c.clubId)&&d.date<=r.date));
+ const scorer=goal&&league?.players?.find(p=>p.id===goal.playerId)?.name;
+ if(!derby&&!former&&!tight&&!scorer)return;
  const key=[c.season,r.date,r.homeId,r.awayId,r.competition].join(':');
  if(c.lastLocalReport===key)return;
  c.lastLocalReport=key;
@@ -224,8 +248,13 @@ export function recordLocalReaction(c,r){
  const change=result*(derby&&large?2:1);
  c.clubLife.supporters=clamp(prev+change,0,100);
  const actual=c.clubLife.supporters-prev;
- const headline=former?(result>0?'Manager gets the last word against former club':result<0?'Old club comes back to haunt manager':'Honours even against familiar faces'):
+ const last=(c.reports||[]).filter(x=>x!==r&&x.date<r.date&&!x.friendly&&x.opponent===r.opponent&&[x.homeId,x.awayId].includes(c.clubId)).at(-1);
+ const point=turningPoint(r,c.clubId);
+ const angle=r.penalties?null:point?.type==='bench'?(result?'Substitute decides the derby':'Substitute rescues a derby draw'):point?.type==='late'?(result===0?'Late equaliser in the derby':'Late winner settles the derby'):point?.type==='comeback'?'Derby comeback turns the tables':
+ last&&result>0&&last.us<last.them?'Revenge for the last derby defeat':
+ last&&result>0&&last.us>last.them&&last.kind==='league'&&r.kind==='league'&&last.homeId!==r.homeId?'Back-to-back derby wins in the league':null;
+ const headline=scorer?scorer+' scores against former club'+(goal.minute?' ('+goal.minute+'′)':''):tight&&!derby&&!former?'Three close meetings in a row with '+(league?.clubs?.find(t=>t.id===r.opponent)?.name||'the opposition'):derby&&angle?angle:former?(result>0?'Manager gets the last word against former club':result<0?'Old club comes back to haunt manager':'Honours even against familiar faces'):
  result>0?(large?'Derby rout gives fans bragging rights':'Fans celebrate derby victory'):
  result<0?(large?'Fans demand answers after derby rout':'Rivals take the bragging rights'):'Derby ends all square';
- c.news.push({date:r.date,clubId:c.clubId,kind:'derby-result',reportDate:r.date,text:headline+' · '+r.us+'–'+r.them+(r.penalties?' (pens)':'')+(actual?' · Supporters '+(actual>0?'+':'')+actual:'')});
+ c.news.push({date:r.date,clubId:c.clubId,kind:derby||former?'derby-result':'match',reportDate:r.date,text:headline+' · '+r.us+'–'+r.them+(r.penalties?' (pens)':'')+(actual?' · Supporters '+(actual>0?'+':'')+actual:'')});
 }

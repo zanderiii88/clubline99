@@ -34,6 +34,39 @@ function replacement(c,league,t,allowMove=true){const w=c.managerWorld,eligible=
 export function changeManager(c,league,clubId,reason='dismissed',{caretaker=false}={}){if(clubId===c.clubId&&!c.employment?.dismissal)return false;const old=managerFor(c,clubId),t=league.clubs.find(x=>x.id===clubId);if(!old||!t)return false;leave(c,old,reason);old.lastExit=c.date;if(reason==='retired')old.retired=true;const incoming=replacement(c,league,t,!caretaker),from=incoming.clubId;let donorReplacement=null;if(from){leave(c,incoming,'moved');incoming.lastExit=c.date;const donor=league.clubs.find(x=>x.id===from);donorReplacement=replacement(c,league,donor,false);hire(c,donorReplacement,from);}hire(c,incoming,clubId);const names=id=>c.names?.[id]||league.clubs.find(x=>x.id===id)?.name||id;
  const text=`${names(clubId)}: ${old.name} ${reason==='dismissed'?'is dismissed':reason==='retired'?'retires':'steps down'}. ${incoming.name} ${caretaker?'takes caretaker charge':from?'moves from '+names(from):'takes charge'}.${from?' '+donorReplacement.name+' takes over at '+names(from)+'.':''}`;
  c.news.push({date:c.date,kind:'manager-change',clubId,important:true,text});c.managerWorld.events.push({date:c.date,clubId,out:old.id,in:incoming.id,from,reason,caretaker,text});c.managerWorld.events=c.managerWorld.events.slice(-100);return true;}
+// A struggling caretaker can be passed over for a proven overachiever.
+// Leave active applications, good caretaker runs and quiet summers alone.
+function recruitManager(c,league,id,caretaker){
+ if(caretaker.recent.length<2||caretaker.recent.some(r=>r.points===3))return false;
+ const clubs=new Map(league.clubs.map(t=>[t.id,t]));
+ const target=clubs.get(id);
+ if(!target)return false;
+ const candidates=[];
+ for(const m of Object.values(c.managerWorld.people)){
+  const donor=clubs.get(m.clubId);
+  if(!donor||!m.fictional||m.retired||m.clubId===c.clubId||m.clubId===id||
+    days(m.joined,c.date)<180||m.recent.length<8||m.pressureMonths)continue;
+  const step=strength(target)-strength(donor);
+  if(!(step>=5&&step<=17))continue;
+  const surplus=m.recent.reduce((n,r)=>n+r.points-r.expected,0);
+  if(surplus>=4&&m.recent.reduce((n,r)=>n+r.points,0)>=m.recent.length*1.6)
+   candidates.push({m,donor,score:surplus-Math.abs(step-9)*.5});
+ }
+ const pick=candidates.sort((a,b)=>b.score-a.score||a.m.id.localeCompare(b.m.id))[0];
+ if(!pick)return false;
+ const {m,donor}=pick;
+ leave(c,caretaker,'caretaker');caretaker.lastExit=c.date;
+ leave(c,m,'moved');hire(c,m,id);
+ const next=replacement(c,league,donor,false);
+ hire(c,next,donor.id);
+ const dest=c.names?.[id]||target.name,origin=c.names?.[donor.id]||donor.name;
+ const text=dest+' appoint '+m.name+' after a strong run at '+origin+'. '+next.name+' takes over at '+origin+'.';
+ c.news.push({date:c.date,kind:'manager-change',clubId:id,text});
+ const w=c.managerWorld;
+ w.events.push({date:c.date,clubId:id,out:caretaker.id,in:m.id,from:donor.id,reason:'appointed',caretaker:false,text});
+ w.events=w.events.slice(-100);
+ return true;
+}
 function settleCaretakers(c,league){
  const w=c.managerWorld;
  for(const event of w.events){
@@ -43,6 +76,7 @@ function settleCaretakers(c,league){
   if(c.employment?.dismissal&&c.employment.applications?.some(a=>a.clubId===id&&a.caretakerId===m.id&&['pending','offered'].includes(a.status)))continue;
   event.confirmedOn=c.date;
   if(days(event.date,c.date)>45)continue; // Do not replay old appointments on load.
+  if(recruitManager(c,league,id,m))continue;
   const name=c.names?.[id]||league.clubs.find(t=>t.id===id)?.name||id;
   c.news.push({date:c.date,kind:'manager-change',clubId:id,text:name+' have given '+m.name+' the job permanently.'});
  }

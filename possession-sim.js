@@ -1,5 +1,5 @@
 import {judgeChallenge} from './lab-rules.js?v=1.221.0';
-import {makePlan,PRESETS,PLAN_OPTIONS,INSTRUCTIONS,applyProfile,applyStrength,setRatedClubs,labLineup,applyLabLineups,labShape,labAnchor,labRole} from './lab-tactics.js?v=1.221.0';
+import {makePlan,PRESETS,PLAN_OPTIONS,INSTRUCTIONS,applyProfile,applyStrength,setRatedClubs,labLineup,applyLabLineups,labShape,labAnchor,labRole} from './lab-tactics.js?v=1.233.0';
 // Experimental, deterministic spatial football model. No DOM, audio or career storage.
 export const STEP=.1;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -212,6 +212,7 @@ export function awardRestart(s,team,kind,point=null){
  s.giveAndGo=null;
  stopFlow(s);
  commitSubstitutions(s);
+ coachAtBreak(s,kind);
  s.advantage=null;s.phase='restart';s.restartKind=kind;s.restartTeam=team;s.restartUntil=s.time+restartDelay(s,kind);s.flight=null;s.offsidePhase=null;s.pendingRestart=true;if(['direct','drop-ball','throw-in'].includes(kind)){for(const q of onPitch(s)){q.vx=q.vy=0;q.target=null;q.thinkAt=0;q.runUntil=0;}}else resetShape(s);
  const pos=kind==='penalty'?{x:team===0?94:11,y:34}:point?{x:clamp(point.x,1,104),y:clamp(point.y,1,67)}:kind==='kickoff'?{x:52.5,y:34}:{x:team===0?5:100,y:34};
  if(!['kickoff','goal-kick','direct','drop-ball','throw-in'].includes(kind))for(const q of onPitch(s).filter(q=>q.role!=='GK')){const local=homeSpace(pos,q.team),[ax,ay]=anchorFor(s,q);q.x=q.team===0?clamp(ax+(local-52.5)*.5,8,97):105-clamp(ax+(local-52.5)*.5,8,97);q.y=clamp((q.team===0?ay:68-ay)+(pos.y-34)*.18,3,65);}
@@ -438,7 +439,7 @@ export function createSimulation({seed=99,duration=180,scenario='open',profile='
 export function setTactic(s,team,tactic){
  if(![0,1].includes(team))return;
  // Preserve old lab API aliases while the visible presets use the four new plans.
- if(['wide','direct'].includes(tactic)){s.teams[team].plan=makePlan();s.teams[team].plan[tactic==='wide'?'width':'passing']=tactic;s.teams[team].tactic='balanced';}
+ if(tactic==='wide'){s.teams[team].plan=makePlan();s.teams[team].plan[tactic==='wide'?'width':'passing']=tactic;s.teams[team].tactic='balanced';}
  else{if(!PRESETS[tactic])return;s.teams[team].tactic=tactic;s.teams[team].plan=makePlan(tactic);}
  for(const p of onPitch(s).filter(p=>p.team===team))p.thinkAt=0;
  emit(s,'tactic',team,null,`${s.teams[team].name} switch to ${PRESETS[tactic]?.label||tactic}.`,{plan:{...s.teams[team].plan}});
@@ -491,10 +492,10 @@ function trackingTargets(s,team,pressers){
  const press=s.teams[team].plan.press,depth=homeSpace(s.ball,team);
  const line=clamp(depth*.59+(press==='high'?5:press==='deep'?-7:0),10,45);
  const settled=s.ball.owner!=null&&depth>24&&(!s.transition||s.time-s.transition.at>2);
- const runners=onPitch(s).filter(p=>p.team!==team&&['ST','W'].includes(p.role)&&homeSpace(p,team)<65).sort((a,b)=>Math.round((homeSpace(a,team)-homeSpace(b,team))*1e7)||a.number-b.number);
- for(const runner of runners){const choices=available.filter(p=>!result.has(p.id)&&distance(p,runner)<22).sort((a,b)=>Math.round(((distance(a,runner)-a.positioning*.035)-(distance(b,runner)-b.positioning*.035))*1e7)||a.number-b.number);const p=choices[0];if(!p)continue;const mark=homeSpace(runner,team)-2-(100-p.positioning)*.015;
+ const runners=onPitch(s).filter(p=>p.team!==team&&(['ST','W'].includes(p.role)||p.role==='CM'&&homeSpace(p,team)<19&&Math.abs(p.y-34)<18)&&homeSpace(p,team)<65).sort((a,b)=>Math.round((homeSpace(a,team)-homeSpace(b,team))*1e7)||a.number-b.number);
+ for(const runner of runners){if(result.size===2&&homeSpace(runner,team)>20)break;const choices=available.filter(p=>!result.has(p.id)&&distance(p,runner)<22).sort((a,b)=>Math.round(((distance(a,runner)-a.positioning*.035)-(distance(b,runner)-b.positioning*.035))*1e7)||a.number-b.number);const p=choices[0];if(!p)continue;const mark=homeSpace(runner,team)-2-(100-p.positioning)*.015;
   const hold=settled&&homeSpace(runner,team)>14&&p.positioning>=55;
-  result.set(p.id,{x:hold?Math.max(mark,line-(100-p.positioning)*.045):mark,y:runner.y+(34-runner.y)*.08});if(result.size===2)break;}
+  result.set(p.id,{x:hold?Math.max(mark,line-(100-p.positioning)*.045):mark,y:runner.y+(34-runner.y)*.08});if(result.size>=3||result.size===2&&(available.length<4||homeSpace(runner,team)>20))break;}
  return result;
 }
 // Cover the angle between ball and posts; do not follow the ball's full lateral offset.
@@ -539,7 +540,7 @@ export function keeperSaveChance(p,f,contactDistance){
  const reach=f.delivery==='penalty'?.8+reflexes*.009:1.5+reflexes*.017;
  const stretch=clamp(contactDistance/reach,0,1),late=clamp((reaction+.2-f.age)/.2,0,1);
  const stretchCost=f.delivery==='penalty'?.12:.34;
- return clamp(.975+reflexes*.0002-stretch*stretch*(stretchCost+(100-reflexes)*.001)
+ return clamp(.975+reflexes*.0002-stretch*stretch*(stretchCost+(100-reflexes)*.001+(f.delivery==="penalty"?0:(70-reflexes)*.0015))
   -late*(.04+(100-reflexes)*.0006),.6,.995);
 }
 // Assess the same physical space for movement and passing; no score/rate targets.
@@ -722,7 +723,7 @@ export function wideDeliveryOptions(s,p,cutback=false){
   if(distance(q,aim)>travel)return [];
   const space=Math.min(...opponents.map(o=>distance(o,aim)));
   if(cutback&&(space<1.8||opponents.some(o=>segmentDistance(o,s.ball,aim)<1.25)))return [];
-  return [{q,aim,score:(q.role==='ST'?2:0)+Math.min(space,10)*.55+q.offball*.03}];
+  return [{q,aim,score:(q.role==='ST'?2:0)+Math.min(space,10)*.55+q.offball*.03+(cutback?q.technique*.035:(q.heading??q.technique)*.035+(q.strength??70)*.015)}];
  });
 }
 function wideDelivery(s,p,pressure){
@@ -748,12 +749,14 @@ function overTheTop(s,p,pressure){
  const candidates=onPitch(s).filter(q=>q.team===p.team&&q.id!==p.id&&['ST','W'].includes(q.role)&&distance(p,q)>22&&distance(p,q)<62&&(q.x-p.x)*dir>16).map(q=>{const aim={x:clamp(q.x+dir*(5+q.offball*.055),5,100),y:clamp(q.y+q.vy*.45,4,64)},space=distance(aim,nearest(s,1-p.team,aim)[0]);return {q,aim,space,score:space+(q.offball+p.decisions)*.035-(flagged.includes(q.id)?p.decisions*.1:0)+random(s)*(100-p.decisions)/30};}).sort((a,b)=>b.score-a.score);
  if(!candidates.length)return false;
  const choice=candidates[0];
- const intent=plan.passing==='direct'?.27:plan.passing==='short'?.012:.05;
+ const intent=plan.passing==='direct'?.135:plan.passing==='short'?.009:.035;
  const runIntoSpace=choice.q.vx*dir>1.4&&choice.space>5;
  const counterOutlet=recentWin&&!flagged.includes(choice.q.id)&&choice.space>6&&runIntoSpace;
  const chance=clamp(intent+(p.decisions+p.anticipation-140)*.0004
   +(counterOutlet?.15:runIntoSpace?.07:0)+(pressure<2.5?.04:0),.008,.45);
- if(random(s)>chance)return false;deliver(s,p,'long-ball',choice.aim,choice.q,pressure);return true;
+ // Delay a speculative punt if the runner is marked or beyond the line.
+ const viable=flagged.includes(choice.q.id)?.12:choice.space<4?.32:runIntoSpace?1:.72;
+ if(random(s)>chance*viable)return false;deliver(s,p,'long-ball',choice.aim,choice.q,pressure);return true;
 }
 export function dribbleAppetite(p,{pressure,spaceAhead,nearby,safePass}){
  const skill=p.dribbling??p.technique,flair=p.roam||0,decision=p.decisions/100;
@@ -804,7 +807,10 @@ export function assessOpenPlayShot(s,p,opponents){
  const snapshot=clamp((26-range)/9,0,1)*openingFactor*(1-laneFactor)*(.045+p.finish*.001);
  const chance=snapshot+.79*openingFactor**1.4*distanceFactor*laneFactor*pressureFactor*(.36+.64*cleanLook)
   +.48*edgeLook*openingFactor**1.5*laneFactor*room;
- return {preferred,depth,range,opening,pressure,chance};
+ // A composed player facing a crowded lane looks for another pass.
+ const crowded=range>15&&preferred.clearance<1.2&&pressure>1.5;
+ const selectivity=crowded?clamp((p.decisions+p.composure-80)/150,.12,.62):0;
+ return {preferred,depth,range,opening,pressure,chance:chance*(1-selectivity)};
 }
 export function openPlayShotAim(s,p,errorRoll,look=assessOpenPlayShot(s,p,onPitch(s).filter(q=>q.team!==p.team))){
  const dir=direction(p.team),goal=goalX(p.team);
@@ -1292,6 +1298,74 @@ function performSubstitution(s,team,outgoingId,incomingId){
  if(role==='GK'&&incoming.naturalRole!=='GK'){incoming.emergencyKeeper=true;incoming.handling=Math.min(incoming.handling,35);incoming.reflexes=Math.min(incoming.reflexes,35);}
  s.subsUsed[team]++;s.stats[team].substitutions=(s.stats[team].substitutions||0)+1;
  emit(s,'substitution',team,incoming.id,`${incoming.name} replaces ${out.name}.`,{outgoingId:out.id,incomingId:incoming.id,slot:incoming.slot});return {ok:true,queued:false};
+}
+// Only the opposition in a managed full match. Evaluate once at a safe stoppage.
+export function boxAttempt(e){
+ return e.type==='shot'&&!!e.start&&Number.isFinite(e.start.x)&&Number.isFinite(e.start.y)&&inPenalty(e.start,1-e.team);
+}
+// Group rapid rebounds and exclude direct free kicks and penalties.
+export function sustainedPressure(s,team){
+ let attacks=0,last=-Infinity;
+ const start=Math.max(s.time-900,s.fullMatch?.secondStart??0);
+ for(let i=s.events.length-1;i>=0;i--){
+  const e=s.events[i];
+  if(e.second<start)break;
+  if(e.team===team||!boxAttempt(e)||['penalty','free-kick'].includes(e.delivery))continue;
+  if(last===-Infinity||last-e.second>=12)attacks++;
+  last=e.second;
+  if(attacks>=4)return true;
+ }
+ return false;
+}
+function coachAtBreak(s,kind){
+ const h=s.fullMatch;
+ if(!h||s.managedTeam==null||s.pendingInjury||s.phase==='injury'||kind==='penalty'||kind==='drop-ball')return;
+ const team=1-s.managedTeam,side=s.teams[team],minute=h.half===1?Math.min(45,s.time/60):45+(s.time-(h.secondStart??s.duration-2700))/60;
+ if(minute<20)return;
+ const margin=s.score[team]-s.score[1-team];
+ const coach=side.coach??={base:{...side.plan},mode:'normal',next:0,changes:0};
+ const xi=onPitch(s).filter(p=>p.team===team&&p.role!=='GK');
+ const short=xi.length<9, exposed=s.stats[1-team].shots>=s.stats[team].shots+(coach.mode==='screen'?3:6), tired=xi.filter(p=>p.energy<65).length>=3;
+ // If the high line is being overrun, stop sending a second presser.
+ const pinned=exposed&&margin<=0&&coach.base.press!=='deep';
+ const mode=margin<0&&minute>=(margin<=-2?55:67)?(minute>=82?'urgent':'chase'):
+  pinned?'screen':
+  margin>0&&minute>=(margin>=2?65:76)?'protect':short?'short':tired&&coach.base.press==='high'?'rest':'normal';
+ if(mode!==coach.mode){
+  const plan={...coach.base};
+  if(mode==='screen'){
+   Object.assign(plan,{press:'deep',loss:'regroup',fullbacks:'stay',win:'counter'});
+  }else if(mode==='chase'||mode==='urgent'){
+   Object.assign(plan,{tempo:'quick',press:short||tired||exposed?'normal':'high',width:'wide',fullbacks:short||exposed?'balanced':'attack',win:'counter'});
+   if(exposed)Object.assign(plan,{loss:'regroup',press:minute<82?'deep':'normal'});
+   if(mode==='urgent'&&margin===-1)Object.assign(plan,{keeper:'long',passing:'direct'});
+  }else if(mode==='protect'||mode==='short'){
+   Object.assign(plan,{fullbacks:'stay',loss:'regroup',press:short||minute>=84?'deep':'normal',tempo:'normal'});
+  }else if(mode==='rest')plan.press='normal';
+  coach.mode=mode;side.plan=plan;
+  for(const p of xi)p.thinkAt=0;
+  const words={screen:'drop off and look to break',urgent:margin===-1?'go more direct in search of a goal':'keep pushing for a goal',chase:'push forward',protect:'hold their full-backs back',short:'regroup a man down',rest:'ease their press',normal:'return to their original plan'};
+  emit(s,'tactic',team,null,side.name+' '+words[mode]+'.',{mode,plan:{...plan}});
+ }
+ const used=s.subsUsed?.[team]||0;
+ if(used>=3||minute<coach.next||minute<[58,68,80][used]||minute>=90||s.pendingSubs?.some(q=>q.team===team))return;
+ coach.next=minute+2;
+ const bench=s.players.filter(p=>p.team===team&&p.bench&&!p.played&&!p.injuredOff&&!p.sentOff&&p.role!=='GK');
+ let best=null;
+ for(const out of xi){
+  if(out.played||out.emergencyKeeper)continue;
+  const attack=['ST','W'].includes(out.role);
+  for(const sub of bench){
+   if(out.role!==sub.role||sub.energy<out.energy+5)continue;
+   const key=attack?(out.role==='ST'?'finish':'dribbling'):out.role==='CM'?'pass':'tackle';
+   const urgency=(out.bookings?10:0)+(margin<0&&attack?10:margin>0&&!attack?6:0);
+   const score=sub.energy-out.energy+urgency+(sub[key]-out[key])*.45;
+   if(score>=17&&(!best||score>best.score))best={score,out,sub};
+  }
+ }
+ if(best&&performSubstitution(s,team,best.out.id,best.sub.id).ok){
+  coach.next=minute+7;coach.changes++;
+ }
 }
 function commitSubstitutions(s){
  const pending=s.pendingSubs||[];s.pendingSubs=[];for(const q of pending){const result=performSubstitution(s,q.team,q.outgoingId,q.incomingId);if(!result.ok)emit(s,'substitution-rejected',q.team,q.outgoingId,result.reason);}
