@@ -46,7 +46,7 @@ export function sceneSvg(club,site='aberdeen',crowd=false,evening=false,close=fa
  }
  field.push(pitchRect(21.4,20.4,50.6,39.6,.015,'#4e8149'));
  for(let i=0;i<28;i+=3)field.push(pitchRect(22+i,21,Math.min(50,22+i+3),39,.04,(i/3)%2?'#368c53':'#40965b'));
- const white='#edf4e6',lw=.18;
+ const white='#edf4e6',lw=close==='broadcast'?1.05:.18;
  field.push(path([pitchPoint(22,21,.09),pitchPoint(50,21,.09),pitchPoint(50,39,.09),pitchPoint(22,39,.09),pitchPoint(22,21,.09)],white,lw));
  field.push(path([pitchPoint(36,21,.09),pitchPoint(36,39,.09)],white,lw));
  for(const end of [22,50]){
@@ -481,10 +481,10 @@ export function sceneSvg(club,site='aberdeen',crowd=false,evening=false,close=fa
  const hull=points=>{const sorted=points.sort((a,b)=>a.x-b.x||a.y-b.y),cross=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x),lo=[],hi=[];for(const p of sorted){while(lo.length>1&&cross(lo.at(-2),lo.at(-1),p)<=0)lo.pop();lo.push(p)}for(const p of [...sorted].reverse()){while(hi.length>1&&cross(hi.at(-2),hi.at(-1),p)<=0)hi.pop();hi.push(p)}return lo.slice(0,-1).concat(hi.slice(0,-1))};
  const targets=selection===null?'':SECTIONS.map(s=>{const cfg=model.sections[s.id],spec=groundsStand(cfg.stand),d=spec?.depth||2.3,h=spec?.wallH||1.8,points=[];for(const u of [0,s.bays])for(const v of [0,d])for(const z of [0,h])points.push(project(world(s,u,v,z)));const outline=hull(points).map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');return `<polygon class="designer-hit ${selection.has(s.id)?'is-selected':''} ${motion?.designClosed?.includes(s.id)?'is-closed':motion?.designChanges?.includes(s.id)?'has-preview-change':motion?.designTargets?.includes(s.id)?'has-target-change':''}" data-action="toggle-stand" data-id="${s.id}" role="button" tabindex="0" aria-label="${s.id}: ${safe(STANDS[cfg.stand].label)}${motion?.designClosed?.includes(s.id)?' · Closed for works':''}${motion?.designChanges?.includes(s.id)?' · Preview change':''}${motion?.designTargets?.includes(s.id)?' · Saved target pending':''}" aria-pressed="${selection.has(s.id)}" points="${outline}"/>`}).join('');
  const eventArt=motion?.event?eventInstallation(project,motion.event.type,Number(motion.event.id.split('-')[1])||1,figureScale):'';
- const athletes=['prematch','live'].includes(motion?.phase)?pitchPlayers(pitchProject,motion.homeColour||colour,motion.awayColour,motion,figureScale*pitchScale):'';
+ const athletes=close!=='broadcast'&&['prematch','live'].includes(motion?.phase)?pitchPlayers(pitchProject,motion.homeColour||colour,motion.awayColour,motion,figureScale*pitchScale):'';
  const specs=SECTIONS.filter(s=>!s.corner).map(s=>({s,cfg:model.sections[s.id],sp:groundsStand(model.sections[s.id].stand)}));
  const depth=side=>Math.max(3,...specs.filter(x=>x.s.side===side).map(x=>{const next=works.find(j=>j.sections[x.s.id])?.sections[x.s.id],sp=next?groundsStand(next.stand):null,rear=c=>({compact:0,concourse:1.2,amenities:2,hospitality:2.6}[c?.rear]||0);return Math.max((x.sp?.depth||0)+rear(x.cfg),(sp?.depth||0)+rear(next));}))+1.1;
- const pedestrians=motion?.ambient?exteriorPeople(project,motion.phase||'idle',{left:20-depth('W'),right:52+depth('E'),top:20-depth('N'),bottom:40+depth('S')},figureScale):{far:'',near:''};
+ const pedestrians=close!=='broadcast'&&motion?.ambient?exteriorPeople(project,motion.phase||'idle',{left:20-depth('W'),right:52+depth('E'),top:20-depth('N'),bottom:40+depth('S')},figureScale):{far:'',near:''};
  const crowdMotion='';
  const art=`assets/sites/${map.art}-${evening&&map.night?'evening':'day'}.webp?v=1.74.0`,cy=map.origin[1]*py;
  // Frame the actual layout, not the entire maximum plot. Zoom moves map,
@@ -526,6 +526,30 @@ export function sceneSvg(club,site='aberdeen',crowd=false,evening=false,close=fa
  let clockBadge='';
  if(club?.clockSide){const sec=SECTIONS.find(s=>s.side===club.clockSide&&s.i===1),sp=groundsStand(model.sections[sec.id].stand),q=project(world(sec,sec.bays,sp.partialFrontV*.6-.05,sp.wallH+1.15)),r=zStep*1.2;
   clockBadge=`<g aria-label="Clock End clock"><circle cx="${q.x}" cy="${q.y}" r="${r}" fill="#eee9db" stroke="#303a3e" stroke-width="${r*.13}"/><path d="M${q.x},${q.y-r*.66}L${q.x},${q.y}L${q.x+r*.48},${q.y+r*.08}" stroke="#303a3e" stroke-width="${r*.1}" fill="none"/></g>`;
+ }
+ if(close==='broadcast'){
+  const points=[[22,21],[50,21],[22,39],[50,39]].map(([x,y])=>{
+   const q=pitchProject(at(x,y,.09));return [q.x,q.y];
+  });
+  const limits=[0,1].map(k=>points.map(p=>p[k]));
+  const width=Math.max(...limits[0])-Math.min(...limits[0]),pad=width*.24;
+  const box=[Math.min(...limits[0])-pad,Math.min(...limits[1])-pad,width+2*pad,Math.max(...limits[1])-Math.min(...limits[1])+2*pad];
+  // Paint the playing surface last so the nearest roof cannot obscure a goal.
+  for(const x of [22,50]){
+   const back=x+(x===22?-.75:.75);
+   const q=(u,v,z)=>pitchPoint(u,v,z);
+   for(let i=0;i<=8;i++){
+    const y=28.5+i*3/8;
+    field.push(path([q(x,y,.75),q(back,y,.68),q(back,y,0)],'#dce8dc',.42));
+   }
+   for(const z of [.05,.35,.68])field.push(path([q(back,28.5,z),q(back,31.5,z)],'#dce8dc',.46));
+   field.push(path([q(x,28.5,0),q(x,28.5,.75),q(x,31.5,.75),q(x,31.5,0)],'#ffffff',1.9));
+  }
+  const raster=[cx-fw*.53,fy-fh*.53,fw*1.06,fh*1.06];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="${Math.round(1500*raster[3]/raster[2])}" viewBox="${raster.join(' ')}" preserveAspectRatio="none">${stadiumGround}${far}${near}${field.join('')}</svg>`;
+  const wide=[cx,fy,Math.max(fw*1.09,width*1.55),Math.max(fh*1.09,width)];
+  const district=pilot?['back','front'].map(layer=>({markup:surroundingsLayer(pilot,layer,evening),box:pilot.box})):[];
+  return {points,box,raster,svg,wide,district};
  }
  return `<svg ${pilot?`data-fixed-surroundings="${club.id}"`:""} data-title-frame="${cx} ${fy} ${stadiumFrame.left} ${stadiumFrame.top} ${fw} ${fh}" data-scene-phase="${motion?.phase||'idle'}" xmlns="http://www.w3.org/2000/svg" ${careerFrame} class="${close==='menu'?'desktop-scene':close==='menu-mobile'?'mobile-scene':''} ${motion?.scoringTeam===0?'goal-scene':''} ${motion?'crowd-motion':''}" viewBox="${viewBox}" preserveAspectRatio="${close&&close!=='menu'&&close!=='menu-mobile'?'xMidYMid meet':'xMidYMid slice'}" role="img" aria-label="${safe(club?.ground||'Clubline ground')}, ${safe(model.name)}, ${evening?'evening':'day'}">${preview?'':pilot?surroundingsLayer(pilot,'back',evening):`<image ${backgroundTransform} href="${art}" x="0" y="0" width="${SCENE_WIDTH}" height="${SCENE_HEIGHT.toFixed(1)}" preserveAspectRatio="none" ${evening&&!map.night?'style="filter:brightness(.60) saturate(.9)"':''}/>`}${preview?'':stadiumGround}${pedestrians.far}<g data-stadium-layer="far">${far}</g>${preview&&preview!=='bowl'?'':field.join('')}${athletes}${eventArt}<g data-stadium-layer="near">${near}</g>${venueFront}${clockBadge}${preview?'':lights}${pedestrians.near}${crowdMotion}${preview||!pilot?'':surroundingsLayer(pilot,'front',evening)}${targets}</svg>`;
 }
