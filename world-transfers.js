@@ -1,8 +1,8 @@
-import {backgroundDay} from './background.js?v=1.248.0';
+import {backgroundDay} from './background.js?v=1.254.0';
 import {transferFee} from './transfer-search.js?v=1.93.0';
 import {assignSquad} from './squad-selection.js?v=1.87.0';
 import {commitTerms,validTerms} from './negotiations.js?v=1.90.0';
-import {noteInterest,recruitmentFit,buyerAssessment,clubTransferFunds,settleClubFee} from './transfer-interest.js?v=1.248.0';
+import {recruitmentLimit,noteInterest,recruitmentFit,buyerAssessment,clubTransferFunds,settleClubFee} from './transfer-interest.js?v=1.254.0';
 import {sellerAssessment} from './seller-assessment.js?v=1.101.0';
 import {contractStatus} from './contracts.js?v=1.90.0';
 import {formationSlots} from './formations.js?v=1.100.0';
@@ -10,7 +10,7 @@ import {suitsRole} from './recruitment.js?v=1.93.0';
 import {divisionOf} from './divisions.js?v=1.93.0';
 import {clubPayroll} from './wage-planning.js?v=1.116.0';
 import {hash} from './player-attributes.js?v=1.74.0';
-import {registerNumber,startLoan} from './loans.js?v=1.221.0';
+import {registerNumber,startLoan} from './loans.js?v=1.254.0';
 import {recordTransfer} from './transfer-history.js?v=1.194.1';
 
 const owner = (c,p) => c.owners[p.id] || p.clubId;
@@ -46,6 +46,27 @@ function preference(c,p){
  return ['minutes','settled','balanced','balanced'][hash(p.id+':career')%4];
 }
 
+export function playerCharacter(c,p){
+ const temperament=['Patient','Driven','Even-tempered','Even-tempered'][hash(p.id+':temper')%4];
+ const motive=preference(c,p);
+ return {temperament,motive,priority:({minutes:'Regular football',ambition:'Club standing',settled:'Security',balanced:'Role and wages'})[motive]};
+}
+export function selectionResponse(c,p,role,delta,starts,played,history){
+ const {temperament}=playerCharacter(c,p);
+ if(starts&&history.endsWith('---'))return delta+(temperament==='Driven'?2:1);
+ if(delta>=0||role==='Fringe'||played>=45)return delta;
+ if(temperament==='Patient'&&!history.endsWith('--'))return delta+1;
+ if(temperament==='Driven'&&history.endsWith('--'))return delta-1;
+ return delta;
+}
+export function offerYears(p,starts){
+ return p.age>=34?1:p.age>=31?2:starts&&p.age<=23?4:starts||p.age<=25?3:2;
+}
+export function bidAppeal(motive,standing,starts,kind,years,wageRatio){
+ return standing*(motive==='ambition'?1.4:.7)+(starts?(motive==='minutes'?16:9):0)
+  +Math.min(8,(motive==='balanced'?5:3)*wageRatio)
+  +(kind==='loan'?0:2)+(motive==='settled'?2*years:0);
+}
 function squadNeeds(club, pool, standing) {
  const slots = formationSlots(club.formation);
  return [...new Set(slots)].map(role => {
@@ -147,7 +168,8 @@ export function worldTransferDay(c, league) {
   pools.get(id).push(p);
  }
  const future = new Set((c.futureTransfers || []).filter(deal => deal.status === 'agreed').map(deal => deal.id));
- const cutoff = Date.parse(c.date) - 100*86400000;
+ const july=Date.UTC(Number(c.date.slice(0,4))-(month<7?1:0),6,1);
+ const cutoff = Math.min(july-1,Date.parse(c.date)-100*86400000);
  const moved = new Set((c.transferHistory || []).filter(deal => Date.parse(deal.date) > cutoff).map(deal => deal.id));
  const targets = league.players.filter(p => {
   const state = c.players[p.id], from = owner(c,p);
@@ -173,7 +195,7 @@ export function worldTransferDay(c, league) {
  const ordered=[];
  while(domestic.length||others.length)ordered.push(...domestic.splice(0,2),...others.splice(0,2));
  for (const {club} of ordered.slice(0,busy ? 24 : 16)) {
-  if (traded.has(club.id) || pools.get(club.id).length >= 26) continue;
+  if (traded.has(club.id) || pools.get(club.id).length >= recruitmentLimit(c,club.id)) continue;
   const standing = standings.get(club.id), needs = squadNeeds(club,pools.get(club.id),standing);
   needs.regulars=regulars;
   const available=clubTransferFunds(c,league,club.id)-4*clubPayroll(c,league,club.id);
@@ -207,6 +229,14 @@ export function worldTransferDay(c, league) {
     const fee=seller.askingPrice;
     let buyer,terms,loan;
     if(kind==='loan'){
+    if([1,2,3,4].includes(c.openingEdition)){
+     const parent=pools.get(from);
+     // Don't loan away the last natural substitute for a starting position.
+     const need=formationSlots(clubs.get(from).formation).filter(pos=>pos===p.primary).length;
+     const cover=parent.filter(q=>q.id!==p.id&&!(c.players[q.id]?.injuryDays>0)&&
+      (q.primary===p.primary||q.positions?.[p.primary]>=.75*q.overall));
+     if(cover.length<=need||Object.values(c.loans||{}).filter(l=>l.parent===from).length>=4)continue;
+    }
     const end = `${Number(c.date.slice(0,4)) + (month >= 7 ? 1 : 0)}-06-30`;
     const contribution = 50, incoming = Object.values(c.loans || {}).filter(l => l.to === club.id);
     if (Date.parse(end)-Date.parse(c.date) < 60*86400000 || incoming.length >= 2 ||
@@ -214,20 +244,18 @@ export function worldTransferDay(c, league) {
     loan={end,contribution};
     }else{
      buyer=buyerAssessment(c,league,p,club.id,fee,owned.get(club.id));
-     terms={wage:buyer.wage,years:3};
+     terms={wage:buyer.wage,years:offerYears(p,starts)};
      if(!buyer.acceptable||!validTerms(terms))continue;
     }
-    const appeal=standing*(motive==='ambition'?1.4:.7)+(starts?9:0)
-      +Math.min(6,3*(terms?.wage||p.wage)/Math.max(1,p.wage||1))
-      +(kind==='loan'?0:2);
+    const appeal=bidAppeal(motive,standing,starts,kind,terms?.years||0,(terms?.wage||p.wage||1)/Math.max(1,p.wage||1));
     const prior=bids.get(p.id);
     if(prior)prior.contested=true;
-    if(!prior||appeal>prior.appeal)bids.set(p.id,{contested:!!prior,club,standing,p,from,kind,fee,buyer,terms,loan,appeal});
+    if(!prior||appeal>prior.appeal)bids.set(p.id,{contested:!!prior,starts,club,standing,p,from,kind,fee,buyer,terms,loan,appeal});
     break;
    }
   }
   if(!bids.size)break;
-  for(const {club,standing,p,from,kind,fee,buyer,terms,loan,contested} of bids.values()){
+  for(const {starts,club,standing,p,from,kind,fee,buyer,terms,loan,contested} of bids.values()){
    if(traded.has(club.id)||traded.has(from))continue;
    if(kind==='loan'){
     startLoan(c,p,from,club.id,{parentNumber:p.number,...loan,recall:false,role:'First-team competition',strength:Math.round(standing),background:true});
@@ -246,7 +274,7 @@ export function worldTransferDay(c, league) {
     if (c.transferList) c.transferList = c.transferList.filter(id => id !== p.id);
     if (c.players[p.id]) c.players[p.id].request = null;
     recordTransfer(c,p.id,from,club.id,fee);
-    c.news.push({date:c.date,kind:'world-transfer',important:p.overall>=78||fee>=5000000,playerId:p.id,clubId:club.id,text:`${p.name} joins ${club.name} ${kind === 'free' ? 'as a free agent' : 'from '+clubs.get(from).name+' for £'+fee.toLocaleString('en-GB')}. ${contested?"Chose them over another offer.":buyer.reason}`});
+    c.news.push({date:c.date,kind:'world-transfer',important:p.overall>=78||fee>=5000000,playerId:p.id,clubId:club.id,text:`${p.name} joins ${club.name} ${kind === 'free' ? 'as a free agent' : 'from '+clubs.get(from).name+' for £'+fee.toLocaleString('en-GB')} under contract until June ${c.contracts[p.id].end.slice(0,4)}. ${starts?'In line to start.':'Adds cover.'} ${contested?"Chose them over another offer.":buyer.reason}`});
    }
    registerNumber(c,league,p,club.id);
    traded.add(club.id);

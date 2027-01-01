@@ -1,4 +1,5 @@
-import {youthReadiness} from './world-development.js?v=1.248.0';
+import {registrationLimit} from './loans.js?v=1.254.0';
+import {youthReadiness} from './world-development.js?v=1.254.0';
 import {suitsRole} from './recruitment.js?v=1.93.0';
 const owner=(c,p)=>c.owners?.[p.id]||p.clubId;
 const owned=(c,p)=>owner(c,p)===c.clubId||c.loans?.[p.id]?.parent===c.clubId;
@@ -45,7 +46,7 @@ export function youthAdvice(c,league,p){
  else if(target===null||estimate.low>=target-5){title='Could compete for senior minutes';reason=best?`The readiness range overlaps ${best.name}, your strongest available ${p.primary} option (${target} effective ability). A first-team opportunity is worth considering.`:'No suitable senior option is currently available in this position. Consider a temporary call-up for cover.';action='call-up';}
  else if(estimate.high>=target-8){title='Consider a temporary first-team trial';reason=`The upper readiness estimate is close to ${best.name} (${target} effective ability), but regular selection is uncertain. A call-up lets you assess fit without permanent promotion.`;action='call-up';}
  else if(p.age>=18){title=p.promoted||!p.academy?'Consider a suitable loan':'Academy first; a loan is another option';reason=`Available senior cover is stronger in ${p.primary}. ${p.academy&&!p.promoted?'Permanent promotion is required before a loan; keep academy development as an alternative.':'Look for a club offering regular minutes, and review the wage contribution and recall clause.'}`;action='loan';}
- if(action==='call-up'&&space>=30&&!p.calledUp){title='Free a squad place before calling up';reason+=' All 30 active registration places are occupied.';action='blocked';}
+ if(action==='call-up'&&space>=registrationLimit(c)&&!p.calledUp){title='Free a squad place before calling up';reason+=' All active registration places are occupied.';action='blocked';}
  if(p.promoted&&action==='call-up'){title='Give this player a senior opportunity';reason=best?`Readiness overlaps your available cover in ${p.primary}. Consider minutes when condition and the match situation allow.`:'There is a gap in available cover for this position.';}
  return {title,reason,action,low:estimate.low,high:estimate.high,available:pool.length,best:best?.id,target,space};
 }

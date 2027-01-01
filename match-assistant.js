@@ -1,5 +1,5 @@
-import {boxAttempt,sustainedPressure} from './possession-sim.js?v=1.248.0';
-import {labAnchor} from './lab-tactics.js?v=1.248.0';
+import {boxAttempt,sustainedPressure} from './possession-sim.js?v=1.254.0';
+import {labAnchor} from './lab-tactics.js?v=1.254.0';
 
 const active=p=>p.team===0&&!p.bench&&!p.subbedOff&&!p.sentOff&&!p.injuredOff;
 const windowSeconds=720;

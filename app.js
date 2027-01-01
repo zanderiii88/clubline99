@@ -1,8 +1,8 @@
-import {ranked as worldRows} from './background.js?v=1.248.0';
+import {ranked as worldRows} from './background.js?v=1.254.0';
 import {clubMovements,recordTransfer} from './transfer-history.js?v=1.194.1';
 import {cycleStadiumField,stadiumChoice,buildDurationLabel} from './stadium-cycling.js?v=1.126.0';
 import {passageOfPlay} from './match-commentary.js?v=1.125.0';
-import {applyHistoricalManagers,managerNameText} from './historical-managers.js?v=1.221.0';
+import {applyHistoricalManagers,managerNameText} from './historical-managers.js?v=1.254.0';
 import {stadiumSectionReview} from './stadium-review.js?v=1.120.0';
 let stadiumVisual='preview';
 function stadiumVisualMode(){return stadiumVisual==='target'&&!career.stadiumBlueprint?'preview':stadiumVisual;}
@@ -26,18 +26,18 @@ let leagueNewsView={category:'all',scope:'all',days:30,query:'',limit:40};
 import {validStadiumBlueprint,saveStadiumBlueprint,restoreStadiumBlueprint,remainingBlueprintSections,stadiumPhases} from './stadium-blueprint.js?v=1.174.0';
 import {validStadiumHistory} from './stadium-history.js?v=1.109.0';
 import {stadiumProject,activeStadiumProject} from './stadium-project.js?v=1.108.0';
-import {youthOpportunities} from './youth-opportunities.js?v=1.248.0';
+import {youthOpportunities} from './youth-opportunities.js?v=1.254.0';
 import {recordTacticalState,recordTacticalMinute,sealTacticalRecord,tacticalSpells} from './tactical-review.js?v=1.102.0';
 import {sellerAssessment} from './seller-assessment.js?v=1.101.0';
-import {initialiseAIFunding,refreshAIFunding} from './ai-transfer-funding.js?v=1.248.0';
-import {pressStories,declineBid,buyerAssessment,clubTransferFunds,settleClubFee,transferOfferDay} from './transfer-interest.js?v=1.248.0';
-import {successionPlan} from './succession-planning.js?v=1.116.0';
-import {recordLocalReaction,clubRivals,initialiseMedia,refreshMedia,mediaDay,pendingMedia,respondMedia,mediaChoices,postMatchMedia,settleMediaResults,validMedia,relationshipLabel,managerPersonality} from './manager-media.js?v=1.248.0';
+import {initialiseAIFunding,refreshAIFunding} from './ai-transfer-funding.js?v=1.254.0';
+import {pressStories,declineBid,buyerAssessment,clubTransferFunds,settleClubFee,transferOfferDay} from './transfer-interest.js?v=1.254.0';
+import {successionPlan} from './succession-planning.js?v=1.254.0';
+import {recordLocalReaction,clubRivals,initialiseMedia,refreshMedia,mediaDay,pendingMedia,respondMedia,mediaChoices,postMatchMedia,settleMediaResults,validMedia,relationshipLabel,managerPersonality} from './manager-media.js?v=1.254.0';
 let mediaOpen=null;
 import {retirementOutlook} from './retirement-planning.js?v=1.95.0';
 import {registerRealNames,applyRealNames,nameTranslator} from './real-names.js?v=1.93.0';
 import {normalisePitchContinuity,restoreMatchControl,validLiveMatch} from './match-control.js?v=1.221.0';
-import {developmentAssessment} from './development-context.js?v=1.248.0';
+import {developmentAssessment} from './development-context.js?v=1.254.0';
 import {commercialIncome,runningCosts,transferFunds,attendanceShare,financeWeek,cashOutlook} from './finance-model.js?v=1.124.0';
 import {mergeScotland,scottishClub,scottishCareer,domesticCupName,HAMPDEN_CLUB} from './scottish-world.js?v=1.89.0';
 import {scottishCupRounds} from './scottish-cups.js?v=1.93.0';
@@ -45,19 +45,19 @@ import {formationAdvice} from './formation-guide.js?v=1.88.0';
 import {assignSquad} from './squad-selection.js?v=1.87.0';
 import {fixtureWorkload,rotationAdvice} from './squad-planning.js?v=1.85.0';
 import {leagueSituation,leagueSnapshot,leagueChanges,runInRival,competitionProgress} from './season-context.js?v=1.93.0';
-import {matchObservations} from './assistant-report.js?v=1.248.0';
+import {matchObservations} from './assistant-report.js?v=1.254.0';
 import {observeClubHistory,validClubHistory} from './club-history.js?v=1.80.0';
-import {initialisePlayerProgress,trackPlayer,recordPlayerProgress,progressSummary,playerTotals,youthAdvice,validPlayerProgress} from './player-progress.js?v=1.248.0';
+import {initialisePlayerProgress,trackPlayer,recordPlayerProgress,progressSummary,playerTotals,youthAdvice,validPlayerProgress} from './player-progress.js?v=1.254.0';
 import {SQUAD_ROLES,expectedRole,termsDemand,negotiationStatus,negotiateTerms,validTerms,commitTerms,roleAssessment} from './negotiations.js?v=1.90.0';
 import {HISTORICAL_WINNERS} from './historical-winners.js?v=1.74.0';
 import {generatedIdentity,COUNTRIES,flagMarkup,initialiseNationalities} from './nationalities.js?v=1.89.0';
-import {dismissPlayerManager,initialiseManagers,managerFor,managerDay,recordManagerResults,boardReviewDay,pendingBoardReview,appointPlayerManager} from './managers.js?v=1.225.0';
+import {managerMomentum,dismissPlayerManager,initialiseManagers,managerFor,managerDay,recordManagerResults,boardReviewDay,pendingBoardReview,appointPlayerManager} from './managers.js?v=1.254.0';
 import {applyForManagerJob,availableManagerJobs,managerJobOffer,reviewEmployment,updateManagerMarket,validEmployment} from './employment.js?v=1.193.0';
 let boardReviewOpen=null;
 import {encodeCareer,decodeCareer} from './career-storage.js?v=1.74.0';
-import {worldTransferDay} from './world-transfers.js?v=1.248.0';
-import {youthReadiness} from './world-development.js?v=1.248.0';
-import {registerNumber,loanCandidates,loanDestinations,acceptLoan,returnLoan,recordLoanMinutes,loanDay} from './loans.js?v=1.221.0';
+import {worldTransferDay,playerCharacter,selectionResponse} from './world-transfers.js?v=1.254.0';
+import {youthReadiness} from './world-development.js?v=1.254.0';
+import {registrationLimit,registerNumber,loanCandidates,loanDestinations,acceptLoan,returnLoan,recordLoanMinutes,loanDay} from './loans.js?v=1.254.0';
 let loanReviewPlayer=null;
 import {attributes,attributeGroups,attributeEstimate,attributeImpact} from './player-attributes.js?v=1.74.0';
 import {normaliseName,playerAliases} from './player-aliases.js?v=1.74.0';
@@ -66,9 +66,9 @@ let comparisonPlayer=null,comparisonOther=null,comparisonQuery='',comparisonScop
 let comparisonFilters={league:'',club:'',nationality:'',position:'',free:''};
 import {initialiseFreeAgents} from './free-agents.js?v=1.116.0';
 import {ensureSeasonReview,validSeasonReviews} from './season-review.js?v=1.124.0';
-import {UC_ID,UC_OPENING_ENGLISH,initialiseUC,progressUC,resolveUC,rolloverUC,validUC,ucFixtures,ucQualified} from './uefa-cup.js?v=1.248.0';
+import {UC_ID,UC_OPENING_ENGLISH,initialiseUC,progressUC,resolveUC,rolloverUC,validUC,ucFixtures,ucQualified} from './uefa-cup.js?v=1.254.0';
 import {europeanKit} from './european-kit.js?v=1.74.0';
-import {CL_ID,clSlots,clQualified,initialiseCL,progressCL,resolveCL,rolloverCL,validCL,clGroupTable,clFixtures} from './champions-league.js?v=1.248.0';
+import {CL_ID,clSlots,clQualified,initialiseCL,progressCL,resolveCL,rolloverCL,validCL,clGroupTable,clFixtures} from './champions-league.js?v=1.254.0';
 import {fixtureVenue,assignVenue,inferredVenueId,validVenue} from './venues.js?v=1.193.0';
 import {WEMBLEY_CLUB,WEMBLEY_SITE} from './wembley-world.js?v=1.74.0';
 import {CUP_ID,CUP_ROUNDS,initialiseCup,resolveCup,progressCup,rolloverCup,validCup,cupFixtures} from './league-cup.js?v=1.93.0';
@@ -126,11 +126,11 @@ import {syncStadiumLife,disposeStadiumLife} from './match-life.js?v=1.75.0';
 import {ensureMatchStats,recordPossession,recordShot,possessionPercent} from './match-stats.js?v=1.74.0';
 import {constructionQuote,startConstruction,advanceConstruction,usableCapacity} from './construction.js?v=1.165.0';
 import {SITES as SITE_CATALOGUE,SHOWCASE_SITES} from './sites.js?v=1.74.0';
-import {initialiseDevelopment,promoteProspect,callUpProspect,returnProspect,developmentDay,rolloverDevelopment,squadSpace,canRegister,youthLevel,estimatedStars} from './development.js?v=1.248.0';
-import {sceneSvg,stadiumProfile} from './scene.js?v=1.248.0';
+import {initialiseDevelopment,promoteProspect,callUpProspect,returnProspect,developmentDay,rolloverDevelopment,squadSpace,canRegister,youthLevel,estimatedStars} from './development.js?v=1.254.0';
+import {sceneSvg,stadiumProfile} from './scene.js?v=1.254.0';
 import {SECTIONS,STANDS,ROOFS,REARS,FINISHES,defaultLayout,normaliseLayout,capacity,changeCost} from './stadium-model.js?v=1.74.0';
 
-const APP_VERSION='1.248.0';
+const APP_VERSION='1.254.0';
 const SAVE_KEY='clubline-career-98-r1';
 const SITES=SITE_CATALOGUE.map(s=>[s.id,s.name,s.limit]);
 const availableSites=c=>fixedSurroundings(c.id)?[[fixedSurroundings(c.id).id,fixedSurroundings(c.id).name,75000]]:SITES.filter(([, ,limit])=>c.capacity<=limit);
@@ -226,6 +226,17 @@ function selectionScore(p,pos,readiness=true){
 function bestLineup(clubId,formation,readiness=true){
  const pool=squadPlayers(clubId).filter(p=>eligible(p.id));
  const lineup=assignSquad(pool,slotsFor(formation),(p,pos)=>selectionScore(p,pos,readiness));
+ // Keep a natural striker in reserve if another fit wide player can start.
+ if(!pool.some(p=>p.primary==='ST'&&!lineup.includes(p.id))){
+  const slots=slotsFor(formation);
+  const i=lineup.findIndex((id,j)=>['LW','RW','AM'].includes(slots[j])&&pool.some(p=>p.id===id&&p.primary==='ST'));
+  if(i>=0){
+   const pos=slots[i],starter=pool.find(p=>p.id===lineup[i]);
+   const alternative=pool.filter(p=>!lineup.includes(p.id)&&p.primary!=='GK'&&positionRatio(p,pos)>=.75&&playerFitness(p.id)>=75)
+    .sort((a,b)=>selectionScore(b,pos,readiness)-selectionScore(a,pos,readiness))[0];
+   if(alternative&&selectionScore(alternative,pos,readiness)>=selectionScore(starter,pos,readiness)-10)lineup[i]=alternative.id;
+  }
+ }
  const bench=pickBalancedBench(pool.filter(p=>!lineup.includes(p.id)),7,formation);
  return {lineup,bench};
 }
@@ -293,12 +304,18 @@ function pickBalancedBench(pool,count=7,formation="4-4-2"){
  const mark=p=>{for(const pos of missing)if(positionRatio(p,pos)>=.75)missing.delete(pos)};
  for(const p of pool)if(picks.includes(p.id))mark(p);
  while(remaining.length&&picks.length<count){
+  const coverGroup=p=>['CB','RB','LB'].includes(p.primary)?'D':['DM','CM','AM','LW','RW'].includes(p.primary)?'M':p.primary;
+  const held=pool.filter(p=>picks.includes(p.id)).map(coverGroup);
   const score=p=>p.overall+(playerFitness(p.id)-100)*.65+
+   (playerFitness(p.id)>=75&&held.filter(g=>g===coverGroup(p)).length<({D:2,M:3}[coverGroup(p)]||0)?9:0)+
    (playerFitness(p.id)>=75?12:0)*Math.min(2,[...missing].filter(pos=>positionRatio(p,pos)>=.75).length);
   remaining.sort((a,b)=>score(b)-score(a));
   const sub=remaining.shift();picks.push(sub.id);mark(sub);
  }
- return Array.from({length:count},(_,i)=>picks[i]||null)
+ const order=['GK','RB','CB','LB','DM','CM','AM','RW','LW','ST'];
+ const ranks=new Map(pool.map(p=>[p.id,order.indexOf(p.primary)]));
+ const selected=picks.slice(0,count).sort((a,b)=>ranks.get(a)-ranks.get(b));
+ return Array.from({length:count},(_,i)=>selected[i]||null)
 }
 function scheduleSeason(startYear=1998){return makeSchedule(career||{clubId:setup.clubId},source,startYear)}
 function setForwardRoles(league){
@@ -307,17 +324,18 @@ function setForwardRoles(league){
  const kewell=league.players.find(p=>p.id==='P98-0323'&&p.clubId==='C09');
  if(kewell){kewell.secondary='ST';kewell.positions.ST=79;}
 }
-function openingReserves(league){
+function openingReserves(league,edition=0){
  const used=new Set(league.players.flatMap(p=>[p.name,p.realName,p.parodyName].filter(Boolean)));
  const added=[];
- for(const club of league.clubs.filter(t=>domesticClub(t.id))){
+ for(const club of league.clubs){
   const pool=league.players.filter(p=>p.clubId===club.id);
+  if(!pool.length)continue;
   const cover=role=>pool.filter(p=>p.primary!=='GK'&&positionRatio(p,role)>=.75).length;
   const numbers=new Set(pool.map(p=>p.number));
-  const add=(role,second,record)=>{
-   const id='DEPTH98-'+club.id+'-'+(record?.key||role);
+  const add=(role,second,record,key=role)=>{
+   const id='DEPTH98-'+club.id+'-'+(record?.key||key);
    if(pool.some(p=>p.id===id))return;
-   const lilley=club.id==='C09'&&role==='ST';
+   const lilley=club.id==='C09'&&role==='ST'&&key==='ST';
    const identity=record?{name:record.alias,parodyName:record.alias,realName:record.name,nationality:record.country}:lilley?{name:'Derek Linton',parodyName:'Derek Linton',realName:'Derek Lilley',nationality:'SCO'}:generatedIdentity(club,id,used,true);
    let number=record?record.number:lilley?17:22;
    while(numbers.has(number))number++;
@@ -337,7 +355,8 @@ function openingReserves(league){
    add('CB','LB',{key:'HIDEN',name:'Martin Hiden',alias:'Martin Heller',country:'AUT',age:25,dob:'1973-03-11',number:21,rating:73,potential:76,wage:4600});
    add('CM','AM',{key:'KNARVIK',name:'Tommy Knarvik',alias:'Tommy Karlsen',country:'NOR',age:18,dob:'1979-11-01',number:22,rating:58,potential:73,wage:600});
   }
-  if(pool.filter(p=>p.primary==='ST').length<4)add('ST','AM');
+  {
+  if(club.id==='C09'||pool.filter(p=>p.primary==='ST').length<4)add('ST','AM');
   if(cover('LW')===0)add('LW','RW');
   if(cover('RW')===0)add('RW','LW');
   if(cover('LW')<2||cover('RW')<2){
@@ -358,19 +377,487 @@ function openingReserves(league){
     if(backup)add(pos,backup);
    });
   }
+  }
+  // Fill thin units first, keeping a registration slot open for recruitment.
+  const groups=[['GK'],['CB','LB','RB'],['CM','DM','AM'],['LW','RW'],['ST']];
+  const firstDivision=edition===4&&/^SC(1[2-9]|20)$/.test(club.id);
+  const targets=firstDivision?[3,8,6,4,4]:[2,7,5,3,4];
+  const alternatives={GK:null,CB:'DM',LB:'RB',RB:'LB',CM:'DM',DM:'CB',AM:'CM',LW:'RW',RW:'LW',ST:'AM'};
+  const count=roles=>pool.filter(p=>roles.includes(p.primary)).length;
+  for(let i=0;i<25&&pool.length<25;i++){
+   const deficits=groups.map((g,j)=>targets[j]-count(g));
+   const gap=Math.max(...deficits);
+   if(gap<=0&&pool.length>=(firstDivision?25:23))break;
+   const g=gap>0?groups[deficits.indexOf(gap)]:count(groups[1])<8?groups[1]:groups[2];
+   const role=g.reduce((a,b)=>count([a])/(a==='CB'||a==='CM'?2:1)<=count([b])/(b==='CB'||b==='CM'?2:1)?a:b);
+   add(role,alternatives[role],null,'RES'+i);
+  }
  }
  return added;
 }
+// Opening snapshot 1. Keep this edition stable on reload. Period identities,
+// estimated attributes and weekly wages. Source lists: FootballSquads 1998/99,
+// club match archives and dated transfer reports. No scripted future moves.
+function openingHistory(league,edition,create=false){
+ if(![1,2,3,4].includes(edition))return [];
+ const ids=new Map(league.players.map(p=>[p.id,p]));
+ const moves=[
+ ['0232','C02',10],['0225','C06',9],['0637','C13',10],['0811','C14',2],
+ ['0178','C14',4],['0426','C14',7],['0790','C27',11],['0381','C39',9],
+ ['0089','EU029',9],['0222','EU023',3]
+ ];
+ // Edition two covers the other fourteen English top-flight squads.
+ if(edition>=2){
+  moves.push(['0602','EU009',18],['0124','C07',5],['0070','C33',9],
+   ['0343','EU073',9],['0431','EU088',9],['0050','C19',17],
+   ['0583','C34',9],['0684','C65',9],['0613','EU021',3],
+   ['0770','EU014',6],['0742','EU029',3],['0496','EU019',6],
+   ['0609','C16',11],['0762','C10',5],['0438','SC11',11],
+   ['0257','C05',2],['0046','C09',25]);
+ }
+ // July 1998. Keep the source IDs so contracts and scouting follow the player.
+ if(edition>=3){
+  moves.push(['EU98-051-11','C22',4],['EU98-051-13','EU045',10],
+   ['EU98-001-10','EU047',5],['EU98-001-20','EU043',9],
+   ['SC98-SC01-05','EU014',1],['SC98-SC01-19','SC05',11],
+   ['SC98-SC03-10','EU001',14],['SC98-SC03-12','C23',10],
+   ['SC98-SC05-19','SC12',5],['SC98-SC06-06','C47',8],
+   ['SC98-SC06-12','C08',2],['SC98-SC02-23','SC01',23],
+   ['SC98-SC04-18','SC01',34],['SC98-SC04-16','SC28',8],
+   ['EU98-053-18','EU001',18]);
+  const shirts=[1,13,23,2,3,6,15,16,5,22,null,8,null,11,12,14,17,18,10,20,21];
+  shirts.forEach((no,i)=>{if(no)ids.get('EU98-051-'+String(i+1).padStart(2,'0')).number=no});
+  for(const [id,role] of [['EU98-051-12','ST'],['EU98-051-07','RB'],['EU98-051-08','CM'],
+     ['EU98-051-14','DM'],['EU98-051-15','LB'],['EU98-001-18','LW'],['SC98-SC01-09','LB'],
+     ['SC98-SC01-12','LW'],['SC98-SC05-11','RW'],['SC98-SC06-09','DM']]){
+   const p=ids.get(id);
+   if(p.primary!==role){p.secondary=role;p.positions[role]=Math.max(p.positions[role]||0,Math.round(.9*p.overall))}
+  }
+ }
+ const rosterPlayer=id=>ids.get(id.length===4?'P98-'+id:id);
+ // Cardiff are outside this game world. Retain the legacy save ID as dormant.
+ league.players=league.players.filter(p=>p.id!=='P98-0505');
+ for(const [id,to] of moves)rosterPlayer(id).clubId=to;
+ const numberFor=(clubId,preferred,id)=>{
+  const used=new Set(league.players.filter(p=>p.clubId===clubId&&p.id!==id).map(p=>p.number));
+  let n=preferred;if(used.has(n))for(n=22;used.has(n);n++);return n;
+ };
+ for(const [id,to,no] of moves){
+  const p=rosterPlayer(id);p.number=numberFor(to,no,p.id);
+ }
+ for(const [id,primary,secondary] of [['0637','AM','ST'],['0705','CM','DM'],['0681','DM','CB'],['0463','CM','RW'],['0263','LB','CB'],['0225','ST','CB']]){
+  const p=ids.get('P98-'+id);p.primary=primary;p.secondary=secondary;
+  p.positions[primary]=p.overall;p.positions[secondary]=Math.round(p.overall*.93);
+ }
+ if(edition>=2){
+  // Remove incorrect natural positions as well as assigning secondary cover.
+  const profiles=[
+   ['0773','CB','RB'],['0147','LW','RW'],['0273','CM','DM'],['0123','ST','CB'],
+   ['0022','RB','CB'],['0164','RB','RW'],['0106','LB','LW'],['0306','LB','LW'],
+   ['0215','CM','RW'],['0091','RW','ST'],['0459','DM','CM'],['0767','RW','CM'],
+   ['0456','CM','RW'],['0189','CM','AM'],['0828','DM','CM'],['0573','CM','AM'],
+   ['0792','LW','LB'],['0241','ST','LW'],['0798','RW','LW'],['0616','LW','AM'],
+   ['0797','CM','DM'],['0850','RW','RB'],['0765','LW','LB'],['0050','RW','RB'],
+   ['0575','RW','RB'],['0078','LB','CB']
+  ];
+  for(const [id,primary,secondary] of profiles){
+   const p=ids.get('P98-'+id);
+   if(![primary,secondary].includes(p.primary))p.positions[p.primary]=Math.round(.63*p.overall);
+   p.primary=primary;p.secondary=secondary;
+   p.positions[primary]=p.overall;p.positions[secondary]=Math.round(.89*p.overall);
+  }
+ }
+ if(!create&&edition<3)return [];
+ const rows=[
+ ['C02',6,'David Unsworth','Daniel Underwood','ENG','1973-10-16','LB','CB',77,79,5650],
+ ['C02',21,'Darren Byfield','Dean Baycroft','ENG','1976-09-29','ST','RW',63,72,750],
+ ['C02',25,'Alan Lee','Aidan Lane','IRL','1978-08-21','ST','AM',59,73,450],
+ ['C02',28,'Tommy Jaszczun','Toby Jarvis','ENG','1977-09-16','LB','CB',59,68,550],
+ ['C02',30,'Adam Rachel','Alex Radley','ENG','1976-12-10','GK',null,62,68,650],
+ ['C02',31,'Jlloyd Samuel','Jules Sampson','ENG','1981-03-29','LB','CB',56,79,300],
+ ['C02',32,'Aaron Lescott','Adrian Lockwood','ENG','1978-12-02','RB','RW',59,70,450],
+ ['C02',29,'Richard Walker','Russell Warner','ENG','1977-11-08','ST','AM',61,69,600],
+ ['C06',20,'Gavin Strachan','Gordon Stirling','SCO','1978-12-23','CM','DM',61,70,500],
+ ['C06',30,'Barry Quinn','Brendan Quill','IRL','1979-05-09','DM','CB',62,73,550],
+ ['C06',32,'John Eustace','James Elston','ENG','1979-11-03','CM','DM',61,76,500],
+ ['C06',40,'Gary McSheffrey','Glen McShane','ENG','1982-08-13','LW','ST',52,77,200],
+ ['C06',43,'Chris Kirkland','Craig Kingsley','ENG','1981-05-02','GK',null,55,82,300],
+ ['C06',21,'Andy Ducros','Anthony Dacre','ENG','1977-09-16','ST','AM',59,68,500],
+ ['C09',15,'Mark Beeney','Matt Bexley','ENG','1967-12-30','GK',null,67,67,1700],
+ ['C09',27,'Alan Maybury','Aaron Mayfield','IRL','1978-08-08','RB','LB',64,74,750],
+ ['C09',29,'Mark Jackson','Miles Jameson','ENG','1977-09-30','CB','RB',62,69,650],
+ ['C09',40,'Matthew Jones','Morgan Johns','WAL','1980-09-01','CM','DM',61,77,400],
+ ['C09',26,'Tony Hackworth','Tom Hartley','ENG','1980-05-19','ST','AM',57,69,350],
+ ['C09',3,'David Robertson','Duncan Robson','SCO','1968-10-17','LB','LW',72,72,3400],
+ ['C12',23,'Michael Clegg','Martin Clay','ENG','1977-07-03','RB','CB',65,72,950],
+ ['C12',24,'Wes Brown','Will Browning','ENG','1979-10-13','CB','RB',71,85,1400],
+ ['C12',13,'John Curtis','Jack Carlton','ENG','1978-09-03','RB','CB',67,77,1000],
+ ['C12',28,'Phil Mulryne','Pete Muldoon','NIR','1978-01-01','CM','AM',66,76,950],
+ ['C12',31,'Nick Culkin','Neil Culver','ENG','1978-07-06','GK',null,60,69,600],
+ ['C12',34,'Jonathan Greening','Joseph Greenhalgh','ENG','1979-01-02','CM','LW',66,79,900],
+ ['C12',33,'Mark Wilson','Marcus Wilton','ENG','1979-02-09','CM','RW',63,74,700],
+ ['C12',29,'Alex Notman','Alistair Norman','SCO','1979-12-10','ST','AM',61,72,600],
+ ['C13',4,'Steve Vickers','Simon Vincent','ENG','1967-10-13','CB','RB',74,74,3200],
+ ['C13',11,'Alan Moore','Andrew Moran','IRL','1974-11-25','LW','AM',70,75,2450],
+ ['C13',17,'Vladimír Kinder','Viktor Kolar','SVK','1969-03-09','LB','CB',71,72,2700],
+ ['C13',25,'Ben Roberts','Brad Rowley','ENG','1975-06-22','GK',null,66,74,950],
+ ['C13',30,'Michael Cummins','Martin Cullen','IRL','1978-06-01','CM','DM',60,70,500],
+ ['C13',31,'Jason Gavin','Jack Galvin','IRL','1980-03-14','CB','RB',58,72,350],
+ ['C14',13,'Steve Harper','Scott Harker','ENG','1975-03-14','GK',null,71,79,1900],
+ ['C14',38,'Andy Griffin','Adam Griffiths','ENG','1979-03-07','RB','LB',68,78,1200],
+ ['C14',36,'Jamie McClen','Joe McCann','ENG','1979-05-13','CM','DM',59,68,450],
+ ['C14',21,'Carl Serrant','Chris Searle','ENG','1975-09-12','LB','LW',68,73,1650],
+ ['C14',22,'Des Hamilton','Dan Hampton','ENG','1976-08-15','CM','DM',67,73,1500]
+ ];
+ if(edition>=2)rows.push(
+ ["C01",20,"Matthew Upson","","ENG","1979-04-18","CB","LB",66,81,1350],
+ ["C01",22,"David Grondin","","FRA","1980-05-08","LB","CB",59,72,400],
+ ["C01",23,"Alberto Méndez","","GER","1974-10-24","RW","CM",67,72,1350],
+ ["C01",24,"John Lukic","","ENG","1960-12-11","GK",null,68,68,1350],
+ ["C01",29,"Jason Crowe","","ENG","1978-09-30","RB","DM",61,73,700],
+ ["C01",30,"Paulo Vernazza","","ENG","1979-11-01","CM","AM",60,73,700],
+ ["C01",31,"Ashley Cole","","ENG","1980-12-20","LB","LW",55,87,400],
+ ["C01",36,"Stuart Taylor","","ENG","1980-11-28","GK",null,54,76,400],
+ ["C03",16,"Marlon Broomes","","ENG","1977-11-28","CB","RB",64,74,550],
+ ["C03",21,"Jim Corbett","","ENG","1980-07-06","RW","ST",59,71,300],
+ ["C03",22,"Alan Fettis","","NIR","1971-02-01","GK",null,69,69,2200],
+ ["C03",26,"James Thomas","","WAL","1979-01-16","ST","LW",58,70,300],
+ ["C03",28,"Martin Taylor","","ENG","1979-11-09","CB","RB",60,77,550],
+ ["C03",29,"Wayne Gill","","ENG","1975-11-28","CM","DM",61,66,550],
+ ["C03",18,"Anders Andersson","","SWE","1974-03-15","CM","DM",71,75,2200],
+ ["C04",22,"Kevin Lisbie","","JAM","1978-10-17","ST","RW",63,75,550],
+ ["C04",24,"Kevin Nicholls","","ENG","1979-01-02","CM","DM",61,73,550],
+ ["C04",26,"Paul Konchesky","","ENG","1981-05-15","LB","LW",55,80,300],
+ ["C04",27,"Scott Parker","","ENG","1980-10-13","CM","DM",57,85,300],
+ ["C04",29,"Bradley Allen","","ENG","1971-09-13","ST","AM",69,70,2200],
+ ["C04",32,"Jonathan Fortune","","ENG","1980-08-23","CB","RB",55,75,300],
+ ["C04",20,"Anthony Barness","","ENG","1973-02-25","RB","LB",68,70,1050],
+ ["C05",13,"Kevin Hitchcock","","ENG","1962-10-05","GK",null,66,66,1350],
+ ["C05",18,"Andy Myers","","ENG","1973-11-03","CB","LB",70,73,2850],
+ ["C05",22,"Mark Nicholls","","ENG","1977-05-30","ST","AM",64,72,700],
+ ["C05",24,"Eddie Newton","","ENG","1971-12-13","DM","CM",73,73,4500],
+ ["C05",26,"John Terry","","ENG","1980-12-07","CB","DM",57,89,400],
+ ["C05",27,"Jon Harley","","ENG","1979-09-26","LB","LW",63,76,700],
+ ["C05",29,"Neil Clement","","ENG","1978-10-03","LB","CB",63,74,700],
+ ["C05",34,"Nick Crittenden","","ENG","1978-11-11","RW","CM",58,68,400],
+ ["C07",15,"Marc Bridge-Wilkinson","","ENG","1979-03-16","AM","CM",59,72,300],
+ ["C07",26,"Marvin Robinson","","ENG","1980-04-11","ST","AM",59,72,300],
+ ["C07",28,"Adam Murray","","ENG","1981-09-30","CM","DM",55,74,300],
+ ["C07",29,"Richard Knight","","ENG","1979-08-03","GK",null,58,69,300],
+ ["C07",33,"Chris Riggott","","ENG","1980-09-01","CB","RB",57,78,300],
+ ["C08",14,"Tony Grant","","ENG","1974-11-14","CM","AM",70,75,2200],
+ ["C08",16,"Michael Branch","","ENG","1978-10-18","ST","LW",67,74,1050],
+ ["C08",17,"Gareth Farrelly","","IRL","1975-08-28","CM","LW",69,74,2200],
+ ["C08",21,"Mitch Ward","","ENG","1971-06-19","RW","RB",69,69,2200],
+ ["C08",27,"Richard Dunne","","IRL","1979-09-21","CB","RB",66,82,1050],
+ ["C08",29,"Danny Cadamarteri","","ENG","1979-10-12","ST","LW",69,78,2200],
+ ["C08",30,"Phil Jevons","","ENG","1979-08-01","ST","AM",60,72,550],
+ ["C08",36,"Jamie Milligan","","ENG","1980-01-03","CM","LW",59,69,300],
+ ["C08",22,"Gavin McCann","","ENG","1978-01-10","DM","CM",64,78,550],
+ ["C10",25,"Stuart Wilson","","ENG","1977-09-16","CM","AM",58,67,300],
+ ["C10",28,"Steve Wenlock","","ENG","1978-03-11","RB","LB",57,66,300],
+ ["C10",29,"Stefan Oakes","","ENG","1978-09-06","LW","CM",63,73,550],
+ ["C10",30,"Ian Andrews","","ENG","1964-12-01","GK",null,64,64,550],
+ ["C10",23,"Sam McMahon","","ENG","1976-02-10","CM","RW",60,69,550],
+ ["C10",31,"Jordan Stewart","","ENG","1982-03-03","LB","LW",52,73,300],
+ ["C11",3,"Bjørn Tore Kvarme","","NOR","1972-06-17","CB","RB",73,74,4500],
+ ["C11",12,"Steve Harkness","","ENG","1971-08-27","LB","CB",73,74,4500],
+ ["C11",21,"Dominic Matteo","","SCO","1974-04-24","CB","LB",73,79,4500],
+ ["C11",22,"Tony Warner","","TRI","1974-05-11","GK",null,67,73,1350],
+ ["C11",26,"Jørgen Nielsen","","DEN","1971-05-06","GK",null,65,68,1350],
+ ["C11",27,"Haukur Ingi Guðnason","","ISL","1978-09-08","ST","RW",60,72,700],
+ ["C11",29,"Stephen Wright","","ENG","1980-02-08","RB","CB",60,76,700],
+ ["C15",12,"Chris Doig","","SCO","1981-02-13","CB","LB",56,74,300],
+ ["C15",16,"Geoff Thomas","","ENG","1964-08-05","CM","DM",68,68,1050],
+ ["C15",21,"Steve Guinan","","ENG","1975-12-24","ST","AM",63,68,550],
+ ["C15",26,"Steve Melton","","ENG","1978-10-03","CM","RW",60,70,550],
+ ["C15",28,"Gareth Williams","","SCO","1981-12-16","CM","AM",54,77,300],
+ ["C15",39,"Mark Goodlad","","ENG","1980-09-09","GK",null,56,69,300],
+ ["C15",23,"Andy Dawson","","ENG","1978-10-20","LB","LW",60,72,550],
+ ["C15",8,"Scot Gemmill","","SCO","1971-01-02","CM","AM",73,74,3450],
+ ["C16",7,"Guy Whittingham","","ENG","1964-11-10","ST","RW",68,68,1050],
+ ["C16",12,"Philip Scott","","SCO","1974-11-14","CM","AM",65,70,1050],
+ ["C16",19,"Scott Oakes","","ENG","1972-08-05","LW","CM",68,69,1050],
+ ["C16",23,"Junior Agogo","","GHA","1979-08-01","ST","AM",58,73,300],
+ ["C16",28,"Alan Quinn","","IRL","1979-06-13","CM","AM",60,75,550],
+ ["C16",35,"Steve Haslam","","ENG","1979-09-06","CB","RB",62,75,550],
+ ["C16",37,"Graham Hyde","","ENG","1970-11-10","DM","CM",70,70,2200],
+ ["C17",24,"Phil Warner","","ENG","1979-02-02","RB","RW",60,69,550],
+ ["C17",25,"Garry Monk","","ENG","1979-03-06","CB","RB",61,74,550],
+ ["C17",26,"Richard Dryden","","ENG","1969-06-14","CB","DM",69,69,2200],
+ ["C17",27,"Kevin Gibbens","","ENG","1979-11-04","CM","AM",58,68,300],
+ ["C17",28,"John Beresford","","ENG","1966-09-04","LB","LW",73,73,3450],
+ ["C17",29,"Shayne Bradley","","ENG","1979-12-08","ST","AM",57,68,300],
+ ["C17",30,"David Hirst","","ENG","1967-12-07","ST","AM",74,74,3450],
+ ["C18",16,"Clive Wilson","","ENG","1961-11-13","LB","LW",68,68,1350],
+ ["C18",21,"Rory Allen","","ENG","1977-10-17","ST","AM",63,73,700],
+ ["C18",26,"Ledley King","","ENG","1980-10-12","CB","DM",57,87,400],
+ ["C18",29,"Paul McVeigh","","NIR","1977-12-06","ST","LW",65,73,1350],
+ ["C18",30,"Hans Segers","","NED","1961-10-30","GK",null,64,64,700],
+ ["C18",32,"Luke Young","","ENG","1979-07-19","RB","CB",63,81,700],
+ ["C18",33,"Mark Gower","","ENG","1978-10-05","CM","RW",60,73,700],
+ ["C18",35,"Alton Thelwell","","ENG","1980-09-05","CB","RB",56,73,400],
+ ["C19",7,"Marc Keller","","FRA","1968-01-14","RW","AM",73,73,3450],
+ ["C19",9,"Paul Kitson","","ENG","1971-01-09","ST","AM",73,73,3450],
+ ["C19",21,"Les Sealey","","ENG","1957-09-29","GK",null,61,61,550],
+ ["C19",23,"Scott Mean","","ENG","1973-12-13","CM","LW",63,67,550],
+ ["C19",24,"Samassi Abou","","CIV","1973-04-04","ST","RW",69,73,2200],
+ ["C19",27,"Emmanuel Omoyinmi","","ENG","1977-12-28","ST","RW",60,69,550],
+ ["C19",28,"Chris Coyne","","AUS","1978-12-20","CB","RB",60,71,550],
+ ["C20",5,"Dean Blackwell","","ENG","1969-12-05","CB","LB",72,72,3450],
+ ["C20",14,"Jon Goodman","","IRL","1971-06-02","ST","RW",68,68,1050],
+ ["C20",22,"Andy Clarke","","ENG","1967-07-22","ST","LW",68,68,1050],
+ ["C20",24,"Peter Fear","","ENG","1973-09-10","CM","DM",68,71,1050],
+ ["C20",27,"Damien Francis","","JAM","1979-02-27","CM","AM",60,77,550],
+ ["C20",30,"Peter Hawkins","","ENG","1978-09-19","LB","CB",57,69,300],
+ ["C20",33,"Brendan Murphy","","IRL","1975-08-19","GK",null,59,67,300]
+,["C03",14,"Martin Dahlin","","SWE","1968-04-16","ST","AM",73,73,3650],
+ ["C03",25,"David Worrell","","IRL","1978-01-12","RB","CB",60,69,500],
+ ["C03",35,"Graham Coughlan","","IRL","1974-11-18","CB",null,64,69,800],
+ ["C07",30,"Danny Porter","","ENG","1979-01-23","CM","RW",56,66,300],
+ ["C19",31,"Lee Boylan","","IRL","1978-09-02","ST","AM",58,68,400]
+ );
+ // Scottish additions. Hibs retain their base slot IDs, including on reload.
+ if(edition>=3)rows.push(
+ ["EU051",7,"Craig Hignett","","ENG","1970-01-12","AM","CM",77,77,3500],
+ ["EU051",9,"Mike Newell","","ENG","1965-01-27","ST","AM",72,72,2350],
+ ["EU051",19,"Darren Young","","SCO","1978-10-13","CM","DM",66,75,650],
+ ["EU051",24,"Russell Duncan","","SCO","1980-09-15","DM","CM",56,68,300],
+ ["EU051",27,"Baldur Bett","","ISL","1980-04-12","CM","AM",55,67,300],
+ ["EU051",29,"Darren Mackie","","SCO","1982-01-05","ST","RW",54,73,200],
+ ["EU051",31,"Fergus Tiernan","","SCO","1982-03-01","CM","LW",51,65,150],
+ ["EU001",25,"Tommy Johnson","","ENG","1971-01-15","ST","RW",73,73,4250],
+ ["EU001",26,"Andy McCondichie","","SCO","1977-08-21","GK",null,59,67,600],
+ ["EU001",27,"Colin Healy","","IRL","1980-03-14","CM","DM",60,75,550],
+ ["EU001",28,"Barry Elliot","","SCO","1978-10-24","ST","LW",60,69,550],
+ ["EU001",29,"Liam Keogh","","SCO","1981-09-06","CM","RW",53,66,300],
+ ["EU001",30,"Jamie Smith","","SCO","1980-11-20","RW","AM",60,76,450],
+ ["EU001",31,"Malky Mackay","","SCO","1972-02-19","CB",null,72,75,2900],
+ ["EU001",32,"Darren Jackson","","SCO","1966-07-25","ST","AM",73,73,3900],
+ ["SC01",23,"Gennaro Gattuso","","ITA","1978-01-09","DM","CM",76,88,3250],
+ ["SC01",24,"Jonatan Johansson","","FIN","1975-08-16","ST","RW",73,79,2800],
+ ["SC01",25,"Theo Snelders","","NED","1963-12-07","GK",null,71,71,2100],
+ ["SC01",26,"Barry Nicholson","","SCO","1978-08-24","CM","RB",62,75,650],
+ ["SC01",27,"Charlie Miller","","SCO","1976-03-18","AM","CM",73,78,2650],
+ ["SC01",28,"Sebastián Rozental","","CHI","1976-09-01","ST","AM",72,79,3200],
+ ["SC01",29,"Mark Brown","","SCO","1981-02-28","GK",null,56,73,350],
+ ["SC01",30,"Bob Malcolm","","SCO","1980-11-12","CB","DM",58,72,400],
+ ["SC02",28,"Michael Dickie","","SCO","1979-05-05","CB","RB",54,63,250],
+ ["SC02",30,"Graham Bayne","","SCO","1979-08-22","ST",null,57,68,300],
+ ["SC02",32,"Steven Milne","","SCO","1980-05-05","ST","RW",56,70,250],
+ ["SC02",27,"Hugh Robertson","","SCO","1975-03-19","LB","LW",62,67,600],
+ ["SC03",23,"Robbie Winters","","SCO","1974-11-04","ST","LW",75,78,1950],
+ ["SC03",24,"Gary McSwegan","","SCO","1970-09-24","ST",null,71,71,1600],
+ ["SC03",25,"Jim Paterson","","SCO","1979-09-25","LB","LW",61,73,450],
+ ["SC03",26,"Jamie Dolan","","SCO","1969-02-22","DM","CM",70,70,1300],
+ ["SC03",27,"Paul Gallacher","","SCO","1979-08-16","GK",null,60,75,450],
+ ["SC03",28,"Stephen McConalogue","","SCO","1981-06-16","ST","AM",54,68,200],
+ ["SC03",29,"David McCracken","","SCO","1981-10-16","CB","RB",54,70,200],
+ ["SC04",22,"Scott McCulloch","","SCO","1975-11-29","LB","CB",66,69,750],
+ ["SC04",23,"Derek Ferguson","","SCO","1967-07-31","CM","DM",67,67,900],
+ ["SC04",24,"Ivo den Bieman","","NED","1967-02-04","CB","DM",64,64,650],
+ ["SC04",25,"David Hay","","SCO","1980-01-02","GK",null,51,63,150],
+ ["SC04",26,"Chris Templeman","","SCO","1980-09-11","ST",null,55,68,200],
+ ["SC04",27,"Stevie Welsh","","SCO","1968-04-19","CB",null,62,62,550],
+ ["SC04",28,"Steven Boyle","","SCO","1980-12-11","RB","CB",51,62,150],
+ ["SC05",22,"David Weir","","SCO","1970-05-10","CB","RB",77,79,2600],
+ ["SC05",23,"Jim Hamilton","","SCO","1976-02-09","ST",null,70,74,1450],
+ ["SC05",24,"Scott Severin","","SCO","1979-02-15","DM","CB",62,77,550],
+ ["SC05",25,"Robbie Horn","","SCO","1977-08-03","CB","LB",60,68,450],
+ ["SC05",26,"Kenny Milne","","SCO","1979-08-26","CB","LB",58,69,350],
+ ["SC05",27,"Myles Hogarth","","SCO","1975-03-30","GK",null,61,66,550],
+ ["SC06",22,"Owen Coyle","","IRL","1966-07-14","ST","AM",71,71,1650],
+ ["SC06",23,"Kevin Christie","","SCO","1976-04-01","CB","RB",64,68,650],
+ ["SC06",24,"Stevie Hammell","","SCO","1982-02-18","LB","LW",53,75,150],
+ ["SC06",25,"Daniel Kemp","","SCO","1980-01-20","ST",null,53,63,200],
+ ["SC06",26,"David White","","SCO","1979-08-09","CB","DM",55,65,250],
+ ["SC06",27,"Phil Bannister","","SCO","1980-08-06","GK",null,51,64,200],
+ ["SC06",28,"Billy Davies","","SCO","1964-05-31","CM","DM",61,61,650],
+ ["SC06",29,"Sandy Hodge","","SCO","1980-10-04","LB","LW",53,64,200],
+ ["EU052",22,"Pat Nevin","","SCO","1963-09-06","RW","LW",70,70,1350],
+ ["EU052",23,"Jim Lauchlan","","SCO","1977-02-02","CB",null,67,76,750],
+ ["EU052",24,"Chris Innes","","SCO","1976-07-13","CB","RB",63,70,550],
+ ["EU052",25,"Gary McCutcheon","","SCO","1978-10-08","ST",null,58,68,350],
+ ["EU052",26,"Stuart Davidson","","SCO","1979-08-03","CM","DM",57,69,300],
+ ["EU052",27,"Adam Strain","","SCO","1980-12-19","GK",null,53,65,200],
+ ["EU053",22,"Allan Ferguson","","SCO","1969-03-21","GK",null,68,68,850],
+ ["EU053",24,"Darren Dods","","SCO","1975-06-07","CB",null,67,71,750],
+ ["EU053",25,"Charlie King","","SCO","1979-11-15","ST","AM",56,66,250],
+ ["EU053",26,"Stuart Malcolm","","SCO","1979-08-20","CB","RB",57,68,300],
+ ["EU053",27,"Mark McCulloch","","SCO","1980-03-14","RB","CM",55,68,250],
+ ["EU053",31,"Keigan Parker","","SCO","1982-06-08","ST","LW",53,72,150],
+ ["EU053",20,"Davide Xausa","","CAN","1976-03-10","AM","ST",63,68,550],
+ ["SC11",1,"Bryan Gunn","","SCO","1963-12-22","GK",null,70,70,1250],
+ ["SC11",2,"Ólafur Gottskálksson","","ISL","1968-03-12","GK",null,69,69,1150],
+ ["SC11",4,"John Hughes","","SCO","1964-09-09","CB",null,70,70,1450],
+ ["SC11",5,"Shaun Dennis","","SCO","1969-12-20","CB","DM",67,67,950],
+ ["SC11",6,"Rab Shannon","","SCO","1966-04-20","RB","CB",65,65,800],
+ ["SC11",8,"Stuart Lovell","","AUS","1972-01-09","CM","DM",68,69,1100],
+ ["SC11",10,"Pat McGinlay","","SCO","1967-05-30","AM","CM",71,71,1350],
+ ["SC11",11,"David Elliot","","SCO","1969-11-13","LW","LB",64,64,700],
+ ["SC11",12,"Tony Rougier","","TRI","1971-07-17","RW","ST",70,70,1200],
+ ["SC11",13,"Stevie Crawford","","SCO","1974-01-09","ST","AM",71,75,1400],
+ ["SC11",14,"Barry Lavety","","SCO","1974-08-21","ST",null,68,70,1050],
+ ["SC11",15,"Mark Dempsie","","SCO","1980-10-19","CB",null,55,67,250],
+ ["SC11",17,"Michael Renwick","","SCO","1976-02-29","RB","LB",63,69,550],
+ ["SC11",18,"Scott Bannerman","","SCO","1979-03-21","CM","DM",58,68,300],
+ ["SC11",21,"Kenny Miller","","SCO","1979-12-23","ST","RW",61,81,400],
+ ["SC11",23,"Tam McManus","","SCO","1981-02-28","ST","AM",54,71,200],
+ ["SC11",24,"Alan Reid","","SCO","1980-10-21","RB","CM",55,67,200],
+ ["SC11",25,"Paul Tosh","","SCO","1973-10-18","ST","LW",65,68,700]
+ );
+ // First Division season appearances. Estimated ages are not dates of birth.
+ if(edition===4)rows.push(
+ ["SC12",1,"Paul Mathers","","SCO",28,"GK",null,68,68,650],
+ ["SC12",3,"Jamie McQuilken","","SCO",23,"LB","RB",67,70,650],
+ ["SC12",6,"Martyn Corrigan","","SCO",20,"RB","LB",67,73,650],
+ ["SC12",7,"Scott McKenzie","","SCO",27,"DM","CM",68,68,650],
+ ["SC12",10,"David Moss","","ENG",29,"AM","CM",68,68,650],
+ ["SC12",11,"David Hagen","","SCO",25,"LW","RW",69,70,650],
+ ["SC12",12,"Kevin McAllister","","SCO",35,"RW","LW",67,67,650],
+ ["SC12",13,"Scott Crabbe","","SCO",29,"ST","AM",68,68,650],
+ ["SC12",14,"Marino Keith","","SCO",23,"ST","AM",69,72,650],
+ ["SC12",17,"Andy Lawrie","","SCO",19,"RB","LB",64,71,420],
+ ["SC12",18,"Mark Kerr","","SCO",16,"CM","AM",61,76,290],
+ ["SC12",20,"Peter Duffield","","ENG",29,"RW","LW",64,64,420],
+ ["SC12",24,"Neil Oliver","","SCO",31,"CB","DM",62,62,420],
+ ["SC13",1,"Craig Nelson","","SCO",27,"GK",null,66,66,570],
+ ["SC13",3,"David Winnie","","SCO",31,"LB","RB",65,65,570],
+ ["SC13",5,"David Craig","","SCO",29,"CB","DM",67,67,570],
+ ["SC13",6,"John Robertson","","SCO",22,"RB","LB",65,69,570],
+ ["SC13",7,"Andy Millen","","SCO",33,"DM","CM",66,66,570],
+ ["SC13",8,"John Davies","","SCO",25,"CM","AM",67,68,570],
+ ["SC13",10,"Billy Findlay","","SCO",27,"AM","CM",66,66,570],
+ ["SC13",11,"Andy Lyons","","ENG",31,"LW","RW",67,67,570],
+ ["SC13",13,"Glynn Hurst","","ENG",22,"ST","AM",66,70,570],
+ ["SC13",14,"Andy Walker","","SCO",33,"ST","AM",67,67,570],
+ ["SC13",17,"Gordon Burns","","SCO",19,"RB","LB",62,69,370],
+ ["SC13",25,"Russell Kelly","","SCO",22,"CM","AM",61,65,370],
+ ["SC14",1,"John Martin","","SCO",39,"GK",null,65,65,490],
+ ["SC14",3,"Austin McCann","","SCO",18,"LB","RB",59,67,220],
+ ["SC14",5,"Jimmy Sandison","","SCO",33,"CB","DM",66,66,490],
+ ["SC14",6,"Sandy Stewart","","SCO",32,"RB","LB",64,64,490],
+ ["SC14",7,"Kenny Black","","SCO",34,"DM","CM",65,65,490],
+ ["SC14",9,"Marvyn Wilson","","SCO",24,"CM","AM",64,66,490],
+ ["SC14",11,"Allan Moore","","SCO",33,"LW","RW",66,66,490],
+ ["SC14",13,"Steve Cooper","","ENG",34,"ST","AM",65,65,490],
+ ["SC14",14,"Gareth Evans","","ENG",31,"ST","AM",66,66,490],
+ ["SC14",16,"David Farrell","","SCO",28,"LB","RB",60,60,320],
+ ["SC14",18,"Stephen McKeown","","SCO",17,"CM","AM",54,63,220],
+ ["SC14",24,"Paul Jack","","SCO",32,"CB","DM",59,59,320],
+ ["SC14",25,"Gary Mackay","","SCO",34,"CM","AM",60,60,320],
+ ["SC14",4,"Forbes Johnston","","SCO",26,"CB","DM",65,65,490],
+ ["SC15",1,"Derek Scrimgeour","","SCO",19,"GK",null,64,71,470],
+ ["SC15",3,"Chris Kerr","","SCO",22,"LB","RB",63,67,470],
+ ["SC15",5,"Norrie McWhirter","","SCO",28,"CB","DM",65,65,470],
+ ["SC15",6,"David McNamee","","SCO",17,"RB","LB",57,76,210],
+ ["SC15",7,"Tommy Turner","","SCO",35,"DM","CM",64,64,470],
+ ["SC15",8,"Hugh Murray","","SCO",19,"CM","AM",65,72,470],
+ ["SC15",10,"Iain Nicolson","","SCO",21,"AM","CM",64,69,470],
+ ["SC15",11,"Burton O'Brien","","SCO",17,"LW","RW",57,66,210],
+ ["SC15",13,"Mark Yardley","","SCO",28,"ST","AM",64,64,470],
+ ["SC15",14,"Steve McGarry","","SCO",18,"ST","AM",60,68,210],
+ ["SC15",15,"Ronnie McQuilter","","SCO",27,"CB","DM",58,58,300],
+ ["SC15",24,"Barry McLaughlin","","SCO",25,"CB","DM",58,59,300],
+ ["SC15",25,"Paul Rudden","","SCO",22,"CM","AM",59,63,300],
+ ["SC16",1,"David Wylie","","SCO",32,"GK",null,64,64,450],
+ ["SC16",3,"Owen Archdeacon","","SCO",32,"LB","RB",63,63,450],
+ ["SC16",5,"Paul Fenwick","","CAN",28,"CB","DM",65,65,450],
+ ["SC16",6,"Derek Collins","","SCO",29,"RB","LB",63,63,450],
+ ["SC16",7,"Harry Curran","","SCO",25,"DM","CM",64,65,450],
+ ["SC16",8,"Martin Foster","","ENG",20,"CM","AM",65,71,450],
+ ["SC16",10,"Craig McPherson","","SCO",26,"AM","CM",64,64,450],
+ ["SC16",12,"John Morrow","","SCO",25,"RW","LW",63,64,450],
+ ["SC16",13,"Warren Hawke","","ENG",27,"ST","AM",64,64,450],
+ ["SC16",14,"Kevin Twaddle","","SCO",26,"ST","AM",65,65,450],
+ ["SC16",18,"Stephen Aitken","","SCO",21,"CM","AM",58,63,290],
+ ["SC16",24,"John Anderson","","SCO",25,"CB","DM",58,59,290],
+ ["SC16",25,"Paul Blair","","SCO",22,"CM","AM",59,63,290],
+ ["SC17",1,"Colin Scott","","SCO",28,"GK",null,63,63,400],
+ ["SC17",2,"Roy Naylor","","SCO",26,"GK",null,59,59,400],
+ ["SC17",3,"Paul Lovering","","SCO",22,"LB","RB",62,66,400],
+ ["SC17",4,"Joe McLaughlin","","SCO",38,"CB","DM",63,63,400],
+ ["SC17",5,"Kenny Brannigan","","SCO",33,"CB","DM",64,64,400],
+ ["SC17",6,"Fraser Wishart","","SCO",33,"RB","LB",62,62,400],
+ ["SC17",7,"Davie Nicholls","","SCO",26,"DM","CM",63,63,400],
+ ["SC17",9,"Sandy Robertson","","SCO",27,"CM","AM",62,62,400],
+ ["SC17",10,"Derek McWilliams","","SCO",32,"AM","CM",63,63,400],
+ ["SC17",13,"Scott Miller","","SCO",26,"ST","AM",63,63,400],
+ ["SC17",15,"Lee Gardner","","SCO",22,"CB","DM",57,61,260],
+ ["SC17",17,"James McKinstry","","SCO",19,"RB","LB",59,66,260],
+ ["SC17",20,"Colin McDonald","","SCO",24,"RW","LW",59,61,260],
+ ["SC17",24,"Graeme Love","","SCO",21,"CB","DM",57,62,260],
+ ["SC17",25,"Danny McKelvie","","SCO",22,"CM","AM",58,62,260],
+ ["SC18",1,"Guido van de Kamp","","NED",34,"GK",null,62,62,390],
+ ["SC18",5,"Marvin Andrews","","TRI",22,"CB","DM",63,76,390],
+ ["SC18",6,"Craig McEwan","","SCO",20,"RB","LB",61,67,390],
+ ["SC18",7,"Dave Bowman","","SCO",34,"DM","CM",62,62,390],
+ ["SC18",8,"Danny Lennon","","SCO",29,"CM","AM",63,63,390],
+ ["SC18",10,"Ian Cameron","","SCO",31,"AM","CM",62,62,390],
+ ["SC18",12,"Paul Hartley","","SCO",21,"RW","LW",61,76,390],
+ ["SC18",13,"Craig Dargo","","SCO",20,"ST","AM",62,76,390],
+ ["SC18",14,"Keith Wright","","SCO",33,"ST","AM",63,63,390],
+ ["SC18",15,"Kevin Fotheringham","","SCO",22,"CB","DM",56,60,260],
+ ["SC18",24,"Paul Browne","","SCO",23,"CB","DM",56,59,260],
+ ["SC18",25,"Stevie Tosh","","SCO",25,"CM","AM",57,58,260],
+ ["SC19",1,"Ian MacFarlane","","SCO",27,"GK",null,61,61,360],
+ ["SC19",3,"Eddie Cunnington","","SCO",26,"LB","RB",60,60,360],
+ ["SC19",5,"Tommy Tait","","SCO",28,"CB","DM",62,62,360],
+ ["SC19",6,"Steven Renicks","","SCO",22,"RB","LB",60,64,360],
+ ["SC19",7,"Chris Hillcoat","","SCO",28,"DM","CM",61,61,360],
+ ["SC19",8,"Steven Thomson","","SCO",23,"CM","AM",62,65,360],
+ ["SC19",10,"Nicky Henderson","","SCO",25,"AM","CM",61,62,360],
+ ["SC19",11,"Darren Henderson","","SCO",31,"LW","RW",62,62,360],
+ ["SC19",12,"Ian McAulay","","SCO",24,"RW","LW",60,62,360],
+ ["SC19",13,"Gary Wales","","SCO",19,"ST","AM",61,76,360],
+ ["SC19",14,"Steve McCormick","","SCO",29,"ST","AM",62,62,360],
+ ["SC19",18,"Gary Clark","","SCO",27,"CM","AM",55,55,240],
+ ["SC19",25,"Paul McKenzie","","SCO",23,"CM","AM",56,59,240],
+ ["SC20",1,"Gary Matthews","","SCO",27,"GK",null,61,61,350],
+ ["SC20",3,"Tom Black","","SCO",35,"LB","RB",60,60,350],
+ ["SC20",5,"Mark Campbell","","SCO",20,"CB","DM",62,68,350],
+ ["SC20",6,"Paul McIntyre","","SCO",30,"RB","LB",60,60,350],
+ ["SC20",7,"Paul Watson","","SCO",25,"DM","CM",61,62,350],
+ ["SC20",8,"Allan Jenkins","","SCO",18,"CM","AM",54,62,160],
+ ["SC20",10,"Jason Young","","SCO",24,"AM","CM",61,63,350],
+ ["SC20",11,"Paul Brownlie","","SCO",23,"LW","RW",62,65,350],
+ ["SC20",12,"Mark Skilling","","SCO",24,"RW","LW",60,62,350],
+ ["SC20",13,"Ian Harty","","SCO",20,"ST","AM",61,67,350],
+ ["SC20",14,"Paul Ronald","","SCO",27,"ST","AM",62,62,350],
+ ["SC20",18,"Gavin Galloway","","SCO",23,"CM","AM",55,58,230],
+ ["SC20",25,"Paul Archdeacon","","SCO",23,"CM","AM",56,59,230]
+ );
+ const usedNames=new Set([...league.players.flatMap(p=>[p.name,p.realName,p.parodyName]),...rows.flatMap(row=>row.slice(2,4))]);
+ const added=[];
+ for(const [clubId,no,realName,alias,nationality,birthDate,primary,secondary,overall,potential,wage] of rows){
+  const slot=(clubId==='SC11'||(edition===4&&/^SC(1[2-9]|20)$/.test(clubId)))&&no<=21?ids.get('SCGEN-'+clubId+'-'+String(no).padStart(2,'0')):null;
+  if(!create&&!slot)continue;
+  const id=slot?.id||'H98-'+clubId+'-'+no;
+  if(!slot&&ids.has(id))continue;
+  const parodyName=slot?.parodyName||slot?.name||alias||generatedIdentity(league.clubs.find(t=>t.id===clubId),id,usedNames,true).name;
+  const age=typeof birthDate==="number"?birthDate:1998-Number(birthDate.slice(0,4))-(birthDate.slice(5)>(edition>=3&&/^(SC|EU)/.test(clubId)?'07-27':'08-03')?1:0);
+  const positions=Object.fromEntries(['GK','LB','CB','RB','DM','CM','AM','LW','RW','ST'].map(k=>[k,k===primary?overall:Math.round(overall*(k===secondary?.87:k==='GK'||primary==='GK'?.2:.54))]));
+  const p={id,clubId,realName,parodyName,name:parodyName,nationality,birthDate,age,primary,secondary,positions,overall,potential,wage,fitness:96,risk:3+no%4,contract:age<21?3:2,number:numberFor(clubId,no,id),ratingBasis:'Editorial estimate'};
+  if(typeof birthDate==='number')delete p.birthDate;
+  if(slot){Object.assign(slot,p,{generated:false,nationalitySource:'Period squad nationality'});continue}
+  league.players.push(p);added.push(p);
+ }
+ return added;
+}
+
 function newCareer(){calendarAdvanceTarget=null;calendarRunTarget=null;calendarStopRequested=false;stadiumVisual='preview';seasonStoryScope='club';leagueNewsView={category:'all',scope:'all',days:30,query:'',limit:40};mediaOpen=null;renewalDraft=null;loanReportPlayer=null;sceneNodeCache.clear();boardReviewOpen=null;loanReviewPlayer=null;comparisonPlayer=null;streamDecisionOpen=null;streamBudgetOpen=false;playerReturnRoute=null;swapFeedback=null;outcomeCard=null;drawFlowOpen=false;selectionPreview=null;fundingReview=null;renewalPlayer=null;calendarMonth=null;calendarDay=null;
  try{
  source=structuredClone(originalLeague);applyRealNames(source,realNamesEnabled());
  navOpen=false;focusMode=false;headerOpen=false;noticesOpen=false;postMatchTable=false;archivedReport=null;careerPanelOpen=false;notificationsExpanded=false;matchExitOpen=false;careerPanelStates.clear();careerPanelNodes.clear();careerSceneKey=null;benchExpanded=true;reservesExpanded=false;tickerIndex=0;career=null;match=null;browsedClub=null;scoutedPlayer=null;clubReturnFixture=false;opponentScoutExpanded=false;editing=null;selectedPlayer=null;selectedSlot=null;instructionPlayer=null;opponentOpen=false;selectedStand='N4';selectedStands=new Set(['N4']);
- const extras=openingReserves(source);
+ const period=openingHistory(source,4,true);
+ const extras=openingReserves(source,4);
  source.players.push(...extras);
  applyRealNames(source,realNamesEnabled());
  const c=club(setup.clubId),choice=bestLineup(c.id,c.formation);
  career={managerProfile:{firstName:setup.firstName?.trim()||'',surname:setup.surname?.trim()||'',nationality:setup.nationality||''},version:1,managementMode:setup.managementMode==='in-depth'?'in-depth':'streamlined',economyRevision:136,clubId:c.id,names:{...setup.names},colour:fixedSurroundings(c.id)?.seatColour||c.colour,site:setup.site,construction:[],date:scottishClub(c.id)?'1998-07-27':'1998-08-03',seasonStart:scottishClub(c.id)?'1998-07-27':'1998-08-03',rosterEdition:source.rosterEdition,time:'09:00',balance:c.budget,formation:c.formation,style:c.style,order:'Standard',lineup:choice.lineup,bench:choice.bench,players:Object.fromEntries(source.players.map(p=>[p.id,{fitness:p.fitness,form:[],happiness:64+(p.number*7)%25,ambitious:ambitiousIds.has(p.id),instruction:'Standard',reason:'Content with their squad role.'}])),stats:{},loans:{},owners:{},transferList:[],hotList:[],offers:[],stadium:defaultLayout(c),schedule:[],reports:[],news:[],medical:{prevention:0,recovery:0},scoutingFunding:0,scoutingReportDates:[],ui:{benchExpanded:true,reservesExpanded:false},kit:{home:'solid',away:'stripes'}};
- career.generatedPlayers=structuredClone(extras);initialiseDivisions(career,source);initialiseDevelopment(career,source);initialiseFreeAgents(career,source);initialiseCup(career,source,clubName);initialiseFA(career,source);initialiseCL(career,source);initialiseUC(career,source);initialiseMatchdays(career);if(!validMatchdays(career))throw Error('Invalid matchday save');if(!career.friendlyInvitations)offerFriendlies(career,source);if(extendSeason(career,source.clubs.map(c=>c.id))){career.news.push({date:career.date,text:'The league season now includes 33 fixtures. Eleven additional rounds have been added; existing dates and results are unchanged.'});}calendarMonth=null;calendarDay=null;initialiseContracts(career,source);initialiseTraining(career,source);updateExpectations(career,ownLeague(),standings());developmentDay(career,source,nextFixture());prepareScoutingReport();clubWageOutlook(career,source);career.ui.ownerWelcome={open:true,visited:[]};initialiseClubLife(career);initialiseNationalities(career,source);applyRealNames(source,realNamesEnabled());initialiseManagers(career,source);applyHistoricalManagers(career,realNamesEnabled());initialiseAIFunding(career);initialiseMedia(career);browsedDivision=null;view='career';section='hub';sub='lineup';if(isStreamlined())initialiseStreamlined();const saved=save();render();
+ career.openingEdition=4;
+ career.players['P98-0505']={fitness:100,form:[],retired:true,unregistered:true};
+ translateNameText=nameTranslator(source);career.generatedPlayers=structuredClone([...period,...extras]);initialiseDivisions(career,source);initialiseDevelopment(career,source);initialiseFreeAgents(career,source);initialiseCup(career,source,clubName);initialiseFA(career,source);initialiseCL(career,source);initialiseUC(career,source);initialiseMatchdays(career);if(!validMatchdays(career))throw Error('Invalid matchday save');if(!career.friendlyInvitations)offerFriendlies(career,source);if(extendSeason(career,source.clubs.map(c=>c.id))){career.news.push({date:career.date,text:'The league season now includes 33 fixtures. Eleven additional rounds have been added; existing dates and results are unchanged.'});}calendarMonth=null;calendarDay=null;initialiseContracts(career,source);initialiseTraining(career,source);updateExpectations(career,ownLeague(),standings());developmentDay(career,source,nextFixture());prepareScoutingReport();clubWageOutlook(career,source);career.ui.ownerWelcome={open:true,visited:[]};initialiseClubLife(career);initialiseNationalities(career,source);applyRealNames(source,realNamesEnabled());translateNameText=nameTranslator(source);initialiseManagers(career,source);applyHistoricalManagers(career,realNamesEnabled());initialiseAIFunding(career);initialiseMedia(career);browsedDivision=null;view='career';section='hub';sub='lineup';if(isStreamlined())initialiseStreamlined();const saved=save();render();
  if(!saved)toast('The season is open, but this device could not save it. Free storage before reloading.');
  }catch(error){
   console.error('Could not start the season',error);
@@ -403,7 +890,7 @@ function save(){
  }
 }
 function migrateEconomy(){if(career.economyRevision>=136)return;for(const collection of [career.generatedPlayers||[],career.prospects||[]])for(const p of collection)if(Number.isFinite(p.wage))p.wage*=8;for(const changes of Object.values(career.playerChanges||{}))if(Number.isFinite(changes.wage))changes.wage*=8;for(const p of source.players){const saved=career.generatedPlayers?.find(x=>x.id===p.id);if(saved)p.wage=saved.wage;else if(career.playerChanges?.[p.id]?.wage!==undefined)p.wage=career.playerChanges[p.id].wage}if(career.balance>0)career.balance=Math.round(career.balance*2.5);career.economyRevision=136;career.news??=[];career.news.push({date:career.date,text:'League finance rebalance: weekly wages now use the new scale; positive cash reserves have been rebased once. Existing transfer offers and past reports keep their agreed amounts.'});}
-function load(){calendarAdvanceTarget=null;calendarRunTarget=null;calendarStopRequested=false;stadiumVisual='preview';seasonStoryScope='club';leagueNewsView={category:'all',scope:'all',days:30,query:'',limit:40};mediaOpen=null;renewalDraft=null;loanReportPlayer=null;sceneNodeCache.clear();boardReviewOpen=null;loanReviewPlayer=null;comparisonPlayer=null;streamDecisionOpen=null;streamBudgetOpen=false;playerReturnRoute=null;swapFeedback=null;outcomeCard=null;drawFlowOpen=false;stopCLDraw();selectionPreview=null;fundingReview=null;try{const saved=decodeCareer(localStorage.getItem(SAVE_KEY));if(saved?.career?.version===1&&saved.career.rosterEdition===source.rosterEdition){postMatchTable=false;renewalPlayer=null;career=saved.career;if(!validEmployment(career,source)||career.employment?.dismissal&&saved.match)return false;if(career.ui?.calendarJourney?.reason==='Paused by you.')career.ui.calendarJourney=null;if(!validStadiumHistory(career)||!validStadiumBlueprint(career))return false;career.managementMode=career.managementMode==='streamlined'?'streamlined':'in-depth';career.construction??=[];advanceConstruction(career);source=structuredClone(originalLeague);applyRealNames(source,realNamesEnabled());migrateEconomy();initialiseDivisions(career,source);initialiseDevelopment(career,source);initialiseFreeAgents(career,source);initialiseCup(career,source,clubName);initialiseFA(career,source);initialiseCL(career,source);initialiseUC(career,source);initialiseMatchdays(career);if(!validMatchdays(career))throw Error('Invalid matchday save');if(!career.friendlyInvitations)offerFriendlies(career,source);if(extendSeason(career,source.clubs.map(c=>c.id))){career.news.push({date:career.date,text:'The league season now includes 33 fixtures. Eleven additional rounds have been added; existing dates and results are unchanged.'});}calendarMonth=null;calendarDay=null;initialiseContracts(career,source);initialiseTraining(career,source);career.ui??={benchExpanded:true,reservesExpanded:false};benchExpanded=career.ui.benchExpanded;reservesExpanded=career.ui.reservesExpanded;career.owners??={};career.transferList??=[];career.hotList=Array.isArray(career.hotList)?career.hotList:[];career.offers??=[];career.stats??={};career.loans??={};career.medical??={prevention:0,recovery:0};career.medical.prevention??=0;career.medical.recovery??=0;for(const p of source.players){const state=career.players[p.id]??(career.players[p.id]={fitness:p.fitness,form:[]});state.happiness??=70;state.ambitious??=ambitiousIds.has(p.id);state.instruction??='Standard';state.reason??='Content with their squad role.';if(state.injuryDays&&!state.injuryType)state.injuryType='Knock'}career.stadium=normaliseLayout(career.stadium,club(career.clubId));if(career.clubId==='C10'&&!career.cornerRevision){for(const id of ['NW','NE','SW','SE']){const x=career.stadium.sections[id];if(x.stand==='d1'&&x.roof==='continuous'&&x.rear==='compact'&&x.finish==='metal')x.stand='s1'}career.cornerRevision=124;}if(fixedSurroundings(career.clubId))career.site=fixedSurroundings(career.clubId).id;else if(!SITES.some(([id])=>id===career.site))career.site='aberdeen';initialiseExpectations(career,ownLeague());updateExpectations(career,ownLeague(),standings(),{announce:false});match=restoreMatchControl(saved.match||null);clearInterval(timer);timer=null;clearTimeout(autoResumeTimer);if(!validLiveMatch(match,new Set(source.players.map(p=>p.id))))return false;if(match){match.kickoff??='15:00';if(match.neutral&&!match.venueId&&match.phase!=='report')delete match.attendance;match.venueId=inferredVenueId(match);}careerPanelOpen=false;notificationsExpanded=false;matchExitOpen=false;browsedClub=null;scoutedPlayer=null;careerPanelStates.clear();careerPanelNodes.clear();careerSceneKey=null;section='hub';sub='lineup';clubWageOutlook(career,source);career.ui.ownerWelcome??={open:false,visited:[]};if(career.clubLife&&!validClubLife(career.clubLife,new Set(source.players.map(p=>p.id))))return false;initialiseClubLife(career);if(!validSeasonReviews(career,source)||!validCL(career,source)||!validUC(career,source)||career.schedule.some(r=>r.fixtures.some(f=>!validVenue(f,source)))||match&&!validVenue(match,source))return false;initialiseNationalities(career,source);applyRealNames(source,realNamesEnabled());initialiseManagers(career,source);applyHistoricalManagers(career,realNamesEnabled());initialiseAIFunding(career);updateManagerMarket(career,source);if(!validMedia(career,source))return false;refreshMedia(career,source);if(!validPlayerProgress(career,new Set([...source.players,...(career.prospects||[])].map(p=>p.id)),new Set(source.clubs.map(c=>c.id))))return false;if(!validClubHistory(career,new Set(source.players.map(p=>p.id)),new Set(source.clubs.map(c=>c.id))))return false;initialisePlayerProgress(career,source);observeClubHistory(career,source);return true}}catch{}return false}
+function load(){calendarAdvanceTarget=null;calendarRunTarget=null;calendarStopRequested=false;stadiumVisual='preview';seasonStoryScope='club';leagueNewsView={category:'all',scope:'all',days:30,query:'',limit:40};mediaOpen=null;renewalDraft=null;loanReportPlayer=null;sceneNodeCache.clear();boardReviewOpen=null;loanReviewPlayer=null;comparisonPlayer=null;streamDecisionOpen=null;streamBudgetOpen=false;playerReturnRoute=null;swapFeedback=null;outcomeCard=null;drawFlowOpen=false;stopCLDraw();selectionPreview=null;fundingReview=null;try{const saved=decodeCareer(localStorage.getItem(SAVE_KEY));if(saved?.career?.version===1&&saved.career.rosterEdition===source.rosterEdition){postMatchTable=false;renewalPlayer=null;career=saved.career;if(!validEmployment(career,source)||career.employment?.dismissal&&saved.match)return false;if(career.ui?.calendarJourney?.reason==='Paused by you.')career.ui.calendarJourney=null;if(!validStadiumHistory(career)||!validStadiumBlueprint(career))return false;career.managementMode=career.managementMode==='streamlined'?'streamlined':'in-depth';career.construction??=[];advanceConstruction(career);source=structuredClone(originalLeague);openingHistory(source,career.openingEdition);applyRealNames(source,realNamesEnabled());migrateEconomy();initialiseDivisions(career,source);initialiseDevelopment(career,source);initialiseFreeAgents(career,source);initialiseCup(career,source,clubName);initialiseFA(career,source);initialiseCL(career,source);initialiseUC(career,source);initialiseMatchdays(career);if(!validMatchdays(career))throw Error('Invalid matchday save');if(!career.friendlyInvitations)offerFriendlies(career,source);if(extendSeason(career,source.clubs.map(c=>c.id))){career.news.push({date:career.date,text:'The league season now includes 33 fixtures. Eleven additional rounds have been added; existing dates and results are unchanged.'});}calendarMonth=null;calendarDay=null;initialiseContracts(career,source);initialiseTraining(career,source);career.ui??={benchExpanded:true,reservesExpanded:false};benchExpanded=career.ui.benchExpanded;reservesExpanded=career.ui.reservesExpanded;career.owners??={};career.transferList??=[];career.hotList=Array.isArray(career.hotList)?career.hotList:[];career.offers??=[];career.stats??={};career.loans??={};career.medical??={prevention:0,recovery:0};career.medical.prevention??=0;career.medical.recovery??=0;for(const p of source.players){const state=career.players[p.id]??(career.players[p.id]={fitness:p.fitness,form:[]});state.happiness??=70;state.ambitious??=ambitiousIds.has(p.id);state.instruction??='Standard';state.reason??='Content with their squad role.';if(state.injuryDays&&!state.injuryType)state.injuryType='Knock'}career.stadium=normaliseLayout(career.stadium,club(career.clubId));if(career.clubId==='C10'&&!career.cornerRevision){for(const id of ['NW','NE','SW','SE']){const x=career.stadium.sections[id];if(x.stand==='d1'&&x.roof==='continuous'&&x.rear==='compact'&&x.finish==='metal')x.stand='s1'}career.cornerRevision=124;}if(fixedSurroundings(career.clubId))career.site=fixedSurroundings(career.clubId).id;else if(!SITES.some(([id])=>id===career.site))career.site='aberdeen';initialiseExpectations(career,ownLeague());updateExpectations(career,ownLeague(),standings(),{announce:false});match=restoreMatchControl(saved.match||null);clearInterval(timer);timer=null;clearTimeout(autoResumeTimer);if(!validLiveMatch(match,new Set(source.players.map(p=>p.id))))return false;if(match){match.kickoff??='15:00';if(match.neutral&&!match.venueId&&match.phase!=='report')delete match.attendance;match.venueId=inferredVenueId(match);}careerPanelOpen=false;notificationsExpanded=false;matchExitOpen=false;browsedClub=null;scoutedPlayer=null;careerPanelStates.clear();careerPanelNodes.clear();careerSceneKey=null;section='hub';sub='lineup';clubWageOutlook(career,source);career.ui.ownerWelcome??={open:false,visited:[]};if(career.clubLife&&!validClubLife(career.clubLife,new Set(source.players.map(p=>p.id))))return false;initialiseClubLife(career);if(!validSeasonReviews(career,source)||!validCL(career,source)||!validUC(career,source)||career.schedule.some(r=>r.fixtures.some(f=>!validVenue(f,source)))||match&&!validVenue(match,source))return false;initialiseNationalities(career,source);applyRealNames(source,realNamesEnabled());translateNameText=nameTranslator(source);initialiseManagers(career,source);applyHistoricalManagers(career,realNamesEnabled());initialiseAIFunding(career);updateManagerMarket(career,source);if(!validMedia(career,source))return false;refreshMedia(career,source);if(!validPlayerProgress(career,new Set([...source.players,...(career.prospects||[])].map(p=>p.id)),new Set(source.clubs.map(c=>c.id))))return false;if(!validClubHistory(career,new Set(source.players.map(p=>p.id)),new Set(source.clubs.map(c=>c.id))))return false;initialisePlayerProgress(career,source);observeClubHistory(career,source);return true}}catch{}return false}
 const hasSave=()=>{try{return decodeCareer(localStorage.getItem(SAVE_KEY))?.career?.rosterEdition===source.rosterEdition}catch{return false}};
 function nextFixture(){if(!career)return null;for(const round of career.schedule){const f=round.fixtures.find(x=>(x.home===career.clubId||x.away===career.clubId)&&x.homeGoals===null);if(f)return {...f,date:round.date,round}}return null}
 function allResults(){return career.schedule.flatMap(r=>r.fixtures.filter(f=>!f.friendly&&f.homeGoals!==null).map(f=>({...f,date:r.date})))}
@@ -469,16 +956,20 @@ function updateHappiness(){
   }
   else{state.unusedMatches=(state.unusedMatches||0)+1;delta=role==='Starter'?-4:role==='Rotation'?-1:state.ambitious?-3:0;
    reason=promise&&promise.role==='starter'?'Disappointed to miss an agreed starting role.':role==='Fringe'&&!state.ambitious?'Accepts a fringe role.':role==='Starter'?'Disappointed to miss a start.':state.ambitious?'Wants more playing time.':'Would like more minutes.'}
+  delta=selectionResponse(career,p,role,delta,starts,played,history);
   if(p===supported&&delta<0&&role!=='Starter'){
    const mentor=seniors.find(q=>q.primary===p.primary);
    delta++;
    reason='Encouraged by '+mentor.name+' despite missing out.';
   }
   state.happiness=Math.max(5,Math.min(96,(state.happiness??70)+delta));state.reason=reason;
-  if(state.happiness<25&&(state.unusedMatches>=3||(overlooked&&played<45))&&!state.request){state.request=state.happiness<15?'transfer':'loan';state.reason=state.request==='loan'?'Requests a loan for playing time.':'Requests a transfer after limited playing time.';career.news.push({date:career.date,text:`${p.name} has asked to ${state.request==='loan'?'go out on loan':'be transfer listed'}. Review their happiness in Starting XI.`})}
-  if(state.happiness<15&&state.request==='loan'&&state.unusedMatches>=6){state.request='transfer';state.reason='Requests a transfer after a long spell without playing.';career.news.push({date:career.date,text:`${p.name} now asks to be transfer listed.`})}
+  if(state.happiness<25&&(state.unusedMatches>=3||(overlooked&&played<45))&&!state.request){state.request=state.happiness<15?'transfer':'loan';state.reason=state.request==='loan'?'Requests a loan for playing time.':'Requests a transfer after limited playing time.';career.news.push({date:career.date,kind:'player-role',clubId:career.clubId,playerId:p.id,text:`${p.name} has asked to ${state.request==='loan'?'go out on loan':'be transfer listed'}. Review their happiness in Starting XI.`})}
+  if(state.happiness<15&&state.request==='loan'&&state.unusedMatches>=6){state.request='transfer';state.reason='Requests a transfer after a long spell without playing.';career.news.push({date:career.date,kind:'player-role',clubId:career.clubId,playerId:p.id,text:`${p.name} now asks to be transfer listed.`})}
   if(state.happiness>=45){
-   if(state.request&&played)state.reason='Settled again after more playing time.';
+   if(state.request&&played){
+    state.reason='Settled again after more playing time.';
+    career.news.push({date:career.date,kind:'player-role',clubId:career.clubId,playerId:p.id,text:p.name+' has withdrawn the '+state.request+' request after getting more minutes.'});
+   }
    state.request=null;
   }
  }
@@ -517,7 +1008,7 @@ async function readCareerFile(input){const file=input.files?.[0];input.value='';
 function restorePreview(){if(!pendingRestore)return '';const c=pendingRestore.career;return `<div class="overlay restore-preview" role="dialog" aria-modal="true" aria-label="Restore career"><div class="modal"><h2>Restore this career?</h2><p><b>${html(c.names?.[c.clubId]||club(c.clubId)?.name)}</b> · Season ${c.season||1}</p><p>${fmtDate(c.date)} · Balance ${fmtMoney(c.balance)}</p><p>This replaces the current career on this device. A copy of your previous career will remain available to download in Options. Music, FX and notification settings are retained.</p>${pendingRestore.match?.phase==='live'?'<p>Your live match will be restored paused.</p>':''}<div class="modal-actions"><button class="btn primary" data-action="backup-confirm">Restore career</button><button class="btn" data-action="backup-cancel">Cancel</button></div></div></div>`}
 function restoreCareer(){if(!pendingRestore)return;const incoming=structuredClone(pendingRestore),priorCareer=career,priorSource=source,priorMatch=match;let old,previous;restoreMatchControl(incoming.match);try{old=localStorage.getItem(SAVE_KEY);previous=localStorage.getItem('clubline-before-restore');if(old)localStorage.setItem('clubline-before-restore',old);localStorage.setItem(SAVE_KEY,encodeCareer(incoming));if(!load())throw Error('Could not load this career.');pendingRestore=null;navOpen=false;focusMode=false;noticesOpen=false;titleOptionsOpen=false;transferReview=null;instructionPlayer=null;selectedPlayer=null;selectedSlot=null;clearInterval(timer);clearTimeout(autoResumeTimer);rotationScroll.clear();view='career';save();render();toast('Career restored.')}catch{career=priorCareer;source=priorSource;match=priorMatch;try{if(old!==undefined){if(old)localStorage.setItem(SAVE_KEY,old);else localStorage.removeItem(SAVE_KEY);if(previous)localStorage.setItem('clubline-before-restore',previous);else localStorage.removeItem('clubline-before-restore');if(old)load()}}catch{}pendingRestore=null;render();toast('Restore failed. Your previous save has been retained.')}}
 function titleView(){const saved=hasSave();return `<div class="app-shell title-screen artwork-title"><div class="cover-haze" aria-hidden="true"></div><div class="cover-frame"><picture class="cover-picture"><source media="(orientation:portrait)" srcset="assets/clubline-99-cover-mobile.webp?v=${APP_VERSION}"><img class="cover-art" src="assets/clubline-99-cover.webp?v=${APP_VERSION}" alt="Clubline 99: retro football club management artwork"></picture><img class="cover-logo" src="assets/clubline-logo.png?v=1.74.0" alt="CLUBLINE 99"><nav class="cover-menu" aria-label="Main menu"><span class="cover-menu-heading">Your club. Your call.</span> ${saved?'<button class="btn primary" data-action="continue">Continue career</button>':''}
-  <button class="btn ${saved?'':'primary'}" data-action="new-game">New career</button><button class="btn" data-action="title-options">Options</button><button class="btn" data-action="check-update" ${checkingUpdate?'disabled':''}>${checkingUpdate?'Checking…':'Updates'}</button>${availableVersion?'<button class="btn primary" data-action="load-update">Load update</button>':''}<div class="start-audio" data-audio-controls><label><input type="checkbox" data-audio-setting="musicMuted" ${audioState().musicMuted?'checked':''}> Music off</label><label><input type="checkbox" data-audio-setting="effectsMuted" ${audioState().effectsMuted?'checked':''}> FX off</label></div><span class="cover-build">v${APP_VERSION}</span>${updateMessage?`<p class="cover-update-status" role="status">${html(updateMessage)}</p>`:''}</nav></div>${titleOptionsOpen?`<div class="overlay title-options-overlay" role="dialog" aria-modal="true" aria-label="Options"><div class="modal"><div class="modal-head"><h2>Options</h2><button class="btn slim" data-action="close-title-options">Close ×</button></div>${audioControls()}<club-screen-awake></club-screen-awake>${notificationOptions()}${backupControls()}${gettingStarted()}${leagueRules()}<a class="btn lab-shortcut" href="match-lab.html?v=1.248.0">Developer · Match test</a></div></div>`:''}${restorePreview()}</div>`}
+  <button class="btn ${saved?'':'primary'}" data-action="new-game">New career</button><button class="btn" data-action="title-options">Options</button><button class="btn" data-action="check-update" ${checkingUpdate?'disabled':''}>${checkingUpdate?'Checking…':'Updates'}</button>${availableVersion?'<button class="btn primary" data-action="load-update">Load update</button>':''}<div class="start-audio" data-audio-controls><label><input type="checkbox" data-audio-setting="musicMuted" ${audioState().musicMuted?'checked':''}> Music off</label><label><input type="checkbox" data-audio-setting="effectsMuted" ${audioState().effectsMuted?'checked':''}> FX off</label></div><span class="cover-build">v${APP_VERSION}</span>${updateMessage?`<p class="cover-update-status" role="status">${html(updateMessage)}</p>`:''}</nav></div>${titleOptionsOpen?`<div class="overlay title-options-overlay" role="dialog" aria-modal="true" aria-label="Options"><div class="modal"><div class="modal-head"><h2>Options</h2><button class="btn slim" data-action="close-title-options">Close ×</button></div>${audioControls()}<club-screen-awake></club-screen-awake>${notificationOptions()}${backupControls()}${gettingStarted()}${leagueRules()}<a class="btn lab-shortcut" href="match-lab.html?v=1.254.0">Developer · Match test</a></div></div>`:''}${restorePreview()}</div>`}
 async function checkForUpdates(){
  if(checkingUpdate)return;
  checkingUpdate=true;updateMessage='';availableVersion=null;render();
@@ -944,14 +1435,14 @@ let archivedReport=null;
 function newsAction(n){if(n.kind==='manager-media')return `<button class="btn slim ghost" data-action="media-open" data-key="${html(n.mediaKey)}">Press exchange →</button>`;if(n.kind==='board-review')return `<button class="btn slim" data-action="board-review" data-id="${n.reviewId}">Board report →</button>`;if(n.kind==='manager-change')return `<button class="btn slim" data-action="browse-club" data-club="${n.clubId}">Club & manager →</button>`;if(n.kind==='season-summary')return `<button class="btn slim ghost" data-action="open-season-review" data-season="${n.season}">Season review →</button>`;if(isCup(n.action))return ` <button class="btn slim ghost" data-action="open-${n.action}">Review ${cupName(n.action)} →</button>`;if(['club-story','stadium-booking'].includes(n.kind))return '<button class="btn slim ghost" data-action="open-club-events">Club life & events →</button>';if(n.reportDate&&![...career.reports,...(career.archives||[]).flatMap(a=>a.reports||[])].some(r=>r.date===n.reportDate))return '<small>Match report no longer retained.</small>';if(n.reportDate)return `<button class="btn slim ghost" data-action="news-report" data-date="${n.reportDate}">Match report →</button>`;if(n.kind==='offer'){const o=career.offers.find(o=>o.id===n.playerId&&o.clubId===n.buyerId&&['new','counter'].includes(o.status));return o?`<button class="btn slim ghost" data-action="review-offer" data-id="${o.id}" data-club="${o.clubId}">Review offer →</button>`:'<button class="btn slim ghost" data-action="open-offers">Transfers →</button>'}if(n.action)return `<button class="btn slim ghost" data-action="news-review" data-target="${html(n.action)}">${n.action==='training'?'Training report':n.action==='contracts'?'Review contracts':n.action==='coverage'?'Squad cover':n.action==='finances'?'Review finances':'Season expectations'} →</button>`;if(n.kind==='scouting')return `<button class="btn slim ghost" data-action="browse-club" data-club="${n.clubId}">Scouting report →</button>`;if(n.playerId&&player(n.playerId))return `<button class="btn slim ghost" data-action="news-player" data-player="${n.playerId}">${owner(n.playerId)===career.clubId?'Player details':'View club'} →</button>`;const action=n.kind==='development'?'open-development':n.kind==='youth'?'open-youth':n.kind==='conversation'?'open-conversations':null;return action?`<button class="btn slim ghost" data-action="${action}">View →</button>`:''}
 
 function abilityStars(value,label){const stars=estimatedStars(value);return `<span class="youth-stars" aria-label="Estimated ${label}: ${stars} of 5 stars">${'★'.repeat(Math.floor(stars))}${stars%1?'½':''}${'☆'.repeat(5-Math.ceil(stars))} <small>${stars}/5</small></span>`}
-function youthSection(){const space=squadSpace(career,source),held=source.players.filter(p=>owner(p.id)===career.clubId&&playerState(p.id).unregistered&&!playerState(p.id).retired&&!playerState(p.id).academyOnly);return `${youthCallupPanel()}${youthOpportunitiesPanel()}<h3>Youth squad · leading prospects</h3><p>Coach estimates. Exact ability appears on promotion.</p><div class="squad-capacity">Active squad ${space.total}/30 · Academy separate · Youth system ${youthLevel(career,source).toFixed(1)}/5</div>${held.map(p=>`<div class="youth-card"><b>${html(p.name)} · Age ${p.age}</b><p>${career.developmentIds.includes(p.id)&&p.age<20?'An under-20 development':'A senior'} place is required before they can play.</p><button class="btn slim" data-action="register-senior" data-id="${p.id}">Register in squad</button><button class="btn slim" data-action="focus-player" data-player="${p.id}">Player details / loan</button></div>`).join('')}<div class="youth-grid">${career.prospects.map(p=>`<article class="youth-card"><h3>${namedPlayer(p)}</h3><small>Age ${p.age} · ${roleTags(p)} · ${html(p.personality)}</small><div class="youth-rating"><span>Current ability</span>${youthReadinessText(p)}</div><div class="youth-rating"><span>Potential</span>${abilityStars(p.potential,'potential')}</div>${youthAdvicePanel(p)}<p>${html(p.report)}</p><small>Traits: ${p.traits.map(html).join(' · ')}</small><p class="muted">${p.form>=7.3?'Youth form: impressing':p.form>=6.5?'Youth form: steady':'Youth form: inconsistent'}</p>${p.promoted?`<span class="badge">Promoted · ${player(p.id).overall} OVR</span>`:`<button class="btn slim primary" data-action="promote-youth" data-id="${p.id}" ${space.total>=30?'disabled':''}>Promote to first team</button>`}</article>`).join('')||'<p>No prospects awaiting assessment.</p>'}</div><details class="cl-help"><summary>Youth reports</summary><p class="muted">Scouts flag standout prospects every three weeks. Returning players compete with new arrivals for five places.</p></details>`}
+function youthSection(){const space=squadSpace(career,source),held=source.players.filter(p=>owner(p.id)===career.clubId&&playerState(p.id).unregistered&&!playerState(p.id).retired&&!playerState(p.id).academyOnly);return `${youthCallupPanel()}${youthOpportunitiesPanel()}<h3>Youth squad · leading prospects</h3><p>Coach estimates. Exact ability appears on promotion.</p><div class="squad-capacity">Active squad ${space.total}/${registrationLimit(career)} · Academy separate · Youth system ${youthLevel(career,source).toFixed(1)}/5</div>${held.map(p=>`<div class="youth-card"><b>${html(p.name)} · Age ${p.age}</b><p>${career.developmentIds.includes(p.id)&&p.age<20?'An under-20 development':'A senior'} place is required before they can play.</p><button class="btn slim" data-action="register-senior" data-id="${p.id}">Register in squad</button><button class="btn slim" data-action="focus-player" data-player="${p.id}">Player details / loan</button></div>`).join('')}<div class="youth-grid">${career.prospects.map(p=>`<article class="youth-card"><h3>${namedPlayer(p)}</h3><small>Age ${p.age} · ${roleTags(p)} · ${html(p.personality)}</small><div class="youth-rating"><span>Current ability</span>${youthReadinessText(p)}</div><div class="youth-rating"><span>Potential</span>${abilityStars(p.potential,'potential')}</div>${youthAdvicePanel(p)}<p>${html(p.report)}</p><small>Traits: ${p.traits.map(html).join(' · ')}</small><p class="muted">${p.form>=7.3?'Youth form: impressing':p.form>=6.5?'Youth form: steady':'Youth form: inconsistent'}</p>${p.promoted?`<span class="badge">Promoted · ${player(p.id).overall} OVR</span>`:`<button class="btn slim primary" data-action="promote-youth" data-id="${p.id}" ${space.total>=registrationLimit(career)?'disabled':''}>Promote to first team</button>`}</article>`).join('')||'<p>No prospects awaiting assessment.</p>'}</div><details class="cl-help"><summary>Youth reports</summary><p class="muted">Scouts flag standout prospects every three weeks. Returning players compete with new arrivals for five places.</p></details>`}
 function developmentSection(){const report=career.developmentReports.at(-1);return `${developmentOverview()}${youthOpportunitiesPanel()}${retirementPlanningPanel()}<h3>Latest development report</h3><details class="cl-help"><summary>Reports and development</summary><p>A report is prepared three days before each fixture. Ability changes gradually through age, coaching and match experience; one poor performance will not immediately lower attributes.</p></details>${report?`<span class="eyebrow">${fmtDate(report.date)} · Before ${fmtDate(report.fixture)}</span><div class="development-list">${report.rows.map(row=>`<div class="development-row"><span><b>${html(row.name)}</b><small>${row.position} · Overall ${row.rating}</small><small>${html(row.reason)}</small>${row.positionChanges?.length?`<small>${row.positionChanges.map(html).join(' · ')}</small>`:''}</span><b class="${row.delta>0?'rank-up':row.delta<0?'rank-down':''}">${row.delta>0?'↑ +'+row.delta:row.delta<0?'↓ '+row.delta:'—'}</b></div>`).join('')}</div><details><summary>Previous development reports</summary>${career.developmentReports.slice(0,-1).reverse().map(r=>`<details><summary>${fmtDate(r.date)}</summary>${r.rows.map(x=>`<p>${html(x.name)} · ${x.position} · ${x.delta>0?'+':''}${x.delta} · Overall ${x.rating}</p>`).join('')}</details>`).join('')||'<p>No earlier reports.</p>'}</details>`:'<p>First report due three days before kick-off.</p>'}`}
 function conversationSection(){return `<h3>Player conversations</h3><p>Discuss retirement or a new position. Match minutes build confidence.</p><div class="list">${career.conversations.slice().reverse().map(c=>{const p=player(c.id);return `<article class="youth-card"><b>${html(p.name)} · Age ${p.age} · ${p.primary}</b><small>${fmtDate(c.date)}</small><p>“${html(c.text)}”</p>${c.status==='new'?c.type==='retirement'?`<button class="btn slim" data-action="conversation-reply" data-key="${c.key}" data-reply="acknowledge">Acknowledge plans</button>`:`<button class="btn slim primary" data-action="conversation-reply" data-key="${c.key}" data-reply="agree">Agree positional trial</button> <button class="btn slim" data-action="conversation-reply" data-key="${c.key}" data-reply="decline">Keep current role</button>`:`<small>${c.status==='agree'?'Trial agreed':c.status==='decline'?'Current role retained':'Plans acknowledged'}</small>`}</article>`}).join('')||'<p>No conversations waiting.</p>'}</div>`}
 function investmentCard(kind){const q=investmentStatus(career,source,kind);return `<section class="investment-card" data-investment="${kind}"><div class="investment-heading"><h3>${q.title}</h3><b>${q.level.toFixed(1)}★ / 5</b></div><p class="compact-note">${html(q.description)} ${kind==='youth'?'Upgrades improve coaching and intake odds after completion. Exceptional talent remains rare.':'Better training facilities support gradual development of registered players aged 24 and under; ability still depends on potential, condition and form.'}</p>${!q.complete?`<p class="compact-note">${q.days} days · ${fmtMoney(q.cost)} once · +${fmtMoney(q.weeklyCost)}/week after completion.</p>`:''}${q.complete?'<p class="investment-complete">Five-star standard reached.</p>':`<button class="btn slim" data-action="review-investment" data-kind="${kind}" ${!q.affordable?'disabled':''}>${q.nextStage!==q.stage?q.nextStage:'Improve '+q.stage.toLowerCase()} · ${q.target.toFixed(1)}★ · ${fmtMoney(q.cost)}</button>${!q.affordable?`<small class="investment-shortfall">${html(q.unavailableReason||'Insufficient funds for this step.')}</small>`:''}<details class="investment-path"><summary>${q.remaining} improvement${q.remaining===1?'':'s'} available</summary><p>Half a star per upgrade, up to five. Weekly upkeep starts on completion.</p></details>`}</section>`}
 function investmentAdviceCard(){const a=investmentAdvice(career,source);return `<section class="investment-advice"><span class="eyebrow">Assistant · Next investment</span><h3>${html(a.title)}</h3><p>${html(a.reason)}</p>${a.kind?`<button class="btn slim" data-action="review-investment" data-kind="${a.kind}">Review ${a.kind==='youth'?'youth':'training'} project</button>`:''}<p class="compact-note">Advice only. Review the price, upkeep and squad needs before committing.</p></section>`;}
 function youthFinance(){return investmentAdviceCard()+investmentCard('youth')+investmentCard('training')}
 function fundingReviewPanel(){if(!fundingReview)return '';const q=investmentStatus(career,source,fundingReview),weekly=weeklyWages(),cash=career.balance-q.cost;return `<div class="overlay funding-review-overlay" role="dialog" aria-modal="true" aria-label="Club investment"><div class="modal"><button class="panel-close" data-action="close-investment" aria-label="Close investment">×</button><h2>${q.title}</h2><p>${q.stage} · ${q.level.toFixed(1)}★ → ${q.target.toFixed(1)}★</p><p class="compact-note">${html(q.description)}</p><div class="detail-row"><span>One-off cost</span><b>${fmtMoney(q.cost)}</b></div><div class="detail-row"><span>Additional upkeep after completion</span><b>${fmtMoney(q.weeklyCost)}/week</b></div><div class="detail-row"><span>Completion · ${q.days} days</span><b>${fmtDate(q.completion)}</b></div><div class="detail-row"><span>Cash after investment</span><b>${fmtMoney(cash)}</b></div><div class="detail-row"><span>After four weekly payrolls</span><b>${fmtMoney(cash-weekly*4)}</b></div><p class="compact-note">${fundingReview==='youth'?'Coaching improves when completed; existing prospects keep their potential. Better facilities improve the odds, not a guarantee of elite talent.':'Benefits start on completion; player development remains gradual. Another project must wait until the club cooldown ends.'} This investment carries into future seasons. Additional upkeep of ${fmtMoney(q.weeklyCost)}/week starts on completion and is included in Monday club running costs.</p>${cash<weekly*4?'<p class="decision-alert">This leaves less than four weekly payrolls in cash. Consider waiting; you can still proceed if you can afford the upgrade.</p>':''}${q.unavailableReason?`<p class="decision-alert">${html(q.unavailableReason)}</p>`:''}<p class="compact-note">Payroll illustration excludes future match income, transfers and other spending.</p><div class="modal-actions"><button class="btn primary" data-action="confirm-investment" ${!q.affordable?'disabled':''}>Confirm investment</button><button class="btn" data-action="close-investment">Cancel</button></div></div></div>`}
-function developmentHub(showSeason=true){const waiting=career.conversations.filter(c=>c.status==='new').length,space=squadSpace(career,source);return `${loanManagementPanel()}<div class="development-hub"><h3>Squad development · Season ${career.season}</h3><p>Active squad ${space.total}/30 · Academy separate</p><div class="hero-actions"><button class="btn slim" data-action="open-youth">Youth prospects</button><button class="btn slim" data-action="open-development">Development report</button><button class="btn slim" data-action="open-conversations">Conversations${waiting?' · '+waiting:''}</button></div>${squadPlayers(career.clubId).filter(p=>career.developmentIds.includes(p.id)&&p.age===19).map(p=>`<p class="muted">${html(p.name)} turns 20 next season and will need a active squad place.</p>`).join('')}${seasonReady(career)&&showSeason?'<p>The season is complete. Review the final table before starting a new season.</p><button class="btn primary" data-action="new-season">Review season / youth intake</button>':''}</div>`}
+function developmentHub(showSeason=true){const waiting=career.conversations.filter(c=>c.status==='new').length,space=squadSpace(career,source);return `${loanManagementPanel()}<div class="development-hub"><h3>Squad development · Season ${career.season}</h3><p>Active squad ${space.total}/${registrationLimit(career)} · Academy separate</p><div class="hero-actions"><button class="btn slim" data-action="open-youth">Youth prospects</button><button class="btn slim" data-action="open-development">Development report</button><button class="btn slim" data-action="open-conversations">Conversations${waiting?' · '+waiting:''}</button></div>${squadPlayers(career.clubId).filter(p=>career.developmentIds.includes(p.id)&&p.age===19).map(p=>`<p class="muted">${html(p.name)} turns 20 next season and will need a active squad place.</p>`).join('')}${seasonReady(career)&&showSeason?'<p>The season is complete. Review the final table before starting a new season.</p><button class="btn primary" data-action="new-season">Review season / youth intake</button>':''}</div>`}
 
 function resetTrainingSeason(){const t=career.training;if(!t)return;const reports=t.reports,mode=t.mode,assistant=t.assistant,assignments=t.assignments;career.training={mode,assistant,assignments,reports};initialiseTraining(career,source);}
 function trainingReportMarkup(report){if(!report)return '<p>First report after seven days.</p>';const rows=report.rows.slice().sort((a,b)=>Number(b.injuryDays>0)-Number(a.injuryDays>0)||Math.abs(b.delta)-Math.abs(a.delta)||b.positionChanges.length-a.positionChanges.length||a.condition-b.condition),line=r=>`<b>${html(r.name)}</b><small>OVR ${r.overall}${r.delta?' ('+(r.delta>0?'+':'')+r.delta+')':''} · CND ${r.condition}%${r.conditionChange?' ('+(r.conditionChange>0?'+':'')+r.conditionChange+')':''}</small><small>${r.injuryDays?'Injured: positional work paused.':r.condition<80?'Needs rest or Fitness focus.':r.delta>0?'Confirmed improvement.':r.delta<0?'Confirmed regression; age and form remain factors.':'No confirmed overall change.'} ${r.positionChanges.map(x=>html(x.position)+' '+(x.delta>0?'+':'')+x.delta).join(' · ')}${r.position&&!r.injuryDays?' · '+html(r.position)+(r.positionReached?' target reached.':' practice: '+r.progress+'% towards next point.'):''}</small>`;return `<p class="compact-note">${fmtDate(report.date)} · ${Object.entries(report.focusDays).filter(([,n])=>n).map(([mode,n])=>mode+' '+n+'d').join(' · ')}. Condition changes include matches and recovery; ability reflects age, form and coaching as well as training.</p><div class="training-report-list">${rows.slice(0,5).map(r=>`<div>${line(r)}</div>`).join('')}</div><details><summary>Full squad report · ${rows.length}</summary><div class="training-report-list">${rows.map(r=>`<div>${line(r)}</div>`).join('')}</div></details>`}
@@ -1053,12 +1544,12 @@ function recommendationKey(x){return [x.p.id,owner(x.p.id),x.fee,x.p.wage,x.asse
 function recommendationState(x){const v=career.ui.recommendationReviews?.[recommendationKey(x)];return ['viewed','dismissed'].includes(v)?v:'new';}
 function setRecommendationState(key,state){if(typeof key!=='string'||key.length>160||!['viewed','dismissed'].includes(state))return;career.ui.recommendationReviews??={};career.ui.recommendationReviews[key]=state;}
 function refreshRecommendationPanel(){const box=root.querySelector('[data-recruitment-content]');if(box)box.innerHTML=recruitmentPanel(true);}
-function recruitmentPanel(open=false){if(!open)return '<details class="recruitment-lazy"><summary>Recommended signings</summary><div data-recruitment-content></div></details>';const rec=recruitmentRecommendations(career,source.players,slotsFor(career.formation),scoutKey(career.clubId),recruitmentPosition),space=squadSpace(career,source),visible=rec.rows.filter(x=>career.ui.showDismissedRecommendations||recommendationState(x)!=='dismissed');return `<details class="recruitment-panel" ${open?'open':''}><summary>Recommended signings · ${visible.length} options</summary><p class="compact-note">Estimated bids reserve four weeks of payroll. Clubs may counter.</p><label class="recruitment-filter">Find cover for <select data-recruitment-position><option value="priority" ${recruitmentPosition==='priority'?'selected':''}>Squad priorities</option>${['GK','LB','CB','RB','DM','CM','AM','LW','RW','ST'].map(pos=>`<option value="${pos}" ${recruitmentPosition===pos?'selected':''}>${pos}</option>`).join('')}</select></label>${space.total>=30?'<p class="decision-alert">All 30 active squad places are occupied. Sell or loan out a player before completing a signing.</p>':''}<label class="assistant-choice"><input type="checkbox" data-show-dismissed-recommendations ${career.ui.showDismissedRecommendations?'checked':''}> Show dismissed suggestions</label><p class="compact-note">Suggestions return when terms or player details change.</p><div class="recommendation-list">${visible.map(x=>{const {p,fee,assessment:a}=x;return `<article class="recommendation-card"><div><small class="recommendation-status">${recommendationState(x)==='new'?'New suggestion':recommendationState(x)==='viewed'?'Viewed':'Dismissed'}</small><b>${namedPlayer(p)}</b><span>Age ${p.age} · ${html(clubName(owner(p.id)))} · ${a.role}</span><span>${a.low}–${a.high} estimated effective ability · ${SCOUT_LEVELS[career.scoutingFunding||0].name}</span><p>${a.row?.status==='short'?'Fills a shortage':a.row?.status==='thin'?'Adds a spare option':a.row?.expiring.length?'Covers expiring deals':'Adds competition'} · ${signingVerdict(a)}</p><span>Est. bid ${fmtMoney(fee)} · ${fmtMoney(p.wage)}/wk</span>${!p.freeAgent&&contractStatus(career,p).days<=366&&!sellingPosition(p,{future:true}).blocked?`<small>Future option · ${fmtDate(nextSigningDay(career.date))}</small>`:''}${recruitmentContext(p,a.role,a)}</div><div class="recommendation-actions"><label><input type="checkbox" data-hot-player="${p.id}" ${career.hotList.includes(p.id)?'checked':''}> Hot list</label><button class="btn slim" data-action="bid" data-id="${p.id}" data-role="${a.role}" data-recommendation-key="${html(recommendationKey(x))}">Review →</button><button class="btn slim" data-action="recommendation-viewed" data-key="${html(recommendationKey(x))}">Mark viewed</button><button class="btn slim ghost" data-action="recommendation-dismiss" data-key="${html(recommendationKey(x))}">Dismiss</button></div></article>`}).join('')||`<p>${rec.rows.length?'Suggestions for this search were dismissed. Tick Show dismissed suggestions to review them.':'No available players meet this position and cash-reserve limit.'} ${rec.needs.length?'Try another position or revisit after raising funds.':'Your formation has no current cover or expiry priorities; choose a position to browse.'} Full league search remains below.</p>`}</div></details>`}
+function recruitmentPanel(open=false){if(!open)return '<details class="recruitment-lazy"><summary>Recommended signings</summary><div data-recruitment-content></div></details>';const rec=recruitmentRecommendations(career,source.players,slotsFor(career.formation),scoutKey(career.clubId),recruitmentPosition),space=squadSpace(career,source),visible=rec.rows.filter(x=>career.ui.showDismissedRecommendations||recommendationState(x)!=='dismissed');return `<details class="recruitment-panel" ${open?'open':''}><summary>Recommended signings · ${visible.length} options</summary><p class="compact-note">Estimated bids reserve four weeks of payroll. Clubs may counter.</p><label class="recruitment-filter">Find cover for <select data-recruitment-position><option value="priority" ${recruitmentPosition==='priority'?'selected':''}>Squad priorities</option>${['GK','LB','CB','RB','DM','CM','AM','LW','RW','ST'].map(pos=>`<option value="${pos}" ${recruitmentPosition===pos?'selected':''}>${pos}</option>`).join('')}</select></label>${space.total>=registrationLimit(career)?'<p class="decision-alert">All active squad places are occupied. Sell or loan out a player before completing a signing.</p>':''}<label class="assistant-choice"><input type="checkbox" data-show-dismissed-recommendations ${career.ui.showDismissedRecommendations?'checked':''}> Show dismissed suggestions</label><p class="compact-note">Suggestions return when terms or player details change.</p><div class="recommendation-list">${visible.map(x=>{const {p,fee,assessment:a}=x;return `<article class="recommendation-card"><div><small class="recommendation-status">${recommendationState(x)==='new'?'New suggestion':recommendationState(x)==='viewed'?'Viewed':'Dismissed'}</small><b>${namedPlayer(p)}</b><span>Age ${p.age} · ${html(clubName(owner(p.id)))} · ${a.role}</span><span>${a.low}–${a.high} estimated effective ability · ${SCOUT_LEVELS[career.scoutingFunding||0].name}</span><p>${a.row?.status==='short'?'Fills a shortage':a.row?.status==='thin'?'Adds a spare option':a.row?.expiring.length?'Covers expiring deals':'Adds competition'} · ${signingVerdict(a)}</p><span>Est. bid ${fmtMoney(fee)} · ${fmtMoney(p.wage)}/wk</span>${!p.freeAgent&&contractStatus(career,p).days<=366&&!sellingPosition(p,{future:true}).blocked?`<small>Future option · ${fmtDate(nextSigningDay(career.date))}</small>`:''}${recruitmentContext(p,a.role,a)}</div><div class="recommendation-actions"><label><input type="checkbox" data-hot-player="${p.id}" ${career.hotList.includes(p.id)?'checked':''}> Hot list</label><button class="btn slim" data-action="bid" data-id="${p.id}" data-role="${a.role}" data-recommendation-key="${html(recommendationKey(x))}">Review →</button><button class="btn slim" data-action="recommendation-viewed" data-key="${html(recommendationKey(x))}">Mark viewed</button><button class="btn slim ghost" data-action="recommendation-dismiss" data-key="${html(recommendationKey(x))}">Dismiss</button></div></article>`}).join('')||`<p>${rec.rows.length?'Suggestions for this search were dismissed. Tick Show dismissed suggestions to review them.':'No available players meet this position and cash-reserve limit.'} ${rec.needs.length?'Try another position or revisit after raising funds.':'Your formation has no current cover or expiry priorities; choose a position to browse.'} Full league search remains below.</p>`}</div></details>`}
 function scoutSigningProfile(p){const season=career.stats?.[p.id];
  const line=season?.appearances?' · League this season · '+season.appearances+' apps · '+season.goals+' goals · '+season.assists+' assists':'';
  const rating=scoutEstimate(p,career.scoutingFunding||0,scoutKey(career.clubId));return `${p.primary} · ${rating.low}–${rating.high} estimated ability${line} · ${clubAvailability(p.id)} · Contract ${contractStatus(career,p).rolling?'rolling weekly':'until '+contractEnd(career,p)} · Wage ${fmtMoney(p.wage)}/week`;}
 function signingVerdict(a){return a.upgrade==='new-option'?'No suitable available competitor':a.upgrade==='likely-upgrade'?'Scouts suggest an upgrade':a.upgrade==='cover'?'Extra cover; below your best option':'Ability overlaps your best option';}
-function signingAdvice(p,o){const a=signingAssessment(career,source.players,slotsFor(career.formation),p,scoutKey(career.clubId),o.role),slots=slotsFor(career.formation),before=squadCover(career,squadPlayers(career.clubId),slots),after=squadCover(career,[...squadPlayers(career.clubId),p],slots),space=squadSpace(career,source);return `<section class="signing-advice"><h3>Assistant assessment · ${a.role}</h3><p><b>${signingVerdict(a)}.</b> ${a.low}–${a.high} estimated effective ability${a.best?` against ${a.current} for ${html(a.best.name)}`:''}. ${a.estimate.confidence}; estimates can be wrong.</p><p>${a.row?.status==='short'?'This position currently has too few suitable available players.':a.row?.status==='thin'?'This position currently has no spare suitable player.':a.row?.expiring.length?'This position has expiring contracts to consider.':'This adds competition to a covered position.'} Formation cover ${before.filled}/${before.total} → ${after.filled}/${after.total}.</p><div class="table-wrap signing-comparison"><table><thead><tr><th>Competes with</th><th>Effective</th><th>CND</th></tr></thead><tbody>${a.peers.map(x=>`<tr><td>${html(shortPlayerName(x))}<small>${clubAvailability(x.id)}</small></td><td>${Math.round(x.overall*positionRatio(x,a.role))}</td><td>${playerFitness(x.id)}%</td></tr>`).join('')||'<tr><td colspan="3">No suitable competitors in this role.</td></tr>'}</tbody></table></div><p class="compact-note">Effective ability includes positional suitability; condition is physical readiness. ${space.total>=30?'A senior squad place must be freed first.':`${30-space.total} active squad place${30-space.total===1?'':'s'} available.`} Current wage carries into a signing; renewals are in Finances → Contracts.</p></section>`}
+function signingAdvice(p,o){const a=signingAssessment(career,source.players,slotsFor(career.formation),p,scoutKey(career.clubId),o.role),slots=slotsFor(career.formation),before=squadCover(career,squadPlayers(career.clubId),slots),after=squadCover(career,[...squadPlayers(career.clubId),p],slots),space=squadSpace(career,source);return `<section class="signing-advice"><h3>Assistant assessment · ${a.role}</h3><p><b>${signingVerdict(a)}.</b> ${a.low}–${a.high} estimated effective ability${a.best?` against ${a.current} for ${html(a.best.name)}`:''}. ${a.estimate.confidence}; estimates can be wrong.</p><p>${a.row?.status==='short'?'This position currently has too few suitable available players.':a.row?.status==='thin'?'This position currently has no spare suitable player.':a.row?.expiring.length?'This position has expiring contracts to consider.':'This adds competition to a covered position.'} Formation cover ${before.filled}/${before.total} → ${after.filled}/${after.total}.</p><div class="table-wrap signing-comparison"><table><thead><tr><th>Competes with</th><th>Effective</th><th>CND</th></tr></thead><tbody>${a.peers.map(x=>`<tr><td>${html(shortPlayerName(x))}<small>${clubAvailability(x.id)}</small></td><td>${Math.round(x.overall*positionRatio(x,a.role))}</td><td>${playerFitness(x.id)}%</td></tr>`).join('')||'<tr><td colspan="3">No suitable competitors in this role.</td></tr>'}</tbody></table></div><p class="compact-note">Effective ability includes positional suitability; condition is physical readiness. ${space.total>=registrationLimit(career)?'A senior squad place must be freed first.':`${registrationLimit(career)-space.total} active squad place${registrationLimit(career)-space.total===1?'':'s'} available.`} Current wage carries into a signing; renewals are in Finances → Contracts.</p></section>`}
 function selectionProposal(scope){const plan=scope==='plan'&&match?matchPlan(clubStyle(opposition(match,career.clubId)),clubShape(opposition(match,career.clubId))):null,formation=plan?.formation||career.formation,picks=scope==='rotation'?rotationPicks():scope==='bench'?{lineup:[...career.lineup],bench:pickBalancedBench(squadPlayers(career.clubId).filter(p=>!career.lineup.includes(p.id)),7,career.formation)}:bestLineup(career.clubId,formation,true),slots=slotsFor(formation),changes=picks.lineup.flatMap((id,i)=>{const old=career.lineup[i],p=player(id),previous=player(old);if(id===old&&formation===career.formation)return [];const reason=!p?'No eligible player available.':positionRatio(p,slots[i])<.75?'No suitable cover; this uses an unfamiliar position.':!previous?'Fill the vacant place.':!eligible(old)?'Replace an injured or suspended player.':formation!==career.formation?'Suitable option for the proposed formation.':playerFitness(old)<80&&playerFitness(id)>playerFitness(old)?'Fitter available alternative.':positionRatio(previous,slots[i])<.75?'Improve positional suitability.':'Balance effective ability and condition.';return [{id,old,pos:slots[i],reason}]});const all=[...picks.lineup,...picks.bench],valid=picks.lineup.length===11&&picks.bench.length===7&&all.every(id=>id&&eligible(id))&&new Set(all).size===18;return {scope,plan,formation,picks,changes,valid}}
 function selectionPreviewPanel(){if(!selectionPreview)return '';const a=selectionProposal(selectionPreview),added=a.picks.bench.filter(id=>id&&!career.bench.includes(id));return `<div class="overlay selection-preview-overlay" role="dialog" aria-modal="true" aria-label="Assistant selection"><div class="modal"><button class="panel-close" data-action="close-selection" aria-label="Close assistant selection">×</button><h2>Assistant selection</h2><p class="compact-note">${a.formation} · ${a.plan?`${a.plan.style} · ${a.plan.order}. ${html(a.plan.reason)}`:a.scope==='rotation'?'Changes only starters flagged by the workload / condition review where a suitable fitter replacement is available. Bench cover is rebuilt.':'Balances positional ability and condition. Injured and suspended players are excluded.'} Your selection changes only when you apply it.</p>${a.scope!=='bench'?`<div class="selection-suggestions">${a.changes.map(x=>`<div><b class="${x.id?'suit-'+suitabilityColour(player(x.id),x.pos):'suit-red'}">${x.pos} · ${html(player(x.id)?.name||'Vacant')}</b><small>${x.old?`Replaces ${html(player(x.old)?.name||'vacant')} · `:''}${html(x.reason)}${x.id?` ${player(x.id).overall} OVR · ${playerFitness(x.id)}% CND`:''}</small></div>`).join('')||'<p>No XI changes recommended.</p>'}</div>`:''}<h3>Bench cover</h3><p class="compact-note">Goalkeeper, defensive, midfield and attacking cover where available. ${added.length?'New selections: '+added.map(id=>html(player(id)?.name||'Vacant')).join(', ')+'.':'No changes to the substitutes.'}</p><details><summary>Full proposed XI & bench</summary>${compactPlayers(a.picks.lineup,{positions:slotsFor(a.formation)})}<p class="compact-note">Bench: ${a.picks.bench.map(id=>html(player(id)?.name||'Vacant')).join(' · ')}</p></details>${!a.valid?'<p class="decision-alert">There are not enough eligible players to fill all 18 places. Review the squad manually.</p>':''}<div class="modal-actions"><button class="btn primary" data-action="apply-selection" ${!a.valid?'disabled':''}>Apply ${a.scope==='bench'?'bench':'selection'}</button><button class="btn" data-action="close-selection">Keep my selection</button></div></div></div>`}
 function preMatchBrief(){if(!match)return '';const opponent=opposition(match,career.clubId),shape=clubShape(opponent),style=clubStyle(opponent),plan=matchPlan(style,shape),pool=squadPlayers(career.clubId),unavailable=pool.filter(p=>!eligible(p.id)),slots=slotsFor(career.formation),unsuited=career.lineup.map((id,i)=>({p:player(id),pos:slots[i]})).filter(x=>x.p&&positionRatio(x.p,x.pos)<.75),tired=career.lineup.map(player).filter(p=>p&&playerFitness(p.id)<80),cover=squadCover(career,pool,slots),opponentMissing=squadPlayers(opponent).filter(p=>!eligible(p.id)),lineup=bestLineup(opponent,shape).lineup.map(player).filter(Boolean),threats=lineup.filter(p=>['ST','LW','RW','AM'].includes(p.primary)).sort((a,b)=>scoutEstimate(b,career.scoutingFunding,scoutKey(opponent)).centre-scoutEstimate(a,career.scoutingFunding,scoutKey(opponent)).centre).slice(0,2);return `<details class="prematch-brief" ${preMatchBriefOpen?'open':''}><summary>Match briefing · ${shape} · ${validLineup()?'XI & bench ready':'Lineup needs changes'}</summary>${formationComparison()}<div class="brief-grid"><section><h3>Opponent · ${html(clubName(opponent))}</h3><p>${shape} · ${html(style)} · ${SCOUT_LEVELS[career.scoutingFunding||0].name} estimates.</p><p><b>Threats:</b> ${threats.map(p=>html(p.name)+' ('+p.primary+', '+scoutRating(p,opponent)+')').join(' · ')||'No clear attacking standout.'}</p><p><b>Unavailable:</b> ${opponentMissing.map(p=>html(p.name)+' · '+clubAvailability(p.id)).join('; ')||'None reported.'}</p><h3>Suggested plan</h3><p>${plan.formation} · ${plan.style} · ${plan.order}</p><p>${html(plan.reason)}</p><small>Advice is not applied automatically. Use players suited to the suggested roles.</small><button class="btn slim" data-action="selection-preview" data-scope="plan">Suggested plan →</button></section><section><h3>Your readiness · ${career.formation}</h3><button class="btn slim" data-action="selection-preview" data-scope="xi">Suggested XI →</button><p><b>Unavailable:</b> ${unavailable.map(p=>html(p.name)+' · '+clubAvailability(p.id)).join('; ')||'None.'}</p><p><b>Condition below 80%:</b> ${tired.map(p=>html(p.name)+' '+playerFitness(p.id)+'%').join(', ')||'None in the XI.'}</p><p><b>Unfamiliar positions:</b> ${unsuited.map(x=>html(x.p.name)+' at '+x.pos).join(', ')||'None in the XI.'}</p><p>${cover.filled}/${cover.total} places can be filled by different suitable available players. ${!validLineup()?'Replace unavailable players and check all 18 selections before kick-off.':'Your XI and seven substitutes are eligible.'}</p></section></div>${matchOpponentPanel()}</details>`}
@@ -1095,10 +1586,21 @@ function rumourMill(){
  return `<details class="cl-help"><summary style="min-height:44px;padding:.65rem 10px;cursor:pointer">Rumour Mill${relevant?' · '+relevant+' at your club':stories.length?' · '+stories.length:''}</summary>${stories.length?stories.slice(0,5).map(card).join(''):'No fresh links. Check back as the season unfolds.'}${stories.length>5?'<details><summary style="padding:.8rem 0">More stories</summary>'+stories.slice(5).map(card).join('')+'</details>':''}</details>`;
 }
 
+function transferDesk(){
+ const open=(career.offers||[]).filter(o=>['pending','new','counter'].includes(o.status));
+ const replies=(career.news||[]).filter(n=>n.kind==='offer'&&n.clubId===career.clubId&&n.date>=addDays(career.date,-30)&&
+ (n.counterReply||/your counter proposal/i.test(n.text))).slice(-5).reverse();
+ if(!open.length&&!replies.length)return '';
+ return `<section class="bid-desk"><h3>Transfer desk</h3>${open.map(o=>{
+ const waiting=o.status==='pending';
+ const label=waiting?'Awaiting reply':o.incoming?'Signing decision':o.counterSent?'Fee agreed · confirm sale':'Offer to review';
+ return `<article><strong>${html(player(o.id)?.name||'Player')} · ${fmtMoney(o.fee)}</strong><div>${html(clubName(o.clubId))} · ${label}</div>${waiting?'<small>Reply expected '+fmtDate(addDays(o.counterSent||career.date,1))+'</small>':`<button class="btn slim" data-action="review-offer" data-id="${html(o.id)}" data-club="${html(o.clubId)}">Review offer</button>`}</article>`;
+ }).join('')}${replies.map((n,i)=>`<details ${i?'':'open'}><summary>${fmtDate(n.date)} · ${html(player(n.playerId)?.name||'Counteroffer')} · ${n.counterReply==='accepted'||/accepted your counter proposal/i.test(n.text)?'Fee accepted':'Declined'}</summary><p>${html(n.text)}</p></details>`).join('')}</section>`;
+}
 function transfersSection(){
  career.hotList??=[];
  const my=squadPlayers(career.clubId).sort((a,b)=>b.overall-a.overall);
- return `${marketStrip(career.date)}${marketNeeds()}${rumourMill()}<details class="cl-help"><summary>Making an offer</summary><p>Scout the division, inquire about availability, and negotiate a fee. Clubs can accept, reject or counter an offer.</p></details>${recruitmentPanel()}<h3>Transfer proposals</h3><div class="list">${career.offers.filter(o=>o.status==='new'||o.status==='counter').map(o=>`<div class="transfer-row transfer-proposal"><span><b>${html(player(o.id).name)}</b><small>${o.incoming?'Your bid to '+html(clubName(o.clubId)):html(clubName(o.clubId))+' bid'} · ${fmtMoney(o.fee)} ${o.status==='counter'?'counteroffer':'offer'}</small><small class="proposal-profile">${o.incoming?scoutSigningProfile(player(o.id)):transferProfile(player(o.id))}</small></span><div class="proposal-actions"><button class="btn slim primary" data-action="accept-offer" data-id="${o.id}" data-club="${o.clubId}">Accept</button><button class="btn slim" data-action="review-offer" data-id="${o.id}" data-club="${o.clubId}">Review</button><button class="btn slim ghost" data-action="reject-offer" data-id="${o.id}" data-club="${o.clubId}">Reject</button></div></div>`).join('')||'<div class="empty-note">No proposals waiting.</div>'}</div><details class="transfer-listing"><summary>Your squad · ${my.length} players · transfer listing</summary><div class="transfer-list">${my.map(p=>`<div class="transfer-row"><span><b>${namedPlayer(p)}</b><small>${roleTags(p)} · ${p.overall} OVR · value ${fmtMoney(transferValue(p))}</small></span><button class="btn slim ${career.transferList.includes(p.id)?'selected':''}" data-action="list-player" data-id="${p.id}">${career.transferList.includes(p.id)?'Listed ✓':'List'}</button></div>`).join('')}</div></details>${transferSearchPanel()}`;
+ return `${marketStrip(career.date)}${transferDesk()}${marketNeeds()}${rumourMill()}<details class="cl-help"><summary>Making an offer</summary><p>Scout the division, inquire about availability, and negotiate a fee. Clubs can accept, reject or counter an offer.</p></details>${recruitmentPanel()}<h3>Transfer proposals</h3><div class="list">${career.offers.filter(o=>o.status==='new'||o.status==='counter').map(o=>`<div class="transfer-row transfer-proposal"><span><b>${html(player(o.id).name)}</b><small>${o.incoming?'Your bid to '+html(clubName(o.clubId)):html(clubName(o.clubId))+' bid'} · ${fmtMoney(o.fee)} ${o.status==='counter'?'counteroffer':'offer'}</small><small class="proposal-profile">${o.incoming?scoutSigningProfile(player(o.id)):transferProfile(player(o.id))}</small></span><div class="proposal-actions"><button class="btn slim primary" data-action="accept-offer" data-id="${o.id}" data-club="${o.clubId}">Accept</button><button class="btn slim" data-action="review-offer" data-id="${o.id}" data-club="${o.clubId}">Review</button><button class="btn slim ghost" data-action="reject-offer" data-id="${o.id}" data-club="${o.clubId}">Reject</button></div></div>`).join('')||'<div class="empty-note">No proposals waiting.</div>'}</div><details class="transfer-listing"><summary>Your squad · ${my.length} players · transfer listing</summary><div class="transfer-list">${my.map(p=>`<div class="transfer-row"><span><b>${namedPlayer(p)}</b><small>${roleTags(p)} · ${p.overall} OVR · value ${fmtMoney(transferValue(p))}</small></span><button class="btn slim ${career.transferList.includes(p.id)?'selected':''}" data-action="list-player" data-id="${p.id}">${career.transferList.includes(p.id)?'Listed ✓':'List'}</button></div>`).join('')}</div></details>${transferSearchPanel()}`;
 }
 function kitAsset(team,keeper=false,away=false){if(club(team)?.foreign)return europeanKit(club(team),keeper,away);return `assets/kits/kit-shirt-${club(team)?.kitIndex||1}-${keeper?2:away?1:0}.svg`;}
 function shirt(p,compact=false){const team=p?owner(p.id):career?.clubId||setup.clubId,away=!!match&&team===match.away;return `<span class="shirt period-shirt ${compact?'shirt-small':''}"><img src="${kitAsset(team,p?.primary==='GK',away)}" alt="" aria-hidden="true"><b>${p?html(p.number):'–'}</b></span>`;}
@@ -1562,7 +2064,7 @@ function resolveTransfer(id,newClub,fee,terms){
  if(newClub===career.clubId&&career.balance<fee){toast('Your club cannot afford that fee.');return;}
 
  const p=player(id),oldClub=owner(id);if(career.futureTransfers?.some(x=>x.id===id&&x.status==='agreed')){toast('This player has an agreed future move.');return;}if(p?.academy){toast('Permanently promote this youth player before a transfer.');return;}if(!p||!oldClub||oldClub===newClub||playerState(id).retired)return;
- if(career.loans[id]){toast('A season loan must finish before a permanent transfer.');return}if(newClub===career.clubId&&!canRegister(career,source,p)){toast('All 30 active squad places are occupied.');return}
+ if(career.loans[id]){toast('A season loan must finish before a permanent transfer.');return}if(newClub===career.clubId&&!canRegister(career,source,p)){toast('All active squad places are occupied.');return}
  if(newClub===career.clubId){const stance=sellingPosition(p);if(stance.blocked||fee<stance.askingPrice){toast(stance.blocked?stance.reason:'The club asking price has changed. Review the transfer again.');return;}}
  let buyerTerms=null;if(oldClub===career.clubId&&newClub!==career.clubId){const interest=buyerAssessment(career,source,p,newClub,fee);if(!interest.acceptable){const offer=career.offers.find(o=>o.id===id&&o.clubId===newClub&&!o.incoming&&['new','counter'].includes(o.status));if(offer){offer.status='rejected';offer.feedback=interest.reason;save();render();}toast(interest.reason);return;}buyerTerms={wage:interest.wage,years:3};}
  settleClubFee(career,source,oldClub,newClub,fee);
@@ -1937,7 +2439,7 @@ function reportStatistics(r){
 }
 function reportHeadline(r){const best=r.playerOfMatch||r.performances.slice().sort((a,b)=>b.rating-a.rating)[0];return `${r.replayRequired?`<p class="decision-note">Replay arranged: ${fmtDate(r.replayDate)}.</p>`:r.decision&&r.decision!=='full time'?`<p class="decision-note">Decided by ${html(r.decision)}${r.penalties?' · '+r.penalties.home+'–'+r.penalties.away+' on penalties':''}.</p>`:''}<p class="report-highlight">${best?(r.playerOfMatch?'Player of the match: ':'Your standout: ')+html(player(best.id)?.name)+(best.clubId?' ('+html(clubName(best.clubId))+')':'')+' · '+Number(best.rating).toFixed(1):''}${r.home?' · '+Math.round(r.attendance/(r.usableCapacity||myClub().capacity)*100)+'% of available seats filled':''}</p>`}
 function matchOverlay(includeGround=true){
- if(match.phase==='live'&&match.pitch)return '<div class="career-pitch-overlay" role="dialog" aria-modal="true" aria-label="Career pitch match"><iframe data-career-pitch title="Career pitch match" src="match-lab.html?career=1&amp;v=1.248.0"></iframe></div>';
+ if(match.phase==='live'&&match.pitch)return '<div class="career-pitch-overlay" role="dialog" aria-modal="true" aria-label="Career pitch match"><iframe data-career-pitch title="Career pitch match" src="match-lab.html?career=1&amp;v=1.254.0"></iframe></div>';
  const other=opposition(match,career.clubId),home=match.home===career.clubId;
  let body='';
  if(match.phase==='choice'&&!isStreamlined())body=`<span class="eyebrow date-pill ${Date.now()<dateFlashUntil?'date-flash':''}">${match.kind==='cup'?cupStage(match):match.friendly?'Pre-season friendly':'Matchday'} / ${fmtDate(career.date)} · ${career.time}</span><h2>${match.neutral?(match.kind==='cup'?cupStage(match)+' · ':'Neutral playoff final · '):match.friendly?'Friendly · ':''}${match.neutral?html(matchVenue().name):home?'Home at '+html(matchVenue().name):'Away at '+html(matchVenue().name)}</h2><div class="scoreline"><span>${html(clubName(match.home))}</span><strong>v</strong><span>${html(clubName(match.away))}</span></div>${!career.matchday?fixtureDayMarkup(match.fixtureDate):''}${matchReadinessBrief()}${isStreamlined()?'':preMatchBrief()}<p>Watch or simulate. Choose who handles injuries, cards and subs.</p><label class="assistant-choice"><input type="checkbox" data-assistant-choice ${match.assistant?'checked':''}> Delegate in-match decisions to assistant manager</label>${!validLineup()?'<div class="empty-note">Your XI or bench needs an available replacement. Auto pick an available side or review it before kick-off.</div>':''}<div class="modal-actions"><button class="btn primary arrow" data-action="watch-match">Watch match</button>${pitchCommentaryChoice()}<button class="btn" data-action="simulate-match" ${!validLineup()?'disabled':''}>Simulate</button><button class="btn" data-action="auto-lineup">Auto pick available XI</button><button class="btn ghost" data-action="close-choice">Back to club</button></div>`;
@@ -2206,7 +2708,7 @@ root.addEventListener('click',event=>{
  else if(action==='review-offer'){transferReview=career.offers.find(o=>o.id===el.dataset.id&&o.clubId===el.dataset.club&&['new','counter'].includes(o.status))||null;render()}
  else if(action==='close-transfer-review'){transferReview=null;render()}
  else if(action==='submit-bid'){const p=player(el.dataset.id),o=transferReview;if(!validIncomingQuote(o,p)){toast('Agree personal terms before confirming a signing.');return;}const terms=o.personalTerms,fee=estimatedBid(p,career),stance=sellingPosition(p);if(stance.blocked){toast(stance.reason);return;}if(owner(p.id)!==o.clubId||career.loans[p.id]){toast('The player is no longer available on these terms.');return;}if(career.balance<fee||!canRegister(career,source,p)){toast('Check the transfer fee and an available squad place.');return;}transferReview=null;if(stance.multiplier>1){const requested=Math.round(fee*stance.multiplier/10000)*10000;let offer=career.offers.find(x=>x.id===p.id&&x.incoming&&x.status==='counter');if(!offer){offer={id:p.id,clubId:owner(p.id),fee:requested,status:'counter',incoming:true};career.offers.push(offer);}else offer.fee=requested;offer.personalTerms=terms;career.news.push({date:career.date,kind:'offer',playerId:p.id,clubId:career.clubId,text:`${clubName(owner(p.id))}: ${stance.reason} Asking ${fmtMoney(requested)} for ${p.name}.`});transferReview=offer;save();render();}else resolveTransfer(p.id,career.clubId,fee,terms);}
- else if(['accept-offer','counter-offer','reject-offer'].includes(action)){const id=el.dataset.id,clubId=el.dataset.club,o=career.offers.find(x=>x.id===id&&x.clubId===clubId&&(x.status==='new'||x.status==='counter'));if(!o)return;if(action==='accept-offer'&&(o.incoming||o.pull||career.offers.some(x=>x!==o&&x.id===id&&x.status==='new'))&&!el.dataset.confirm&&transferReview!==o){transferReview=o;render();return}if(action==='reject-offer'){transferReview=null;declineBid(career,source,o);save();render();return}if(action==='counter-offer'){if(o.incoming){toast('The selling club is waiting on your decision.');return}const fee=Number(root.querySelector('[data-counter-fee]')?.value||Math.round(o.fee*1.2/10000)*10000);if(!Number.isFinite(fee)||fee<o.fee){toast('Enter a counter-offer at least as high as the current offer.');return}o.fee=Math.round(fee/1000)*1000;transferReview=null;o.status='pending';save();render();toast(`Counter proposal sent: ${fmtMoney(o.fee)}.`);return}if(o.incoming){if(!validIncomingQuote(transferReview,player(id))){toast('Agree personal terms before confirming a signing.');return;}const terms=transferReview.personalTerms;if(owner(id)!==o.clubId){toast('This player has moved clubs. Please make a new enquiry.');return;}const stance=sellingPosition(player(id));if(stance.blocked){toast(stance.reason);return}if(o.fee<stance.askingPrice){o.fee=stance.askingPrice;transferReview=o;save();render();toast('Selling club terms updated. Review the fee before confirming.');return;}if(owner(id)!==o.clubId){toast('This player has moved clubs. Please make a new enquiry.');return}if(career.balance<o.fee){toast('Your club cannot afford that fee.');return}if(!canRegister(career,source,player(id))){toast('All 30 active squad places are occupied.');return}transferReview=null;resolveTransfer(id,career.clubId,o.fee,terms)}else{if(squadPlayers(career.clubId).length<=18){toast('Keep at least 18 players in your squad.');return}transferReview=null;resolveTransfer(id,clubId,o.fee)}}
+ else if(['accept-offer','counter-offer','reject-offer'].includes(action)){const id=el.dataset.id,clubId=el.dataset.club,o=career.offers.find(x=>x.id===id&&x.clubId===clubId&&(x.status==='new'||x.status==='counter'));if(!o)return;if(action==='accept-offer'&&(o.incoming||o.pull||career.offers.some(x=>x!==o&&x.id===id&&x.status==='new'))&&!el.dataset.confirm&&transferReview!==o){transferReview=o;render();return}if(action==='reject-offer'){transferReview=null;declineBid(career,source,o);save();render();return}if(action==='counter-offer'){if(o.incoming){toast('The selling club is waiting on your decision.');return}const fee=Number(root.querySelector('[data-counter-fee]')?.value||Math.round(o.fee*1.2/10000)*10000);if(!Number.isFinite(fee)||fee<o.fee){toast('Enter a counter-offer at least as high as the current offer.');return}o.fee=Math.round(fee/1000)*1000;transferReview=null;o.counterSent=career.date;o.status='pending';save();render();toast(`Counter sent · ${fmtMoney(o.fee)}. Check Transfers on ${fmtDate(addDays(career.date,1))}.`);return}if(o.incoming){if(!validIncomingQuote(transferReview,player(id))){toast('Agree personal terms before confirming a signing.');return;}const terms=transferReview.personalTerms;if(owner(id)!==o.clubId){toast('This player has moved clubs. Please make a new enquiry.');return;}const stance=sellingPosition(player(id));if(stance.blocked){toast(stance.reason);return}if(o.fee<stance.askingPrice){o.fee=stance.askingPrice;transferReview=o;save();render();toast('Selling club terms updated. Review the fee before confirming.');return;}if(owner(id)!==o.clubId){toast('This player has moved clubs. Please make a new enquiry.');return}if(career.balance<o.fee){toast('Your club cannot afford that fee.');return}if(!canRegister(career,source,player(id))){toast('All active squad places are occupied.');return}transferReview=null;resolveTransfer(id,career.clubId,o.fee,terms)}else{if(squadPlayers(career.clubId).length<=18){toast('Keep at least 18 players in your squad.');return}transferReview=null;resolveTransfer(id,clubId,o.fee)}}
  else if(action==='medical-invest'){const kind=el.dataset.kind,level=career.medical[kind],cost=(level+1)*(kind==='prevention'?150000:120000);if(!['prevention','recovery'].includes(kind)||level>=3||career.balance<cost)return;career.balance-=cost;career.medical[kind]++;career.news.push({date:career.date,action:'finances',text:`Medical ${kind} funded to level ${career.medical[kind]} for ${fmtMoney(cost)}.`});outcomeCard={title:kind==='prevention'?'Injury prevention improved':'Recovery support improved',rows:[['New level',career.medical[kind]+'/3'],['One-off cost',fmtMoney(cost)],['Remaining balance',fmtMoney(career.balance)]],note:'The benefit applies to future injury handling.'};save();render()}
  else if(action==='toggle-squad-list'){if(el.dataset.list==='bench')benchExpanded=!benchExpanded;else reservesExpanded=!reservesExpanded;career.ui={...career.ui,benchExpanded,reservesExpanded};save();render()}
  else if(action==='close-table'){postMatchTable=false;section='hub';careerPanelOpen=true;save();render()}
@@ -2429,7 +2931,7 @@ function expectationsCard(){
 
 function friendlyInvitationsPanel(){const invites=(career.friendlyInvitations||[]).filter(x=>x.status==='offered'&&x.date>=career.date);if(!invites.length)return '';return `<section class="friendly-invitations"><h3>Pre-season invitations</h3>${invites.map(f=>{const estimate=friendlyEstimate(career,myClub(),f);return `<article class="friendly-invitation"><b>${html(clubName(f.opponent))} · ${f.home?'Home':'Away'}</b><p>${fmtDate(f.date)} · 15:00 · Friendly</p><small>${f.home?'Estimated net match income '+fmtMoney(estimate.income):'Travel cost '+fmtMoney(estimate.travel)} · Condition and injury risk apply</small><div class="friendly-actions"><button class="btn slim" data-action="accept-friendly" data-id="${f.id}">Accept</button><button class="btn slim ghost" data-action="decline-friendly" data-id="${f.id}">Decline</button></div></article>`}).join('')}</section>`;}
 
-function beginNextSeason(){settleOtherFixtures();if(!seasonReady(career)||nextFixture()||match||postMatchTable){toast('Complete all divisions, playoffs and cup competitions first. Advance time from Home.');return;}const seasonEnd=Number(career.seasonStart.slice(0,4))+1;const restart=seasonEnd+(scottishClub(career.clubId)?'-07-27':'-08-03');if(career.clubLife.bookings.some(b=>b.status==='accepted'&&bookingWindow(b).end>=restart)){toast('Complete or cancel stadium bookings that extend into the new season first.');return}save();career.ui.seasonReview??={season:career.season,open:false};career.ui.seasonReview.open=false;updateExpectations(career,ownLeague(),standings());const year=Number(career.seasonStart.slice(0,4))+1;for(const p of career.prospects.filter(p=>p.calledUp))returnProspect(career,source,p.id);settleClubLifeOffSeason(restart);settleOffSeason(restart);career.clQualified=clQualified(career,source,year);career.ucQualified=ucQualified(career,source,year,career.clQualified);career.news.push({date:restart,kind:'europe-qualification',important:true,text:career.clQualified.includes(career.clubId)?'Your club qualify for next season’s Champions League.':career.ucQualified.clubs.includes(career.clubId)?'Your club qualify for next season’s UEFA Cup through '+career.ucQualified.routes[career.clubId]+'.':'European qualification is confirmed for next season.',action:career.clQualified.includes(career.clubId)?CL_ID:UC_ID});rolloverDivisions(career,source,clubName);rolloverDevelopment(career,source,restart);initialiseFreeAgents(career,source);settleFutureTransfers();refreshAIFunding(career,source);browsedDivision=null;clubWageOutlook(career,source);resetTrainingSeason();resetSeasonCards(career);career.scoutingFunding=0;advanceConstruction(career);career.schedule=scheduleSeason(year);rolloverCup(career,source,clubName);rolloverFA(career,source);rolloverCL(career,source);rolloverUC(career,source);career.cupStats={};career.cupPlayedFor={};career.faStats={};career.faPlayedFor={};career.matchday=null;career.matchdaySeen=[];cupSelectedRound=null;offerFriendlies(career,source);calendarMonth=null;calendarDay=null;career.reports=[];for(const promise of Object.values(career.squadRoles||{})){promise.fromReport=0;promise.lastReviewed=0;}career.offers=[];updateExpectations(career,ownLeague(),standings());career.time='09:00';career.transferList=career.transferList.filter(id=>!career.players[id]?.retired);const picks=bestLineup(career.clubId,career.formation);career.lineup=picks.lineup;career.bench=picks.bench;developmentDay(career,source,nextFixture());trainingDay(career,source,nextFixture());prepareScoutingReport();prepareManagementReminders();drawFlowOpen=false;career.ui.ownerWelcome={open:true,visited:[],dismissed:false};initialiseNationalities(career,source);applyRealNames(source,realNamesEnabled());initialiseManagers(career,source);applyHistoricalManagers(career,realNamesEnabled());initialiseAIFunding(career);refreshMedia(career,source);if(isStreamlined())initialiseStreamlined(true);initialisePlayerProgress(career,source);section='hub';sub='lineup';save();render()}
+function beginNextSeason(){settleOtherFixtures();if(!seasonReady(career)||nextFixture()||match||postMatchTable){toast('Complete all divisions, playoffs and cup competitions first. Advance time from Home.');return;}const seasonEnd=Number(career.seasonStart.slice(0,4))+1;const restart=seasonEnd+(scottishClub(career.clubId)?'-07-27':'-08-03');if(career.clubLife.bookings.some(b=>b.status==='accepted'&&bookingWindow(b).end>=restart)){toast('Complete or cancel stadium bookings that extend into the new season first.');return}save();career.ui.seasonReview??={season:career.season,open:false};career.ui.seasonReview.open=false;updateExpectations(career,ownLeague(),standings());const year=Number(career.seasonStart.slice(0,4))+1;for(const p of career.prospects.filter(p=>p.calledUp))returnProspect(career,source,p.id);settleClubLifeOffSeason(restart);settleOffSeason(restart);career.clQualified=clQualified(career,source,year);career.ucQualified=ucQualified(career,source,year,career.clQualified);career.news.push({date:restart,kind:'europe-qualification',important:true,text:career.clQualified.includes(career.clubId)?'Your club qualify for next season’s Champions League.':career.ucQualified.clubs.includes(career.clubId)?'Your club qualify for next season’s UEFA Cup through '+career.ucQualified.routes[career.clubId]+'.':'European qualification is confirmed for next season.',action:career.clQualified.includes(career.clubId)?CL_ID:UC_ID});rolloverDivisions(career,source,clubName);rolloverDevelopment(career,source,restart);initialiseFreeAgents(career,source);settleFutureTransfers();refreshAIFunding(career,source);browsedDivision=null;clubWageOutlook(career,source);resetTrainingSeason();resetSeasonCards(career);career.scoutingFunding=0;advanceConstruction(career);career.schedule=scheduleSeason(year);rolloverCup(career,source,clubName);rolloverFA(career,source);rolloverCL(career,source);rolloverUC(career,source);career.cupStats={};career.cupPlayedFor={};career.faStats={};career.faPlayedFor={};career.matchday=null;career.matchdaySeen=[];cupSelectedRound=null;offerFriendlies(career,source);calendarMonth=null;calendarDay=null;career.reports=[];for(const promise of Object.values(career.squadRoles||{})){promise.fromReport=0;promise.lastReviewed=0;}career.offers=[];updateExpectations(career,ownLeague(),standings());career.time='09:00';career.transferList=career.transferList.filter(id=>!career.players[id]?.retired);const picks=bestLineup(career.clubId,career.formation);career.lineup=picks.lineup;career.bench=picks.bench;developmentDay(career,source,nextFixture());trainingDay(career,source,nextFixture());prepareScoutingReport();prepareManagementReminders();drawFlowOpen=false;career.ui.ownerWelcome={open:true,visited:[],dismissed:false};initialiseNationalities(career,source);applyRealNames(source,realNamesEnabled());translateNameText=nameTranslator(source);initialiseManagers(career,source);applyHistoricalManagers(career,realNamesEnabled());initialiseAIFunding(career);refreshMedia(career,source);if(isStreamlined())initialiseStreamlined(true);initialisePlayerProgress(career,source);section='hub';sub='lineup';save();render()}
 function settleOffSeason(newStart){const start=career.date;let wages=0,income=0,weeks=0,payrollTotal=0,costTotal=0;for(let date=addDays(start,1);date<=newStart;date=addDays(date,1)){career.date=date;advanceClubInvestments(career);settleFutureTransfers();processLoanReports();worldTransferDay(career,source);if(new Date(date+'T12:00:00Z').getUTCDay()===1){const payroll=weeklyWages(),commercial=commercialIncome(career,myClub()),costs=runningCosts(myClub(),career);wages+=payroll+costs;payrollTotal+=payroll;costTotal+=costs;income+=commercial;weeks++;career.balance+=commercial-payroll-costs;}if(addDays(date,1).slice(0,7)!==date.slice(0,7))runManagerDay(false);}career.date=start;if(weeks)career.news.push({date:newStart,kind:'offseason-finance',amount:wages,payroll:payrollTotal,runningCosts:costTotal,weeks,commercial:income,balance:career.balance,text:`Off-season accounts: ${weeks} payrolls, ${fmtMoney(wages)} wages and running costs; ${fmtMoney(income)} commercial income. Net ${income>=wages?'+':'−'}${fmtMoney(Math.abs(income-wages))}.`});const elapsed=Math.round((Date.parse(newStart)-Date.parse(start))/86400000);for(const state of Object.values(career.players)){state.injuryDays=Math.max(0,(state.injuryDays||0)-elapsed);if(!state.injuryDays)state.injuryType=null;}}
 
 
@@ -2651,7 +3153,7 @@ function streamAssistantRoutines(){
 function streamCollectDecisions(){
  collectStadiumReviews();
  const st=streamState();
- for(const o of career.offers||[])if(['new','counter'].includes(o.status))streamEnqueue('offer',`offer:${o.id}:${o.clubId}:${o.fee}:${o.status}`,o.incoming?'Signing decision':'Transfer offer',{playerId:o.id,clubId:o.clubId,fee:o.fee,incoming:!!o.incoming,urgent:true});
+ for(const o of career.offers||[])if(['new','counter'].includes(o.status))streamEnqueue('offer',`offer:${o.id}:${o.clubId}:${o.fee}:${o.status}${o.counterSent?'@'+o.counterSent:''}`,o.incoming?'Signing decision':o.counterSent?'Counter accepted · confirm sale':'Transfer offer',{playerId:o.id,clubId:o.clubId,fee:o.fee,incoming:!!o.incoming,urgent:true});
  for(let i=st.newsCursor;i<career.news.length;i++){const n=career.news[i];if(['injury','suspension'].includes(n.kind)&&n.clubId===career.clubId&&career.reports.at(-1)?.date!==n.date)streamEnqueue('injury','availability:'+i,'Squad availability changed',{playerId:n.playerId,text:n.text,urgent:career.lineup.includes(n.playerId)});}
  st.newsCursor=career.news.length;
  if(career.balance<0)streamEnqueue('finance','finance:'+career.date.slice(0,7),'Club balance needs attention',{urgent:true});
@@ -2693,7 +3195,8 @@ function elsewhereDigest(){
   if(used.has(x.home)||used.has(x.away))continue;
   picks.push(x);used.add(x.home);used.add(x.away);if(picks.length===3)break;
  }
- return picks.length?`<details class="desk-fold"><summary>Elsewhere this week · ${picks.length}</summary>${picks.map(x=>`<article class="desk-item"><small>${fmtDate(x.date)} · ${x.label}</small><strong>${html(clubName(x.home))} ${x.h}–${x.a} ${html(clubName(x.away))}</strong></article>`).join('')}</details>`:'';
+ const deals=(career.news||[]).filter(n=>n.kind==='world-transfer'&&n.important&&n.date>=cutoff&&n.date<=career.date&&n.clubId!==career.clubId).slice(-2).reverse();
+ return picks.length+deals.length?`<details class="desk-fold"><summary>Elsewhere this week · ${picks.length+deals.length}</summary>${picks.map(x=>`<article class="desk-item"><small>${fmtDate(x.date)} · ${x.label}</small><strong>${html(clubName(x.home))} ${x.h}–${x.a} ${html(clubName(x.away))}</strong></article>`).join('')}${deals.map(n=>`<article class="desk-item"><small>${fmtDate(n.date)} · Transfers</small>${html(n.text)}</article>`).join('')}</details>`:'';
 }
 function streamNextStop(target=null){
  return streamPending().find(d=>!calendarSkipDecision(d)&&(target||streamState().pauseSuggestions||!streamRoutine(d)));
@@ -2704,7 +3207,7 @@ function streamSetSummary(){
  const items=[],seen=new Set();
  for(const n of fresh){
   if(!n.text||n.clubId&&n.clubId!==career.clubId&&!n.reportDate&&(!n.playerId||owner(n.playerId)!==career.clubId))continue;
-  if(!isClubNews(n)&&!['wages','commercial','contract-renewal','training','development','youth'].includes(n.kind))continue;
+  if(!isClubNews(n)&&!['player-role','wages','commercial','contract-renewal','training','development','youth'].includes(n.kind))continue;
   if(n.kind==='manager-media'&&n.mediaKey&&career.managerMedia?.events?.some(e=>e.key===n.mediaKey&&e.status!=='pending')&&n.text.includes('press ask'))continue;
   const key=n.date+'|'+n.text;
   if(seen.has(key))continue;
@@ -2837,7 +3340,7 @@ function streamlinedTeamControls(inModal=false){
  </details>
 `;
 }
-function teamExtras(inModal){return ` ${inModal?'':`<details class="squad-planning-links"><summary>Development &amp; succession</summary>
+function teamExtras(inModal){return `${inModal?"":dressingRoomWatch()} ${inModal?'':`<details class="squad-planning-links"><summary>Development &amp; succession</summary>
   <button class="btn slim" data-action="route" data-section="squad" data-sub="succession">Succession plan</button>
   <button class="btn slim" data-action="open-development">Player development</button>
   <button class="btn slim" data-action="open-youth">Youth prospects</button>
@@ -2875,7 +3378,7 @@ function streamlinedWorkspace(){workspaceTabs='';let content='',label='Club';if(
  else{content=`<div class="desk-tabs"><button class="btn slim" data-action="stream-pending">Decisions</button><button class="btn slim" data-action="stream-summary">Club news</button></div>${constructionStatus()}${boardHub()}${expectationsCard()}${squadPlanningPanel(true)}${leagueSituationPanel()}${routeCard('Finances & funding','finances','lineup')}${routeCard('Contracts & renewals','finances','contracts')}${routeCard('Match-week planner','organiser','week-plan')}${routeCard('League newsroom','organiser','news')}${routeCard('Season stories','organiser','stories')}${routeCard('Club records & history','organiser','club-history')}${routeCard('Season review archive','organiser','season-review')}<button class="btn slim" data-action="stadium-planning">Stadium planning →</button>${!nextFixture()&&seasonReady(career)?'<button class="btn primary" data-action="season-summary">Review season</button>':''}`;}
  return `<div class="workspace-head"><strong>${label}</strong>${section==='organiser'?workspaceTabs:''}${career.ui.ownerWelcome?.returnTo?'<button class="btn slim" data-action="welcome-back">← Briefing</button>':''}<button class="workspace-close" data-action="close-workspace" aria-label="Return to club" title="Return to club">×</button></div><div class="workspace-body" data-rotation-scroll="workspace-${section}-${sub}">${calendarJourneyCard()}${content}</div>`;
 }
-function streamlinedMarket(){return `<button class="btn slim" data-action="destination" data-destination="team">← Team</button>${marketStrip(career.date)}${marketNeeds()}${rumourMill()}<button class="btn slim" data-action="route" data-section="squad" data-sub="planning">Squad priorities</button>${recruitmentPanel()}${transferSearchPanel()}${loanManagementPanel()}`;}
+function streamlinedMarket(){return `<button class="btn slim" data-action="destination" data-destination="team">← Team</button>${marketStrip(career.date)}${transferDesk()}${marketNeeds()}${rumourMill()}<button class="btn slim" data-action="route" data-section="squad" data-sub="planning">Squad priorities</button>${recruitmentPanel()}${transferSearchPanel()}${loanManagementPanel()}`;}
 
 function streamlinedWelcome(){return ownerWelcomeOverlay();}
 function streamlinedHelp(){return (scottishCareer(career)?scottishRules():'')+'<details class="getting-started"><summary>Streamlined guide</summary><p>Club · Fixtures and decisions. Team · XI and tactics. Season · Tables and cups.</p><p>Continue advances every intervening day, including payroll, recovery, training and other results. It stops for matches and important decisions. Open Club planning and choose Decisions to see suggestions or switch on stops for them. Relevant draws offer a choice to watch selections or reveal the complete draw.</p><p>Close keeps a decision pending. Remind defers it until after the next match. Spending and transfers need confirmation.</p><p>Routine contracts are renewed only within a 10% wage rise and a four-week payroll cash reserve. Larger renewals are decisions; leaving one on rolling terms retains the existing wage. Use Options & Help to choose who manages training, routine renewals, the matchday XI and substitutions in text commentary.</p></details>';}
@@ -2893,10 +3396,10 @@ function streamlinedDecisionPanel(){if(!isStreamlined()||!streamDecisionOpen||ma
  else if(d.kind==='contract'){const demand=renewalDemand(career,p,2),weekly=weeklyWages();body=`<h3>${namedPlayer(p)}</h3><p>Contract ends ${fmtDate(contractEnd(career,p))}.</p><div class="detail-row"><span>Weekly wage</span><b>${fmtMoney(p.wage)} → ${fmtMoney(demand)}</b></div><p>Two-year offer. No signing fee; the new wage starts with the next payroll.</p>${career.balance<4*(weekly-p.wage+demand)?'<p class="decision-alert">Your cash would cover fewer than four weekly payrolls.</p>':''}`;body+=patiencePanel(p);actions=`<button class="btn" data-action="renew-player" data-id="${p.id}">Negotiate terms</button>`+'<button class="btn primary" data-action="stream-renew-contract">Agree two-year renewal</button><button class="btn" data-action="stream-dismiss">Keep on current / rolling terms</button>';}
  else if(d.kind==='investment'){body='<p>You could invest while retaining four weekly payrolls in cash. Nothing is spent until you confirm.</p>'+d.kinds.map(kind=>{const q=investmentStatus(career,source,kind);return `<div class="stream-player-choice"><b>${q.title} · ${q.level} → ${q.target}★</b><span>${fmtMoney(q.cost)}</span><button class="btn slim" data-action="stream-investment" data-kind="${kind}">Review investment →</button></div>`;}).join('');actions='<button class="btn" data-action="stream-dismiss">Save the money</button>';}
  else if(d.kind==='stadium-review'){body=stadiumReviewStats();actions='<button class="btn primary" data-action="stream-stadium-review">Review upgrades</button>'+(d.stage==='mid'?'<button class="btn" data-action="stream-stadium-later">Remind me at season end</button>':'')+'<button class="btn" data-action="stream-dismiss">Keep the stadium as it is</button>';}
- else if(d.kind==='youth'){const prospect=career.prospects.find(p=>p.id===d.playerId);body=`<h3>${namedPlayer(prospect)}</h3><p>${prospect.primary} · Age ${prospect.age}</p><p>${youthReadinessText(prospect)}</p><p>Estimated potential ${estimatedStars(prospect.potential)}★</p>${youthAdvicePanel(prospect)}<p>Call up temporarily, permanently promote, or keep him developing in the academy. A call-up adds his weekly wage while registered; permanent promotion retains senior terms.</p><p>Weekly wage: ${fmtMoney(prospect.wage)}</p>`;actions='<button class="btn" data-action="stream-call-up">Temporary call-up</button><button class="btn primary" data-action="stream-promote">Promote to squad</button><button class="btn" data-action="stream-dismiss">Keep developing</button>';}
+ else if(d.kind==='youth'){const prospect=career.prospects.find(p=>p.id===d.playerId);body=`<h3>${namedPlayer(prospect)}</h3><p>${prospect.primary} · Age ${prospect.age}</p><p>${youthReadinessText(prospect)}</p><p>Estimated potential ${estimatedStars(prospect.potential)}★</p>${youthAdvicePanel(prospect)}<p>A trial adds wages while registered. Promotion keeps him on senior terms.</p><p>Weekly wage: ${fmtMoney(prospect.wage)}</p>`;actions='<button class="btn" data-action="stream-call-up">Trial call-up</button><button class="btn primary" data-action="stream-promote">Promote to squad</button><button class="btn" data-action="stream-dismiss">Stay in academy</button>';}
  else if(d.kind==='sale'){body=`<h3>${namedPlayer(p)}</h3><p>${html(playerState(p.id).reason)} · ${fmtMoney(p.wage)}/week.</p><p>Estimated value ${fmtMoney(transferValue(p))}. Listing invites offers; it does not sell him automatically.</p>`;actions='<button class="btn primary" data-action="stream-list-sale">List for transfer</button><button class="btn" data-action="stream-dismiss">Keep him</button>';}
  else{body=`<p>Your club balance is ${fmtMoney(career.balance)}. Weekly wages are ${fmtMoney(weeklyWages())}.</p><p>Consider sales and avoid optional spending until the balance recovers.</p>`;actions='<button class="btn primary" data-action="stream-dismiss">Understood</button>';}
- return `<div class="overlay stream-decision-overlay" role="dialog" aria-modal="true" aria-label="Management decision"><article class="modal"><button class="panel-close" data-action="stream-decision-close" aria-label="Close; leave decision pending">×</button><span class="eyebrow">${d.urgent?'Important decision':'Club update'} · ${fmtDate(d.date)}</span><h2>${html(d.title)}</h2>${body}${!d.urgent?calendarStopControls(d.kind,d.key):''}<div class="modal-actions">${actions}${d.afterMatch>career.reports.length?'<button class="btn ghost" data-action="stream-restore">Move back to decisions</button>':d.kind!=='draw'?'<button class="btn ghost" data-action="stream-defer" >Remind after next match</button>':''}</div></article></div>`;
+ return `<div class="overlay stream-decision-overlay" role="dialog" aria-modal="true" aria-label="Management decision"><article class="modal"><button class="panel-close" data-action="stream-decision-close" aria-label="Close; leave decision pending">×</button><span class="eyebrow">${d.urgent?'Important decision':'Club update'} · ${fmtDate(d.date)}</span><h2>${html(d.title)}</h2>${body}${!d.urgent?calendarStopControls(d.kind,d.key):''}<div class="modal-actions">${actions}${d.afterMatch>career.reports.length?'<button class="btn ghost" data-action="stream-restore">Move back to decisions</button>':d.kind!=='draw'?'<button class="btn ghost" data-action="stream-defer" >Remind me after match</button>':''}</div></article></div>`;
 }
 function handleStreamlinedAction(el){const action=el.dataset.action;
  if(action==='finish-team'){
@@ -2989,7 +3492,7 @@ async function openCareerPitch(control=null,announced=null){
  const label=control?.textContent;
  if(control){control.disabled=true;control.textContent='Opening match…';}
  try{
-  const {createCareerPitch}=await import('./career-pitch.js?v=1.248.0');
+  const {createCareerPitch}=await import('./career-pitch.js?v=1.254.0');
   if(view!=='career'||match!==fixture||!['choice','confirm'].includes(match.phase)||!validLineup())return;
   const rival=opposition(match,career.clubId);
   const ids=[career.clubId,rival],homeSide=ids.indexOf(match.home);
@@ -3048,7 +3551,7 @@ globalThis.clublineCareerPitch={
  },
  async finish(frame,state){
   if(!activePitchFrame(frame)||state.phase!=='ended')return false;
-  const {careerPitchResult}=await import('./career-pitch.js?v=1.248.0');
+  const {careerPitchResult}=await import('./career-pitch.js?v=1.254.0');
   if(!activePitchFrame(frame))return false;
   const fixture=career.schedule.filter(r=>r.date===match.fixtureDate).flatMap(r=>r.fixtures)
    .find(f=>f.home===match.home&&f.away===match.away&&f.competition===match.competition);
@@ -3168,7 +3671,7 @@ function newsClubStrength(id){const ps=squadPlayers(id).slice().sort((a,b)=>b.ov
 function drawInvitation(e){return `<div class="overlay draw-event-overlay"><article class="modal"><h2>${cupName(e.competition)} draw is ready</h2><p>${html(e.round.name)} · Your club are involved.</p>${calendarJourneyActive()?'':`<label><input type="checkbox" data-suppress-draw> Don't offer to watch this competition's draws again</label>`}<p class="compact-note">You can restore prompts in Options. Complete draws remain available under Season.</p>${calendarStopControls('draw:'+e.competition,'')}<div class="modal-actions"><button class="btn primary" data-action="draw-watch-choice">Watch draw</button><button class="btn" data-action="draw-complete-choice">Show complete draw</button></div></article></div>`;}
 function drawPreferences(){return `<details><summary>Optional draw prompts</summary><p>Continue offers draws involving your club. Suppressed competitions: ${Object.keys(career.ui.skipDrawPrompts||{}).filter(k=>career.ui.skipDrawPrompts[k]).map(cupName).join(', ')||'None'}.</p><button class="btn" data-action="restore-draw-prompts">Restore all draw prompts</button></details>`;}
 
-function attributePanel(p,{compare=true}={}){return `${nationalityDetail(p)}${playerAbilityStars(p)}${roleSummary(p)}${playerProgressPanel(p)}<section class="attribute-profile"><p class="muted">${owner(p.id)===career.clubId?'Ability / 100 · condition is shown separately':'Scout estimates / 100 · ranges narrow with better scouting'}</p>${attributeBars(p)}${compare?`<button class="btn slim" data-action="compare-player" data-player="${p.id}">Compare player</button>`:''}</section>`;}
+function attributePanel(p,{compare=true}={}){return `${nationalityDetail(p)}${dressingRoomProfile(p)}${playerAbilityStars(p)}${roleSummary(p)}${playerProgressPanel(p)}<section class="attribute-profile"><p class="muted">${owner(p.id)===career.clubId?'Ability / 100 · condition is shown separately':'Scout estimates / 100 · ranges narrow with better scouting'}</p>${attributeBars(p)}${compare?`<button class="btn slim" data-action="compare-player" data-player="${p.id}">Compare player</button>`:''}</section>`;}
 function attributeBars(p,other=null){const compatible=!other||(p.primary==='GK')===(other.primary==='GK');if(!compatible)return '<p>Choose another goalkeeper for a like-for-like comparison.</p>';const range=(x,k)=>attributeEstimate(x,k,career.scoutingFunding||0,owner(x.id)===career.clubId);return `<div class="attribute-groups">${attributeGroups(p).map(([group,keys])=>`<section><h4>${group}</h4>${keys.map(k=>`<div class="attribute-row"><span>${k}</span>${[p,other].filter(Boolean).map((x,i)=>{const r=range(x,k);return `<div class="attribute-meter ${i?'comparison-second':''}" aria-label="${html(x.name)} ${k} ${r.low===r.high?r.low:r.low+' to '+r.high}"><i style="width:${r.centre}%"></i><b>${r.low===r.high?r.low:r.low+'–'+r.high}</b></div>`}).join('')}</div>`).join('')}</section>`).join('')}</div>`;}
 function comparisonCandidates(){const p=player(comparisonPlayer);if(!p)return [];const query=normaliseName(comparisonQuery);return source.players.filter(x=>x.id!==p.id&&!career.players[x.id]?.retired&&!career.players[x.id]?.unregistered&&(x.primary==='GK')===(p.primary==='GK')&&(comparisonScope!=='own'||owner(x.id)===career.clubId)&&(comparisonScope==='own'||((!comparisonFilters.league||divisionOf(career,owner(x.id))===comparisonFilters.league)&&(!comparisonFilters.club||owner(x.id)===comparisonFilters.club)&&(!comparisonFilters.nationality||x.nationality===comparisonFilters.nationality)&&(!comparisonFilters.position||x.primary===comparisonFilters.position)&&(!comparisonFilters.free||x.freeAgent)))&&normaliseName(x.name+' '+(x.parodyName||'')+' '+(playerAliases[x.id]||'')).includes(query)).sort((a,b)=>a.name.localeCompare(b.name));}
 let comparisonLimit=80;
@@ -3191,7 +3694,7 @@ function settleFutureTransfers(){for(const deal of career.futureTransfers||[]){i
 function recruitmentBulletin(){const month=career.date.slice(0,7);if(!['07','08','12','01','03'].includes(career.date.slice(5,7))||career.recruitmentBulletinMonth===month)return;career.recruitmentBulletinMonth=month;const result=recruitmentRecommendations(career,source.players,slotsFor(career.formation),month),rows=result.rows.filter(x=>recommendationState(x)==='new').slice(0,3);if(!rows.length)return;career.news.push({date:career.date,kind:'scouting',action:'coverage',text:'Scouting shortlist: '+rows.map(x=>`${x.p.name} (${x.assessment.role}) — ${x.assessment.row?.status!=='covered'?'fills a squad need':x.p.age<=21?'development opportunity':'possible upgrade'}, ${fmtMoney(x.fee)} plus ${fmtMoney(x.p.wage)}/week`).join('; ')+'. Review Transfers.'});if(isStreamlined())streamEnqueue('recruitment','scouting:'+month,'Scouting recommendations',{ids:rows.map(x=>x.p.id),roles:rows.map(x=>x.assessment.role)});}
 function weeklyWages(){return clubPayroll(career,source);}
 function youthReadinessText(p){const r=youthReadiness(career,source,p);return `Current readiness ${r.low}–${r.high}/100 · ${r.label}`;}
-function loanManagementPanel(){const held=source.players.filter(p=>owner(p.id)===career.clubId&&playerState(p.id).unregistered&&!playerState(p.id).retired&&!playerState(p.id).academyOnly),loans=Object.entries(career.loans||{}).filter(([,l])=>l.parent===career.clubId),candidates=loanCandidates(career,source).slice(0,4);return `<details class="loan-management"><summary>Loans & squad places · ${squadSpace(career,source).total}/30 active</summary><p>Academy players are separate. Outgoing loans free a place; returning players await registration if full. Contracted players still receive wages while awaiting registration.</p>${held.map(p=>`<p><b>${namedPlayer(p)}</b> · Awaiting registration <button class="btn slim" data-action="register-senior" data-id="${p.id}">Register</button></p>`).join('')}${loans.map(([id,l])=>`<article class="loan-card"><b>${html(player(id).name)} · ${html(clubName(l.to))}</b><p>Until ${l.end||l.season} · borrower pays ${l.contribution??100}% · ${l.role||'Squad role'}</p><p>${l.appearances||0} appearances · ${l.minutes||0} minutes · ${l.minutes?(l.ratingTotal/l.minutes).toFixed(1):'—'} rating</p>${l.recall?`<button class="btn slim" data-action="recall-loan" data-id="${id}" ${career.date<l.recallDate?'disabled':''}>Recall${career.date<l.recallDate?' from '+l.recallDate:''}</button>`:'<small>No early recall agreed.</small>'}</article>`).join('')}${loans.map(([id])=>loanReportLink(id)).join('')}<h4>Assistant loan candidates</h4>${candidates.map(p=>`<p>${html(p.name)} · ${p.primary} · Age ${p.age} — ${p.age<=23?'senior experience could help development':'currently outside the starting XI'} <button class="btn slim" data-action="offer-loan" data-player="${p.id}">Review loan</button></p>`).join('')||'<p>No suitable candidates at present.</p>'}</details>`;}
+function loanManagementPanel(){const held=source.players.filter(p=>owner(p.id)===career.clubId&&playerState(p.id).unregistered&&!playerState(p.id).retired&&!playerState(p.id).academyOnly),loans=Object.entries(career.loans||{}).filter(([,l])=>l.parent===career.clubId),candidates=loanCandidates(career,source).slice(0,4);return `<details class="loan-management"><summary>Loans & squad places · ${squadSpace(career,source).total}/${registrationLimit(career)} active</summary><p>Academy players are separate. Outgoing loans free a place; returning players await registration if full. Contracted players still receive wages while awaiting registration.</p>${held.map(p=>`<p><b>${namedPlayer(p)}</b> · Awaiting registration <button class="btn slim" data-action="register-senior" data-id="${p.id}">Register</button></p>`).join('')}${loans.map(([id,l])=>`<article class="loan-card"><b>${html(player(id).name)} · ${html(clubName(l.to))}</b><p>Until ${l.end||l.season} · borrower pays ${l.contribution??100}% · ${l.role||'Squad role'}</p><p>${l.appearances||0} appearances · ${l.minutes||0} minutes · ${l.minutes?(l.ratingTotal/l.minutes).toFixed(1):'—'} rating</p>${l.recall?`<button class="btn slim" data-action="recall-loan" data-id="${id}" ${career.date<l.recallDate?'disabled':''}>Recall${career.date<l.recallDate?' from '+l.recallDate:''}</button>`:'<small>No early recall agreed.</small>'}</article>`).join('')}${loans.map(([id])=>loanReportLink(id)).join('')}<h4>Assistant loan candidates</h4>${candidates.map(p=>`<p>${html(p.name)} · ${p.primary} · Age ${p.age} — ${p.age<=23?'senior experience could help development':'currently outside the starting XI'} <button class="btn slim" data-action="offer-loan" data-player="${p.id}">Review loan</button></p>`).join('')||'<p>No suitable candidates at present.</p>'}</details>`;}
 function loanReviewPanel(){const p=player(loanReviewPlayer);if(!p)return '';const destinations=loanDestinations(career,source,p);return `<div class="overlay loan-review-overlay" role="dialog" aria-modal="true" aria-label="Loan agreement"><article class="modal"><button class="panel-close" data-action="close-loan-review">×</button><h2>Loan · ${namedPlayer(p)}</h2><p>${p.primary} · Age ${p.age} · ${fmtMoney(p.wage)}/week</p><label class="field">Interested club<select class="select" data-loan-club>${destinations.map(d=>`<option value="${d.club.id}">${html(clubName(d.club.id))} · ${d.role} · level ${d.strength}</option>`).join('')}</select></label><label class="field">Duration<select class="select" data-loan-months><option value="3">Three months</option><option value="6">Six months</option><option value="12">To season end (30 June)</option></select></label><label class="field">Borrower wage contribution<select class="select" data-loan-share>${[25,50,75,100].map(n=>`<option value="${n}" ${n===50?'selected':''}>${n}% · you retain ${fmtMoney(p.wage*(1-n/100))}/week</option>`).join('')}</select></label><label><input type="checkbox" data-loan-recall checked> Allow recall after 28 days</label><p>Playing time depends on selection, form and availability. Match minutes drive reports and development. Nothing changes until you confirm.</p><div class="modal-actions"><button class="btn primary" data-action="confirm-loan" data-id="${p.id}" ${!destinations.length?'disabled':''}>Confirm loan</button><button class="btn" data-action="close-loan-review">Cancel</button></div></article></div>`;}
 function handleLoanTools(el){const a=el.dataset.action;if(a==='open-loan-report'){loanReportPlayer=el.dataset.id;render();return true;}if(a==='close-loan-report'){loanReportPlayer=null;render();return true;}if(a==='review-loan-enquiry'){const d=streamState().decisions.find(x=>x.key===el.dataset.key);if(d)d.status='done';streamDecisionOpen=null;loanReviewPlayer=el.dataset.player;render();return true;}if(a==='close-loan-review'){loanReviewPlayer=null;render();return true;}if(a==='confirm-loan'){if(match)return true;const error=acceptLoan(career,source,el.dataset.id,root.querySelector('[data-loan-club]')?.value,Number(root.querySelector('[data-loan-months]')?.value),Number(root.querySelector('[data-loan-share]')?.value),!!root.querySelector('[data-loan-recall]')?.checked);if(error){toast(error);return true;}loanReviewPlayer=null;instructionPlayer=null;const picks=bestLineup(career.clubId,career.formation);career.lineup=picks.lineup;career.bench=picks.bench;save();render();return true;}if(a==='recall-loan'){if(match)return true;const error=returnLoan(career,source,el.dataset.id,true);if(error)toast(error);else{loanReportPlayer=null;save();render();}return true;}return false;}
 function loanEnquiries(){const month=career.date.slice(0,7);if(career.loanEnquiryMonth===month)return;career.loanEnquiryMonth=month;const p=loanCandidates(career,source).find(x=>loanDestinations(career,source,x).length);if(!p||squadSpace(career,source).total<=18)return;const dest=loanDestinations(career,source,p)[0],text=`${clubName(dest.club.id)} have asked about a loan for ${p.name}. Your assistant sees a chance for ${p.age<=23?'development through senior matches':'regular match involvement'}. Review Loans & squad places.`;career.news.push({date:career.date,kind:'loan-enquiry',text});if(isStreamlined())streamEnqueue('loan-enquiry','loan:'+month,'Loan enquiry',{playerId:p.id,text});}
@@ -3215,7 +3718,14 @@ function runManagerDay(checkEmployment=true){initialiseManagers(career,source);a
  }careerMarket();const media=mediaDay(career,source);if(media&&!match)mediaOpen=media.key;}
 function boardShortcut(){const r=pendingBoardReview(career);return `<button class="btn slim ghost ${r?(r.urgent?'needs-urgent':'needs-review'):''}" data-action="board-review">${r?'Board report ready':career.managerTrack?.offer?'Manager jobs · 1':'Manager & board'}</button>`;}
 function boardHub(){const r=pendingBoardReview(career);return `<section class="board-hub">${boardShortcut()}${mediaShortcut()}${r?`<p>${fmtDate(r.date)} · ${html(r.status)}</p>`:''}</section>`;}
-function managerCard(id){const m=managerFor(career,id);if(!m)return '';const r=m.jobRecord,own=id===career.clubId;return `<details class="manager-profile"><summary>Manager · ${html(m.name)} ${flagMarkup(m.nationality)}</summary><p>${own?'Your managerial career':m.historical?'Historical starting manager · simulated career':'Fictional manager'}${m.fictional&&!m.historical?' · Age '+(Number(career.date.slice(0,4))-m.birthYear):''} · ${html(COUNTRIES[m.nationality]?.[0]||'Nationality not selected')}</p><p>In charge since ${fmtDate(m.joined)} · ${own?career.formation:m.formation} · ${html(own?career.style:m.style)}</p><p>Current spell: ${r.played} played · ${r.won}W ${r.drawn}D ${r.lost}L</p>${r.played?`<p>Win rate ${Math.round(r.won/r.played*100)}% · Goals ${r.gf}–${r.ga}</p>`:'<p>No recorded competitive matches in this spell.</p>'}<p>${own?'Board confidence: '+assessSeason(career,ownLeague(),standings()).boardBand.label:'Job status: '+(m.recent.length<8?'Still being assessed':m.confidence<30?'Under pressure':m.confidence<50?'Under scrutiny':'Secure')}</p>${own?`<label class="field">Manager name<input class="input" data-manager-name maxlength="61" value="${html(m.name==='You'?'':m.name)}"></label><label class="field">Your nationality<select class="select" data-manager-nationality><option value="">Choose nationality</option>${Object.entries(COUNTRIES).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([key,c])=>`<option value="${key}" ${m.nationality===key?'selected':''}>${c[0]}</option>`).join('')}</select></label>`:''}${m.history.length?`<h4>Previous appointments</h4>${m.history.slice().reverse().map(h=>`<p>${html(clubName(h.clubId))} · ${fmtDate(h.from)}–${fmtDate(h.to)}<br>${html(h.reason)} · ${h.record.won}W ${h.record.drawn}D ${h.record.lost}L</p>`).join('')}`:''}${m.fictional?'<p>Press style: '+html(managerPersonality(m.id))+'.</p>':''}${!own?'<small>Records cover matches simulated during this career.</small>':''}</details>`;}
+function managerFormLine(m){
+ const games=(m.recent||[]).slice(-10);
+ if(games.length<6)return '';
+ const form=managerMomentum(m);
+ const points=games.reduce((n,x)=>n+x.points,0);
+ return `<p>Last ${games.length} · ${points} pts · ${form>=2?'Above expectations':form<=-2?'Below expectations':'On track'}</p>`;
+}
+function managerCard(id){const m=managerFor(career,id);if(!m)return '';const r=m.jobRecord,own=id===career.clubId;return `<details class="manager-profile"><summary>Manager · ${html(m.name)} ${flagMarkup(m.nationality)}</summary><p>${own?'Your managerial career':m.historical?'Historical starting manager · simulated career':'Fictional manager'}${m.fictional&&!m.historical?' · Age '+(Number(career.date.slice(0,4))-m.birthYear):''} · ${html(COUNTRIES[m.nationality]?.[0]||'Nationality not selected')}</p><p>In charge since ${fmtDate(m.joined)} · ${own?career.formation:m.formation} · ${html(own?career.style:m.style)}</p>${managerFormLine(m)}<p>Current spell: ${r.played} played · ${r.won}W ${r.drawn}D ${r.lost}L</p>${r.played?`<p>Win rate ${Math.round(r.won/r.played*100)}% · Goals ${r.gf}–${r.ga}</p>`:'<p>No recorded competitive matches in this spell.</p>'}<p>${own?'Board confidence: '+assessSeason(career,ownLeague(),standings()).boardBand.label:'Job status: '+(m.recent.length<8?'Still being assessed':m.confidence<30?'Under pressure':m.confidence<50?'Under scrutiny':'Secure')}</p>${own?`<label class="field">Manager name<input class="input" data-manager-name maxlength="61" value="${html(m.name==='You'?'':m.name)}"></label><label class="field">Your nationality<select class="select" data-manager-nationality><option value="">Choose nationality</option>${Object.entries(COUNTRIES).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([key,c])=>`<option value="${key}" ${m.nationality===key?'selected':''}>${c[0]}</option>`).join('')}</select></label>`:''}${m.history.length?`<h4>Previous appointments</h4>${m.history.slice().reverse().map(h=>`<p>${html(clubName(h.clubId))} · ${fmtDate(h.from)}–${fmtDate(h.to)}<br>${html(h.reason)} · ${h.record.won}W ${h.record.drawn}D ${h.record.lost}L</p>`).join('')}`:''}${m.fictional?'<p>Press style: '+html(managerPersonality(m.id))+'.</p>':''}${!own?'<small>Records cover matches simulated during this career.</small>':''}</details>`;}
 function boardReportBody(r){return `<span class="eyebrow">${r.monthly?'Monthly':'Quarterly'} review · ${fmtDate(r.date)}</span><h2>Board confidence: ${html(r.status)}</h2>${career.managerProfile?.firstName?`<p>${html(career.managerProfile.firstName)}, here is our assessment of your progress.</p>`:''}<div class="board-confidence ${r.urgent?'board-concern':''}"><strong>${r.confidence}/100</strong><span>${r.urgent?'We will review progress monthly while concerns remain.':'Routine reviews every three months.'}</span></div><h3>What pleases us</h3><ul>${r.positives.map(t=>`<li>${html(t)}</li>`).join('')}</ul><h3>Where we want improvement</h3><ul>${r.improvements.map(t=>`<li>${html(t)}</li>`).join('')}</ul><h3>Priorities before the next review</h3><ul>${r.priorities.map(t=>`<li>${html(t)}</li>`).join('')}</ul><details><summary>Report figures</summary><p>League ${r.position} · Target top ${r.target}<br>${r.points} points from ${r.played} games<br>Balance ${fmtMoney(r.balance)} · Weekly wages ${fmtMoney(r.weekly)}${Number.isFinite(r.forecast)?'<br>Four-week cash forecast at review: '+fmtMoney(r.forecast):''}</p></details>`;}
 function boardReviewPanel(){if(!boardReviewOpen||match)return '';const reports=career.managerReviewState?.reports||[],r=reports.find(x=>x.id===boardReviewOpen);return `<div class="overlay board-review-overlay" role="dialog" aria-modal="true" aria-label="Manager and board"><article class="modal"><button class="panel-close" data-action="close-board-review" aria-label="Close board report">×</button>${r?boardReportBody(r)+(!r.urgent?calendarStopControls('board-review',r.id):''):`<h2>Manager & board</h2>${careerPapers()}${managerCard(career.clubId)}${mediaShortcut()}<label class="assistant-choice"><input type="checkbox" data-media-enabled ${career.managerMedia?.enabled!==false?'checked':''}> Press questions enabled</label>${boardFinanceOutlook(assessSeason(career,ownLeague(),standings()))}<p>Quarterly reviews, with extra checks if the board has concerns.</p><section class="job-security"><h3>Job security</h3><p>${career.employment?.enabled?'On · The board can dismiss you after a final warning.':'Off · Board reports are advisory.'}</p><button class="btn slim" data-action="employment-toggle">${career.employment?.enabled?'Disable player sackings':'Enable player sackings'}</button></section>`}${r&&!r.read?`<button class="btn primary" data-action="acknowledge-board-review" data-id="${r.id}">Acknowledge report</button>`:''}<details class="board-report-archive"><summary>Report archive · ${reports.length}</summary>${reports.slice().reverse().map(x=>`<button class="btn slim ${!x.read?'needs-review':''}" data-action="board-review" data-id="${x.id}">${fmtDate(x.date)} · ${html(x.status)}${x.read?'':' · Unread'}</button>`).join('')||'<p>Your first report is still to come.</p>'}</details>${r?'<button class="btn slim ghost" data-action="manager-home">Your manager profile</button>':''}</article></div>`;}
 function handleManagerTools(el){const a=el.dataset.action;if(handleMediaAction(el))return true;if(a==='board-review'||a==='manager-home'){boardReviewOpen=a==='manager-home'?'home':el.dataset.id||pendingBoardReview(career)?.id||'home';render();return true;}if(a==='close-board-review'){boardReviewOpen=null;render();return true;}if(a==='acknowledge-board-review'){const r=career.managerReviewState.reports.find(x=>x.id===el.dataset.id);if(r)r.read=true;boardReviewOpen=null;save();render();return true;}return false;}
@@ -3317,17 +3827,43 @@ function renderComparisonOverlay(){const old=root.querySelector('.comparison-ove
 
 function progressChange(n){return `<b class="${n>0?'rank-up':n<0?'rank-down':'progress-flat'}">${n>0?'↑ +'+n:n<0?'↓ '+n:'— 0'}</b>`;}
 function playerProgressPanel(p){const a=progressSummary(career,p);if(!a)return '';const own=owner(p.id)===career.clubId||career.loans[p.id]?.parent===career.clubId,known=own&&!p.academy,totals=playerTotals(career,p.id),since=a.origin==='joined'?'Since joining':a.origin==='start'?'Since career start':'Since tracking began';return `<section class="player-progress-card"><h3>Development & club record</h3>${known?`<div class="progress-numbers"><div><small>${since} · ${fmtDate(a.since)}</small>${progressChange(a.sinceChange)}</div><div><small>${a.seasonSince===career.seasonStart?'This season':'Tracked this season'} · ${a.seasonLabel}</small>${progressChange(a.seasonChange)}</div></div><p class="compact-note">Changes are overall ability points. Match form and physical condition are separate.</p><p class="development-explanation">${html(developmentAssessment(career,source,p,nextFixture()).reason)}</p>`:''}<p>${totals.appearances} recorded competitive appearances · ${totals.goals} goals for your club.</p><details class="player-season-record"><summary>Season-by-season record · ${a.records.length}</summary><p class="compact-note">Your managed career only; league and cup matches combined. Friendlies excluded. Older saves may have gaps where reports are no longer available.</p><div class="table-wrap"><table><thead><tr><th>Season</th><th>Club</th><th>Apps</th><th>G</th><th>Avg</th></tr></thead><tbody>${a.records.map(r=>`<tr><td>${r.start.slice(0,4)}–${String(Number(r.start.slice(0,4))+1).slice(-2)}</td><td>${html(clubName(r.clubId))}</td><td>${r.apps}</td><td>${r.goals}</td><td>${r.ratedMinutes?(r.ratingTotal/r.ratedMinutes).toFixed(2):'—'}</td></tr>`).join('')||'<tr><td colspan="5">No competitive appearances recorded.</td></tr>'}</tbody></table></div></details>${a.milestones.length?`<details class="player-milestones"><summary>Player milestones</summary>${a.milestones.map(m=>`<p><small>${fmtDate(m.date)}</small><br>${html(m.title)}</p>`).join('')}</details>`:''}</section>`;}
-function youthAdvicePanel(p){const subject=p.promoted||p.calledUp?player(p.id)||p:p,a=youthAdvice(career,source,subject);return `<section class="youth-advice"><b>Assistant: ${html(a.title)}</b><p>${html(a.reason)}</p><small>${a.available} suitable senior option${a.available===1?'':'s'} available · ${Math.max(0,30-a.space)} registration places free. Estimates are uncertain; development is not guaranteed.</small></section>`;}
+function youthAdvicePanel(p){const subject=p.promoted||p.calledUp?player(p.id)||p:p,a=youthAdvice(career,source,subject);return `<section class="youth-advice"><b>Assistant: ${html(a.title)}</b><p>${html(a.reason)}</p><small>${a.available} suitable senior option${a.available===1?'':'s'} available · ${Math.max(0,registrationLimit(career)-a.space)} registration places free. Estimates are uncertain; development is not guaranteed.</small></section>`;}
 function retirementPlanningPanel(){const rows=retirementOutlook(career,source);return `<section class="development-overview retirement-planning"><h3>Retirement & succession</h3><button class="btn slim" data-action="route" data-section="squad" data-sub="succession">Review the whole squad →</button><details class="cl-help"><summary>Age watch</summary><p>Announced plans come first. Age watch is a planning reminder, not a retirement prediction. Goalkeepers enter age watch at 36; outfield players at 33.</p></details>${rows.map(r=>{const p=player(r.id),status=r.planned===null?'Age watch · no retirement announced':r.remaining===0?'Announced retirement · end of this season':r.remaining===1?'Announced retirement · end of next season':`Announced retirement · after season ${r.planned}`;return `<article class="planning-priority"><button class="btn slim" data-action="compare-player" data-player="${r.id}">${namedPlayer(p)} · ${r.position} · Age ${r.age}</button><p><b>${html(status)}</b>${r.onLoan?' · Currently out on loan':''}</p><p>${r.cover.length?`Senior cover: ${r.cover.map(id=>html(player(id).name)).join(', ')}. ${r.available.length} currently fit and unsuspended.`:'No registered permanent senior cover identified for this position.'}</p><p class="compact-note">${r.cover.length?'Compare ability and your formation before choosing a successor.':'Review youth readiness, loans or recruitment before committing to a replacement.'}</p></article>`}).join('')||'<p>No announced retirements or players on age watch.</p>'}<p class="compact-note">Cover includes other registered permanent senior players with at least 75% positional suitability, excluding loans, agreed departures and retirements announced for this or next season. Several players may share the same cover; academy readiness is assessed separately.</p><div class="journey-actions"><button class="btn slim" data-action="open-youth">Review youth prospects →</button><button class="btn slim" data-action="route" data-section="squad" data-sub="${isStreamlined()?'stream-market':'transfers'}">Review recruitment →</button></div></section>`;}
 function developmentOverview(){const pool=squadPlayers(career.clubId).filter(p=>!p.academy).sort((a,b)=>{const x=progressSummary(career,a),y=progressSummary(career,b);return (y?.seasonChange||0)-(x?.seasonChange||0)||a.age-b.age;});return `<section class="development-overview"><h3>Player development</h3><p>Development and player careers</p><div class="journey-actions"><button class="btn slim" data-action="open-youth">Youth advice →</button><button class="btn slim" data-action="route" data-section="squad" data-sub="${isStreamlined()?'stream-market':'transfers'}">Loans & squad places →</button></div><details class="cl-help"><summary>Tracking older saves</summary><p class="compact-note">Existing saves begin ability tracking from the update date. No earlier ratings are invented. Tap a player for recorded seasons and milestones.</p></details><div class="development-progress-list">${pool.map(p=>{const a=progressSummary(career,p);return `<button class="development-progress-row" data-action="compare-player" data-player="${p.id}"><span><b>${namedPlayer(p)}</b><small>${roleTags(p)} · Age ${p.age} · ${p.overall} OVR</small></span><span><small>${a?.seasonSince===career.seasonStart?'This season':'Since tracking'}</small>${progressChange(a?.seasonChange||0)}</span></button>`}).join('')}</div></section>`;}
 function loanProgressComparison(l,r){const previous=l.previousReport,rate=r.fixtures?r.windowMinutes/r.fixtures:null,old=previous?.fixtures?previous.windowMinutes/previous.fixtures:null;return `<section class="loan-progress-comparison"><h4>Playing-time trend</h4><p>${rate===null?'No competitive fixtures in this report window.':Math.round(rate)+' minutes per borrower competitive fixture.'}${old!==null&&rate!==null?' '+(rate>old?'↑ Improving':rate<old?'↓ Reduced':'Unchanged')+' versus the previous report ('+Math.round(old)+' minutes).':previous?' The previous report had no competitive fixtures.':' This first report starts the comparison.'}</p>${previous?`<p>Ability since previous report: ${progressChange(r.ability-previous.ability)} · Last report ${fmtDate(previous.date)}.</p>`:''}<small>Windows may contain different numbers of games. Minutes per fixture make the comparison fairer.</small></section>`;}
 function roleSelect(p,value,attribute){return `<select class="select" ${attribute}>${Object.entries(SQUAD_ROLES).map(([id,r])=>`<option value="${id}" ${value===id?'selected':''} ${id==='prospect'&&p.age>23?'disabled':''}>${r.label}</option>`).join('')}</select>`;}
 function patiencePanel(p){const n=negotiationStatus(career,p.id),feedback=n.blocked?`Approach again from ${fmtDate(n.cooldownUntil)}.`:n.cooldownUntil?'The player is willing to reopen talks.':n.feedback||'No rejected offers in these talks yet.';return `<section class="patience-panel ${n.annoyance>=75?'angry':n.annoyance>=40?'impatient':''}" aria-label="Player and agent annoyance"><div><b>Player / agent annoyance</b><strong>${Math.round(n.annoyance)}/100</strong></div><progress max="100" value="${n.annoyance}" aria-label="Annoyance ${Math.round(n.annoyance)} out of 100"></progress><p role="status">${html(n.label)} · ${html(feedback)}</p>${n.lastOffer!==undefined?`<div class="negotiation-counter"><span>Last submitted wage <b>${fmtMoney(n.lastOffer)}/week</b></span><span>${n.status==='agreed'?'Agreed wage':'Agent counter'} <b>${fmtMoney(n.status==='agreed'?n.lastOffer:n.lastDemand)}/week</b></span><span>Contract term <b>${n.lastYears} year${n.lastYears===1?'':'s'}</b></span><span>Playing role <b>${html(SQUAD_ROLES[n.lastRole]?.label||'No role specified')}</b></span></div><p class="compact-note">${n.status==='agreed'?'Personal terms accepted.':n.blocked?'Talks are suspended; changing the form will not reopen them.':`Wage gap on the last submitted terms: ${fmtMoney(Math.max(0,n.lastDemand-n.lastOffer))}/week. Term and role change the asking wage.`}</p>`:''}<small>${n.blocked?`Offers reopen in ${Math.max(0,Math.ceil((Date.parse(n.cooldownUntil)-Date.parse(career.date))/86400000))} game days. Advance the game calendar to ${fmtDate(n.cooldownUntil)}.`:'Low and repeated offers use more patience.'} Closing talks keeps this meter.</small></section>`;}
+function recentAppearances(p){
+ const st=career.players[p.id]||{};
+ return st.selectionKey===career.clubId+'-'+career.season?String(st.recentSelection||'').slice(-5):'';
+}
+function dressingRoomProfile(p){
+ if(owner(p.id)!==career.clubId)return '';
+ const {temperament,priority}=playerCharacter(career,p),st=career.players[p.id]||{},run=recentAppearances(p);
+ const status=st.request?'Wants a '+st.request:run?st.reason:'';
+ return `<details class="cl-help"><summary>${temperament} · ${priority}</summary>
+ ${status?'<p>'+html(status)+'</p>':''}
+ ${run?'<small>Last '+run.length+' available · latest on right</small><div class="selection-strip">'+[...run].map(x=>'<span class="'+(x==='S'?'started':'')+'">'+(x==='S'?'Start':x==='B'?'Sub':'Out')+'</span>').join('')+'</div>':''}</details>`;
+}
+function dressingRoomWatch(){
+ const concerns=squadPlayers(career.clubId).filter(p=>{
+  const st=career.players[p.id]||{},run=recentAppearances(p);
+  return st.request||run.endsWith('---S')||(run.endsWith('--')&&(st.happiness??70)<55);
+ }).sort((a,b)=>{
+  const rank=p=>(career.players[p.id]?.request?-100:0)+(career.players[p.id]?.happiness??70);
+  return rank(a)-rank(b);
+ });
+ if(!concerns.length)return '';
+ return `<details class="cl-help"><summary>Playing time · ${concerns.length}</summary>${concerns.map(p=>{
+ const st=career.players[p.id],run=recentAppearances(p);
+ return `<button class="selection-note" data-action="focus-player" data-player="${html(String(p.id))}"><b>${html(p.name)}</b> · ${st.request?'Wants a '+html(st.request):run.endsWith('---S')?'Back in the XI':'Unused in last '+run.match(/-+$/)[0].length}</button>`;
+ }).join('')}</details>`;
+}
 function roleSummary(p){if(owner(p.id)!==career.clubId)return '';const a=roleAssessment(career,p);return a?`<section class="role-summary"><b>Agreed role: ${html(a.label)}</b><p class="role-expectation">${a.role==='starter'?'Expected to start at least 65% of available competitive matches.':a.role==='rotation'?'Expected to play 15+ minutes in at least 30% of available competitive matches.':'Expected to play 15+ minutes in at least 12% of available competitive matches.'}</p><small>Agreed ${fmtDate(a.agreedOn)} · reviewed over up to eight available competitive matches.</small><p>${a.games?`${a.starts} starts · ${a.appearances} appearances of 15+ minutes · ${a.minutes} minutes across ${a.games} recent available competitive matches.`:'Playing-time assessment starts with upcoming competitive games.'}</p><small>${a.games<4?'Assessment still developing.':a.onTrack?'Playing time is on track.':'Playing time is below the agreed role; morale can fall at the next role review.'} Injury, suspension and loan absences are excluded.</small></section>`:'<p class="compact-note">No playing-time role has been promised in this career.</p>';}
 function personalDraft(o,p){return o.draftTerms||{wage:o.personalTerms?.wage||termsDemand(career,source,p,2,expectedRole(career,source,p),'signing'),years:o.personalTerms?.years||2,role:o.personalTerms?.role||expectedRole(career,source,p)};}
 function validIncomingQuote(o,p){return !!(o&&p&&o.id===p.id&&o.incoming&&o.personalTerms?.agreedDate===career.date&&validTerms(o.personalTerms)&&!negotiationStatus(career,p.id).blocked);}
 function negotiationSummary(o,p){const stance=sellingPosition(p),base=estimatedBid(p,career),asking=stance.askingPrice??(o.bid?base:o.fee);return `<section class="negotiation-summary"><h3>Club terms</h3><div class="detail-row"><span>${p.freeAgent?'Transfer fee':'Club asking price'}</span><b>${fmtMoney(asking)}</b></div>${stance.multiplier>1?`<p>Estimate ${fmtMoney(base)} · ${Math.round((stance.multiplier-1)*100)}% premium.</p>`:''}<p class="${stance.blocked?'decision-alert':''}">${html(stance.reason)}</p><p class="compact-note">Permanent registered cover is assessed across the whole formation, including confirmed departures. Temporary injuries do not change structural cover. Summer agreements also require at least 18 retained permanent players. Existing quotes are rechecked before commitment.</p><p>Player expects: ${SQUAD_ROLES[expectedRole(career,source,p)].label}.</p></section>`;}
-function personalTermsPanel(o,p){const d=personalDraft(o,p),n=negotiationStatus(career,p.id);return `<section class="personal-terms"><h3>Player / agent terms</h3>${patiencePanel(p)}<div class="renewal-fields"><label>Weekly wage (£)<input class="input" type="number" min="50" max="1000000" step="50" data-personal-wage value="${d.wage}"></label><label>Contract<select class="select" data-personal-years>${[1,2,3,4].map(y=>`<option value="${y}" ${d.years===y?'selected':''}>${y} year${y===1?'':'s'}</option>`).join('')}</select></label><label>Playing role${roleSelect(p,d.role,'data-personal-role')}</label></div><p class="compact-note">Editing these fields prepares an offer; submit it to negotiate. The last submitted terms remain above.</p><p data-personal-demand>Agent asks ${fmtMoney(termsDemand(career,source,p,d.years,d.role,'signing'))}/week for this role and term.</p><p data-personal-status>${validIncomingQuote(o,p)?'Personal terms agreed. Review the fee before confirming.':'Personal terms have not been agreed. No money is committed.'}</p><button class="btn" data-action="agree-personal-terms" ${n.blocked||sellingPosition(p).blocked?'disabled':''}>Agree personal terms</button></section>`;}
+function personalTermsPanel(o,p){const d=personalDraft(o,p),n=negotiationStatus(career,p.id);return `<section class="personal-terms"><h3>Player / agent terms</h3><small>Priority · ${playerCharacter(career,p).priority}</small>${patiencePanel(p)}<div class="renewal-fields"><label>Weekly wage (£)<input class="input" type="number" min="50" max="1000000" step="50" data-personal-wage value="${d.wage}"></label><label>Contract<select class="select" data-personal-years>${[1,2,3,4].map(y=>`<option value="${y}" ${d.years===y?'selected':''}>${y} year${y===1?'':'s'}</option>`).join('')}</select></label><label>Playing role${roleSelect(p,d.role,'data-personal-role')}</label></div><p class="compact-note">Editing these fields prepares an offer; submit it to negotiate. The last submitted terms remain above.</p><p data-personal-demand>Agent asks ${fmtMoney(termsDemand(career,source,p,d.years,d.role,'signing'))}/week for this role and term.</p><p data-personal-status>${validIncomingQuote(o,p)?'Personal terms agreed. Review the fee before confirming.':'Personal terms have not been agreed. No money is committed.'}</p><button class="btn" data-action="agree-personal-terms" ${n.blocked||sellingPosition(p).blocked?'disabled':''}>Agree personal terms</button></section>`;}
 function transferFinance(o,p){const weekly=weeklyWages(),wage=o.incoming?(o.personalTerms?.wage||personalDraft(o,p).wage):p.wage,after=weekly+(o.incoming?wage:-wage),cash=career.balance+(o.incoming?-o.fee:o.fee);const headroom=clubWageOutlook(career,source,o.incoming?wage:-wage).headroom;return `<h3>Financial impact</h3>${headroom<0?`<p class="decision-alert">Weekly wages exceed budget by ${fmtMoney(-headroom)}.</p>`:''}<div class="cl-money"><div><small>Cash after deal</small><b>${fmtMoney(cash)}</b></div><div><small>Weekly wages</small><b>${o.incoming?'+':'−'}${fmtMoney(wage)}</b></div></div><details class="cl-forecast"><summary>Four-week forecast & payroll</summary>${cashForecastMarkup(after,cash)}${[['Cash available after four payrolls',Math.max(0,career.balance-weekly*4)],['Weekly wage headroom after deal',headroom],['Weekly payroll after deal',after],['Cash after four payrolls',cash-after*4]].map(([label,value])=>`<div class="detail-row"><span>${label}</span><b>${fmtMoney(value)}</b></div>`).join('')}<p class="compact-note">Includes current loan wage shares and paid players awaiting registration. Uses the proposed weekly wage. Future match income and other spending are excluded.</p></details>${cash-after*4<0?'<p class="decision-alert">Less than four weekly payrolls remain in cash.</p>':''}${cashOutlook(career,myClub(),after,{balance:cash}).forecast<0?'<p class="decision-alert">The proposed deal leaves a negative four-week balance after regular income and costs.</p>':''}`;}
 function refreshPersonalDraft(){const o=transferReview,p=player(o?.id);if(!o?.incoming||!p)return;o.draftTerms={wage:Number(root.querySelector('[data-personal-wage]')?.value),years:Number(root.querySelector('[data-personal-years]')?.value),role:root.querySelector('[data-personal-role]')?.value};o.personalTerms=null;const demand=root.querySelector('[data-personal-demand]');if(demand)demand.textContent='Agent asks '+fmtMoney(termsDemand(career,source,p,o.draftTerms.years,o.draftTerms.role,'signing'))+'/week for this role and term.';const status=root.querySelector('[data-personal-status]');if(status)status.textContent='Terms changed. Ask the agent to agree before confirming.';const finances=root.querySelector('[data-transfer-finance]');if(finances){const expanded=finances.querySelector('.cl-forecast')?.open;finances.innerHTML=transferFinance(o,p);if(expanded)finances.querySelector('.cl-forecast').open=true;}for(const button of root.querySelectorAll('[data-action="submit-bid"],[data-action="accept-offer"][data-confirm="true"],[data-action="agree-future-transfer"]'))button.disabled=true;}
 function handleNegotiationTools(el){if(el.disabled||calendarAdvancing)return false;const a=el.dataset.action;if(a==='agree-personal-terms'){if(match)return true;const o=transferReview,p=player(o?.id);if(!o?.incoming||!p||career.loans[p.id]||sellingPosition(p).blocked)return true;const d=personalDraft(o,p),result=negotiateTerms(career,source,p,Number(root.querySelector('[data-personal-wage]')?.value??d.wage),Number(root.querySelector('[data-personal-years]')?.value??d.years),root.querySelector('[data-personal-role]')?.value||d.role,'signing');o.draftTerms={wage:Number(root.querySelector('[data-personal-wage]')?.value??d.wage),years:Number(root.querySelector('[data-personal-years]')?.value??d.years),role:root.querySelector('[data-personal-role]')?.value||d.role};o.personalTerms=result.terms||null;save();render();if(result.error)toast(result.error);return true;}if(a==='recruit-compare'){comparisonPlayer=el.dataset.id;comparisonOther=el.dataset.other||null;comparisonScope='own';comparisonQuery='';renderComparisonOverlay();return true;}if(a==='recruit-alternatives'){const p=player(el.dataset.id),box=root.querySelector(`[data-alternatives-for="${el.dataset.id}"]`);if(!p||!box)return true;const details=box.closest('details');if(details)details.open=true;const rows=recruitmentAlternatives(career,source.players,slotsFor(career.formation),scoutKey(career.clubId),p,el.dataset.role).filter(x=>!sellingPosition(x.p).blocked);box.innerHTML=rows.map(({p:x,fee,assessment})=>`<article><b>${html(x.name)} · ${x.freeAgent?'Free agent':'Cheaper transfer'}</b><p>${assessment.low}–${assessment.high} estimated ability · ${fmtMoney(fee)} fee · ${fmtMoney(x.wage)}/week.</p><button class="btn slim" data-action="bid" data-id="${x.id}" data-role="${assessment.role}">Review alternative</button></article>`).join('')||'<p>No cheaper or free option meets the role, availability and payroll reserve checks.</p>';return true;}return false;}

@@ -20,12 +20,20 @@ export function settleClubFee(c,league,from,to,fee){
 }
 
 function lineup(pool,slots){const picks=assignSquad([...pool].sort((a,b)=>a.id.localeCompare(b.id)),slots,(p,pos)=>suitsRole(p,pos)?10000+effective(p,pos):-1e6),byId=new Map(pool.map(p=>[p.id,p]));return {filled:picks.filter(Boolean).length,quality:picks.reduce((n,id,i)=>n+(id?effective(byId.get(id),slots[i]):0),0)};}
+// Larger 1998 reserve cohorts still need space for senior recruitment.
+export function recruitmentLimit(c,id){
+ if(c.openingEdition===4&&/^SC(1[2-9]|20)$/.test(id))return 27;
+ if([3,4].includes(c.openingEdition)&&/^(SC0[1-6]|SC11|EU001|EU05[1-3])$/.test(id))return 30;
+ if([2,3,4].includes(c.openingEdition)&&/^C(0[1-9]|1[0-9]|20)$/.test(id))return 30;
+ if(c.openingEdition!==1)return 26;
+ return ({C02:29,C06:29,C09:30,C12:30,C13:30,C14:30})[id]||26;
+}
 export function buyerAssessment(c,league,p,buyerId,fee=0,candidates=league.players){
  const buyer=league.clubs.find(x=>x.id===buyerId),no=reason=>({interested:false,acceptable:false,reason,maxFee:0,openingFee:0});
  if(!buyer||buyerId===c.clubId||!p||owner(c,p)===buyerId)return no('The player is no longer a transfer target for this club.');
  if(!active(c,p)||p.academy||(c.players?.[p.id]?.retirementAfterSeason||Infinity)<=c.season||c.players?.[p.id]?.unregistered||c.loans?.[p.id]||c.futureTransfers?.some(t=>t.id===p.id&&t.status==='agreed'))return no('The player is unavailable for a permanent transfer.');
  const registered=candidates.filter(x=>owner(c,x)===buyerId&&active(c,x)&&!c.players?.[x.id]?.unregistered);
- if(registered.length>=26)return no('The buying club has reached its recruitment squad limit.');
+ if(registered.length>=recruitmentLimit(c,buyerId))return no('The buying club has reached its recruitment squad limit.');
  const leaving=x=>(c.players?.[x.id]?.retirementAfterSeason||Infinity)<=c.season||c.futureTransfers?.some(t=>t.id===x.id&&t.status==='agreed'&&t.to!==buyerId);
  const pool=registered.filter(x=>!x.academy&&!c.loans?.[x.id]&&!leaving(x)),slots=formationSlots(buyer.formation),before=lineup(pool,slots),after=lineup([...pool,p],slots),gain=after.quality-before.quality;
  let role=null,depth=false;
@@ -88,7 +96,7 @@ export function transferOfferDay(c,league,random=Math.random,generate=true){
  for(const o of (c.offers||[]).filter(x=>!x.incoming&&x.status==='pending')){
   const p=league.players.find(x=>x.id===o.id),assessment=p&&owner(c,p)===c.clubId?buyerAssessment(c,league,p,o.clubId,o.fee):null;
   o.status=assessment?.acceptable?'new':'rejected';o.feedback=assessment?.reason||'The player is no longer available from your club.';
-  c.news.push({date:c.date,kind:'offer',playerId:o.id,clubId:c.clubId,buyerId:o.clubId,text:`${league.clubs.find(x=>x.id===o.clubId)?.name||'Buying club'} ${o.status==='new'?'accepted':'declined'} your counter proposal for ${p?.name||'the player'}. ${o.feedback}`});
+  c.news.push({date:c.date,kind:'offer',playerId:o.id,clubId:c.clubId,buyerId:o.clubId,counterReply:o.status==='new'?'accepted':'declined',text:`${league.clubs.find(x=>x.id===o.clubId)?.name||'Buying club'} ${o.status==='new'?'accepted':'declined'} your counter proposal for ${p?.name||'the player'} (£${o.fee.toLocaleString('en-GB')}). ${o.feedback}`});
  }
  const lead=c.marketLead;
  if(lead){

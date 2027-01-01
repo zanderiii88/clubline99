@@ -1,8 +1,8 @@
 import {repairGeneratedIdentities} from './generated-identities.js?v=1.116.0';
-import {developmentAssessment} from './development-context.js?v=1.248.0';
+import {developmentAssessment} from './development-context.js?v=1.254.0';
 import {initialiseNationalities} from './nationalities.js?v=1.89.0';
-import {worldRollover,youthReadiness} from './world-development.js?v=1.248.0';
-import {returnLoan} from './loans.js?v=1.74.0';
+import {worldRollover,youthReadiness} from './world-development.js?v=1.254.0';
+import {registrationLimit,returnLoan} from './loans.js?v=1.254.0';
 // Career-owned youth and development data; saved with the existing career.
 const POS=['GK','LB','CB','RB','DM','CM','AM','LW','RW','ST'];
 const SECOND={LB:'CB',RB:'CB',CB:'DM',DM:'CM',CM:'AM',AM:'CM',LW:'RW',RW:'LW',ST:'AM'};
@@ -17,7 +17,7 @@ function seeded(seed){let n=2166136261;for(const c of seed)n=Math.imul(n^c.charC
 export function youthLevel(c,league){return clamp((league.clubs.find(x=>x.id===c.clubId)?.youth||1)+(c.youthFunding||0)*.5,1,5)}
 export function estimatedStars(rating){return rating>=90?5:Math.min(4.5,Math.round(clamp((rating-40)/10,.5,4.5)*2)/2)}
 export function squadSpace(c,league){const active=league.players.filter(p=>(c.owners[p.id]||p.clubId)===c.clubId&&!c.players[p.id]?.retired&&!c.players[p.id]?.unregistered);const development=active.filter(p=>c.developmentIds.includes(p.id)&&p.age<20);return {senior:active.length-development.length,development:development.length,total:active.length}}
-export function canRegister(c,league,p){const s=squadSpace(c,league);return s.total<30}
+export function canRegister(c,league,p){const s=squadSpace(c,league);return s.total<registrationLimit(c)}
 export function initialiseDevelopment(c,league){
  c.season??=1;c.seasonStart??=c.date||'1998-08-03';c.youthFunding??=0;c.trainingFunding??=0;c.generatedPlayers??=[];c.playerChanges??={};c.developmentIds??=[];c.prospects??=[];c.developmentReports??=[];c.conversations??=[];c.archives??=[];
  repairGeneratedIdentities(c,league);
@@ -46,7 +46,7 @@ export function generateIntake(c,league){
 }
 export function callUpProspect(c,league,id){
  const prospect=c.prospects.find(p=>p.id===id);if(!prospect||prospect.promoted||prospect.calledUp)return 'That prospect is no longer available for a call-up.';
- const space=squadSpace(c,league);if(space.total>=30)return 'Free a squad registration place before calling up this player.';
+ const space=squadSpace(c,league);if(space.total>=registrationLimit(c))return 'Free a squad registration place before calling up this player.';
  let p=league.players.find(p=>p.id===id);if(!p){p=structuredClone(prospect);p.number=Math.max(24,...league.players.filter(x=>(c.owners[x.id]||x.clubId)===c.clubId).map(x=>x.number||0))+1;league.players.push(p);c.generatedPlayers.push(structuredClone(p));}
  Object.assign(p,{age:prospect.age,overall:prospect.overall,potential:prospect.potential,positions:structuredClone(prospect.positions),academy:true});
  if(p.age<20&&!c.developmentIds.includes(id))c.developmentIds.push(id);
@@ -112,7 +112,7 @@ export function rolloverDevelopment(c,league,newStart){
  let senior=0,junior=0;
  const priority=new Set([...c.lineup,...c.bench]);
  const owned=league.players.filter(p=>(c.owners[p.id]||p.clubId)===c.clubId&&!c.players[p.id].retired&&!c.players[p.id].academyOnly).sort((a,b)=>Number(priority.has(b.id))-Number(priority.has(a.id)));
- for(const p of owned){const development=c.developmentIds.includes(p.id)&&p.age<20,available=senior+junior<30;c.players[p.id].unregistered=!available;if(available){if(development)junior++;else senior++}if(!available)c.news.push({date:newStart,text:`${p.name} needs a free ${development?'under-20 development':'senior'} place before they can play. Arrange a loan or free a place in the squad.`});else if(c.developmentIds.includes(p.id)&&p.age===20)c.news.push({date:newStart,text:`${p.name} has turned 20 and now occupies a senior squad place.`})}
+ for(const p of owned){const development=c.developmentIds.includes(p.id)&&p.age<20,available=senior+junior<registrationLimit(c);c.players[p.id].unregistered=!available;if(available){if(development)junior++;else senior++}if(!available)c.news.push({date:newStart,text:`${p.name} needs a free ${development?'under-20 development':'senior'} place before they can play. Arrange a loan or free a place in the squad.`});else if(c.developmentIds.includes(p.id)&&p.age===20)c.news.push({date:newStart,text:`${p.name} has turned 20 and now occupies a senior squad place.`})}
 
  for(const p of c.prospects)if(!p.promoted)p.age++;
  c.season++;c.seasonStart=newStart;c.date=newStart;c.lastReportRatings=Object.fromEntries(league.players.map(p=>[p.id,p.overall]));c.lastReportPositions=Object.fromEntries(league.players.map(p=>[p.id,structuredClone(p.positions)]));c.stats={};for(const state of Object.values(c.players)){state.form=[];state.positionTrial=null;state.fitness=Math.max(90,state.fitness)}

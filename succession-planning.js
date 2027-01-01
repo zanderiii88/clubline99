@@ -1,3 +1,4 @@
+import {registrationLimit} from './loans.js?v=1.254.0';
 import {assignSquad} from './squad-selection.js?v=1.87.0';
 import {contractStatus} from './contracts.js?v=1.90.0';
 import {suitsRole} from './recruitment.js?v=1.93.0';
@@ -41,5 +42,5 @@ export function successionPlan(c,league,slots){
    arrivals:arrivals.filter(x=>suitsRole(x.p,pos)).map(x=>({id:x.p.id,date:x.deal.arrival})).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)),academy,
    priority:currentGap?3:futureGap?2:renewalGap||losses.length||renewals.length?1:older.length||secure.length<=need? .5:0};
  }).sort((a,b)=>b.priority-a.priority||slots.indexOf(a.pos)-slots.indexOf(b.pos));
- return {opening,currentXI,retainedXI,renewalRiskXI,departures,renewalIds:[...renewalIds],rows,registrationPlaces:Math.max(0,30-actual.length)};
+ return {opening,currentXI,retainedXI,renewalRiskXI,departures,renewalIds:[...renewalIds],rows,registrationPlaces:Math.max(0,registrationLimit(c)-actual.length)};
 }
