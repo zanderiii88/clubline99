@@ -27,7 +27,7 @@ export function sceneSvg(club,site='aberdeen',crowd=false,evening=false,close=fa
  const poly=(pts,fill,extra='')=>`<polygon points="${pts.map(coord).join(' ')}" fill="${fill}" ${extra}/>`;
  const path=(pts,stroke,width=1,extra='')=>`<path d="M${pts.map(coord).join('L')}" fill="none" stroke="${stroke}" stroke-width="${width}" ${extra}/>`;
  const rect=(x1,y1,x2,y2,z,fill,extra='')=>poly([at(x1,y1,z),at(x2,y1,z),at(x2,y2,z),at(x1,y2,z)],fill,extra);
- const field=[],track=club?.athleticsTrack,pitchScale=track?.pitchScale??1;
+ const field=[],track=club?.athleticsTrack,pitchScale=(track?.pitchScale??1)*(close==='broadcast'?.94:1);
  const pitchPoint=(x,y,z)=>at(36+(x-36)*pitchScale,30+(y-30)*pitchScale,z);
  const pitchProject=p=>project(pitchPoint(p.x,p.y,p.z));
  const pitchRect=(x1,y1,x2,y2,z,colour)=>poly([
@@ -57,7 +57,9 @@ export function sceneSvg(club,site='aberdeen',crowd=false,evening=false,close=fa
  }
  const circle=Array.from({length:65},(_,i)=>pitchPoint(36+Math.cos(i/64*Math.PI*2)*2.45,30+Math.sin(i/64*Math.PI*2)*2.45,.1));field.push(path(circle,white,lw));
  const centre=project(at(36,30,.1));field.push(`<circle cx="${centre.x.toFixed(2)}" cy="${centre.y.toFixed(2)}" r=".12" fill="${white}"/>`);
+ let cutaway=false;
  function world(s,u,v,z){
+  if(cutaway)z*=.18;
   if(s.corner){const a=u/4*Math.PI/2,orig={NW:[20,20,-1,-1],NE:[52,20,1,-1],SW:[20,40,-1,1],SE:[52,40,1,1]}[s.id];return at(orig[0]+orig[2]*v*Math.cos(a),orig[1]+orig[3]*v*Math.sin(a),z)}
   const U=s.i*s.bays+u;
   if(s.side==='N')return at(20+U,20-v,z);
@@ -67,7 +69,7 @@ export function sceneSvg(club,site='aberdeen',crowd=false,evening=false,close=fa
  }
  const face=(s,points,fill,extra='')=>poly(points.map(v=>world(s,...v)),fill,extra);
  const edge=(s,points,stroke,width=1,extra='')=>path(points.map(v=>world(s,...v)),stroke,width,extra);
- const nearLayers={farEnds:[],support:[],bowl:[],back:[],ends:[],facade:[],roof:[]};
+ let nearLayers={farEnds:[],support:[],bowl:[],back:[],ends:[],facade:[],roof:[]};
  function sectionSvg(s){
   const cfg=model.sections[s.id],base=STANDS[cfg.stand];let spec=groundsStand(cfg.stand);
   const work=works.find(job=>job.sections[s.id]);
@@ -379,7 +381,8 @@ export function sceneSvg(club,site='aberdeen',crowd=false,evening=false,close=fa
    // lower rake. The former hard-coded front at .42 hid almost every row.
    const roofFront=(c,sp)=>sp.partialFrontV*({full:.60,cantilever:.69,truss:1,continuous:.84,pitched:.38,columns:.35,boxtruss:.48}[c.roof]??1);
    const roofStyle={full:{depth:.95,front:-.25,slope:.42,top:'#dddeda',edge:'#b3bcbe',underside:'#64777f'},cantilever:{depth:1.55,front:.05,slope:1.2,top:'#bac6ca',edge:'#7c929c',underside:'#3b5363'},truss:{depth:.45,front:.50,slope:.70,top:'#738d99',edge:'#b2c0c5',underside:'#415867'},continuous:{depth:.35,front:1.05,slope:.40,top:'#a2b6ba',edge:'#6f898f',underside:'#4a626b'},pitched:{depth:.50,slope:.3,top:'#c7c5b6',edge:'#9b9d94',underside:'#4b5c61'},columns:{depth:.48,slope:1.5,top:'#c7d0ce',edge:'#8d9d9d',underside:'#4f6369'},boxtruss:{depth:1.25,slope:1,top:'#b8c8cb',edge:'#728f9b',underside:'#374f5c'}}[cfg.roof];
-   const v0=roofFront(cfg,spec),v1=spec.roofRearV+rear;
+   const v1=spec.roofRearV+rear;
+   const v0=roofFront(cfg,spec);
    const fz=spec.wallH+1.1,rz=fz+roofStyle.slope;
    if(club?.venueStyle==='old-wembley'){roofStyle.top='#d9d8bf';roofStyle.edge='#c1c1ad';roofStyle.underside='#747d74';}
    const tint=roofStyle.top,thickness=roofStyle.depth;
@@ -436,6 +439,7 @@ export function sceneSvg(club,site='aberdeen',crowd=false,evening=false,close=fa
     if(evening)roof.push(localEdge([[.08,v0,fz-thickness],[L-.08,v0,fz-thickness]],'#fff0b1',1.35));
    }
   }
+  if(cutaway)roof.length=0;
   if(near){for(const [key,parts] of Object.entries({farEnds,support,bowl,back,ends,facade,roof}))nearLayers[key].push(`<g ${key==='bowl'?`data-section="${s.id}"`:''} data-fan-occluder="${['back','facade','ends','roof'].includes(key)}" data-stand-layer="${key}" data-stand-type="${cfg.stand}">${parts.join('')}</g>`);return '';}
   let visibleFrontage='';
   if(corner&&['SW','NE'].includes(s.id)){
@@ -534,7 +538,7 @@ export function sceneSvg(club,site='aberdeen',crowd=false,evening=false,close=fa
   const limits=[0,1].map(k=>points.map(p=>p[k]));
   const width=Math.max(...limits[0])-Math.min(...limits[0]),pad=width*.24;
   const box=[Math.min(...limits[0])-pad,Math.min(...limits[1])-pad,width+2*pad,Math.max(...limits[1])-Math.min(...limits[1])+2*pad];
-  // Paint the playing surface last so the nearest roof cannot obscure a goal.
+  // Place nets on the field plane, behind the camera-side stands.
   for(const x of [22,50]){
    const back=x+(x===22?-.75:.75);
    const q=(u,v,z)=>pitchPoint(u,v,z);
@@ -546,10 +550,18 @@ export function sceneSvg(club,site='aberdeen',crowd=false,evening=false,close=fa
    field.push(path([q(x,28.5,0),q(x,28.5,.75),q(x,31.5,.75),q(x,31.5,0)],'#ffffff',1.9));
   }
   const raster=[cx-fw*.53,fy-fh*.53,fw*1.06,fh*1.06];
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="${Math.round(1500*raster[3]/raster[2])}" viewBox="${raster.join(' ')}" preserveAspectRatio="none">${stadiumGround}${far}${near}${field.join('')}</svg>`;
+  // Same projection for both cameras. The outside roof sits ABOVE the
+  // moving shirts. The inside view looks over a roofless, low seating rake.
+  const sheet=(body,width=1500)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${Math.round(width*raster[3]/raster[2])}" viewBox="${raster.join(' ')}" preserveAspectRatio="none">${body}</svg>`;
+  const svg=sheet(stadiumGround+far+field.join(''));
+  const foreground=sheet(near,960);
+  nearLayers=Object.fromEntries(Object.keys(nearLayers).map(k=>[k,[]]));
+  cutaway=true;
+  const seating=sheet(layer(true));
+  cutaway=false;
   const wide=[cx,fy,Math.max(fw*1.09,width*1.55),Math.max(fh*1.09,width)];
   const district=pilot?['back','front'].map(layer=>({markup:surroundingsLayer(pilot,layer,evening),box:pilot.box})):[];
-  return {points,box,raster,svg,wide,district};
+  return {points,box,raster,svg,wide,district,foreground,seating};
  }
  return `<svg ${pilot?`data-fixed-surroundings="${club.id}"`:""} data-title-frame="${cx} ${fy} ${stadiumFrame.left} ${stadiumFrame.top} ${fw} ${fh}" data-scene-phase="${motion?.phase||'idle'}" xmlns="http://www.w3.org/2000/svg" ${careerFrame} class="${close==='menu'?'desktop-scene':close==='menu-mobile'?'mobile-scene':''} ${motion?.scoringTeam===0?'goal-scene':''} ${motion?'crowd-motion':''}" viewBox="${viewBox}" preserveAspectRatio="${close&&close!=='menu'&&close!=='menu-mobile'?'xMidYMid meet':'xMidYMid slice'}" role="img" aria-label="${safe(club?.ground||'Clubline ground')}, ${safe(model.name)}, ${evening?'evening':'day'}">${preview?'':pilot?surroundingsLayer(pilot,'back',evening):`<image ${backgroundTransform} href="${art}" x="0" y="0" width="${SCENE_WIDTH}" height="${SCENE_HEIGHT.toFixed(1)}" preserveAspectRatio="none" ${evening&&!map.night?'style="filter:brightness(.60) saturate(.9)"':''}/>`}${preview?'':stadiumGround}${pedestrians.far}<g data-stadium-layer="far">${far}</g>${preview&&preview!=='bowl'?'':field.join('')}${athletes}${eventArt}<g data-stadium-layer="near">${near}</g>${venueFront}${clockBadge}${preview?'':lights}${pedestrians.near}${crowdMotion}${preview||!pilot?'':surroundingsLayer(pilot,'front',evening)}${targets}</svg>`;
 }

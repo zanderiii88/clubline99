@@ -1,5 +1,5 @@
-import {boxAttempt,sustainedPressure} from './possession-sim.js?v=1.233.0';
-import {labAnchor} from './lab-tactics.js?v=1.233.0';
+import {boxAttempt,sustainedPressure} from './possession-sim.js?v=1.248.0';
+import {labAnchor} from './lab-tactics.js?v=1.248.0';
 
 const active=p=>p.team===0&&!p.bench&&!p.subbedOff&&!p.sentOff&&!p.injuredOff;
 const windowSeconds=720;
@@ -79,6 +79,23 @@ export function matchObservation(sim,shown=new Set()){
  return options.sort((a,b)=>priority.indexOf(a.id)-priority.indexOf(b.id))[0]??null;
 }
 
+export function matchSlot(sim,out){
+  const index=(out.slot??out.number)-1;
+  const anchor=sim.teams[0].customAnchors?.[index];
+  return anchor?({FB:anchor[1]<34?'LB':'RB',W:anchor[1]<34?'LW':'RW'}[out.role]??out.role):labAnchor(sim.teams[0].shape,index)?.[2]??out.role;
+}
+export function subCondition(sim,p){
+ const booked=sim.events.some(e=>e.actorId===p.id&&e.type==='card'&&e.colour==='yellow');
+ return [p.injuredOff?'Injured':Math.round(p.energy)+'%',booked?'Booked':''].filter(Boolean).join(' · ');
+}
+export function subReview(sim,out,sub,roles={}){
+ const slot=matchSlot(sim,out),r=roles[sub.rosterId],primary=r?.primary||sub.naturalRole||sub.role;
+ const now=['injury','restart','half-time'].includes(sim.phase);
+ const fit=primary===slot?'Natural position':r?.cover?.includes(slot)?'Can cover '+slot:r?'Out of position at '+slot:'Check position · '+slot;
+ return {slot,now,fit,warning:!!r&&primary!==slot&&!r.cover?.includes(slot),
+  off:subCondition(sim,out),on:primary+' · '+subCondition(sim,sub),
+  timing:now?'Immediate':'Next stoppage',left:Math.max(0,2-(sim.subsUsed?.[0]||0)-(sim.pendingSubs||[]).filter(q=>q.team===0).length)};
+}
 export function intervalReview(sim,roles={}){
  const notes=[],queued=(sim.pendingSubs||[]).filter(q=>q.team===0);
  const spare=3-(sim.subsUsed?.[0]||0)-queued.length;
@@ -104,9 +121,7 @@ export function intervalReview(sim,roles={}){
  if(concern){
   const out=concern.p;
   notes.push(out.name+' · '+concern.concern);
-  const index=(out.slot??out.number)-1;
-  const anchor=sim.teams[0].customAnchors?.[index];
-  const slot=anchor?({FB:anchor[1]<34?'LB':'RB',W:anchor[1]<34?'LW':'RW'}[out.role]??out.role):labAnchor(sim.teams[0].shape,index)?.[2];
+  const slot=matchSlot(sim,out);
   if(spare>0&&slot&&out.role!=='GK'&&!out.emergencyKeeper){
    const candidates=bench.filter(q=>{
     const r=roles[q.rosterId];

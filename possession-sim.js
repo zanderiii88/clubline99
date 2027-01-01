@@ -1,5 +1,5 @@
 import {judgeChallenge} from './lab-rules.js?v=1.221.0';
-import {makePlan,PRESETS,PLAN_OPTIONS,INSTRUCTIONS,applyProfile,applyStrength,setRatedClubs,labLineup,applyLabLineups,labShape,labAnchor,labRole} from './lab-tactics.js?v=1.233.0';
+import {makePlan,PRESETS,PLAN_OPTIONS,INSTRUCTIONS,applyProfile,applyStrength,setRatedClubs,labLineup,applyLabLineups,labShape,labAnchor,labRole} from './lab-tactics.js?v=1.248.0';
 // Experimental, deterministic spatial football model. No DOM, audio or career storage.
 export const STEP=.1;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -14,7 +14,7 @@ const GOAL_HALF_WIDTH=3.66;
 const KEEPER_WIDE_MARGIN=.59;
 // Measure from the strike, not the final simulation step across the line.
 export function goalDescription(shot,end,ownGoal,assist,variant=0){
- if(ownGoal)return 'A nightmare finish into his own net.';
+ if(ownGoal)return variant%2?'A nightmare finish into his own net.':'Into his own net!';
  const x=shot?.start?.x,y=shot?.start?.y;
  const depth=Math.abs(goalX(shot?.team)-x);
  const distanceYd=Math.hypot(depth,y-34)/.9144;
@@ -24,19 +24,20 @@ export function goalDescription(shot,end,ownGoal,assist,variant=0){
  const style=shot?.delivery;
  const pick=(a,b)=>variant%2?a:b;
  let finish;
- if(style==='penalty')finish=corner?'Penalty tucked just inside the post.':'Makes no mistake from the spot.';
+ if(style==='penalty')finish=corner?pick('Penalty tucked just inside the post.','Penalty placed right in the corner.'):pick('Makes no mistake from the spot.','Penalty converted!');
  else if(style==='free-kick')finish=distanceYd>=24.5?'A thunderbolt of a free kick from '+yards+' yards!':'Straight in from the free kick!';
- else if(style==='volley')finish=corner?'A volley into the corner!':'Takes it first time on the volley!';
- else if(style==='scuff')finish='Hardly caught it, but it creeps in!';
+ else if(style==='volley')finish=corner?pick('A volley into the corner!','Volleys it just inside the post!'):pick('Takes it first time on the volley!','Hits it on the volley!');
+ else if(style==='scuff')finish=pick('Hardly caught it, but it creeps in!','Scuffs it past the keeper!');
  else if(style==='header'){
   if(distanceYd>=15)finish=corner?'A header into the corner from way out!':'What a header from that far out!';
   else if(corner)finish='A header right into the corner!';
-  else if(distanceYd<=6)finish='Heads home from close range!';
+  else if(distanceYd<=6)finish=pick('Heads home from close range!','Nods in from just '+rangeText+'!');
   else finish=pick('A fine header from about '+rangeText+'!','Nods it past the keeper!');
  }
  else if(depth>=21&&distanceYd>=24.5)finish=pick('A '+yards+'-yard screamer!','What a strike from '+yards+' yards!');
  else if(depth>=16.5)finish=corner?'Finds the corner from outside the box!':'Drives it home from '+yards+' yards!';
- else if(Math.abs(y-34)>depth+3)finish='Beats the keeper from a tight angle!';
+ else if(Math.abs(y-34)>depth+3)finish=pick('Beats the keeper from a tight angle!','Squeezes it in from a tight angle!');
+ else if(shot?.setup==='square-ball'&&distanceYd<12)finish=pick('Tucks it away from '+rangeText+'!','Finishes the move from '+rangeText+'!');
  else if(distanceYd<=6)finish=pick('Prods it home from close range.','In from just '+rangeText+' out!');
  else if(corner)finish=pick('Right in the corner!','Tucks it just inside the post.');
  else if(distanceYd>=19.5)finish='A cracking finish from '+yards+' yards!';
@@ -44,7 +45,7 @@ export function goalDescription(shot,end,ownGoal,assist,variant=0){
  else finish='Finds the back of the net!';
  if(!assist)return finish;
  const delivery=shot?.setup;
- const lead=delivery==='cross'?'Cross by ':delivery==='cutback'?'Cut back by ':delivery==='through-ball'?'Through ball from ':delivery==='one-two-return'?'Return pass from ':delivery==='long-ball'?'Long ball from ':'Assist from ';
+ const lead=delivery==='square-ball'?'Squared by ':delivery==='corner'?'Corner from ':delivery==='cross'?'Cross by ':delivery==='cutback'?'Cut back by ':delivery==='through-ball'?'Through ball from ':delivery==='one-two-return'?'Return pass from ':delivery==='long-ball'?'Long ball from ':'Assist from ';
  return finish+' '+lead+assist+'.';
 }
 function shotGoalOffset(f,ball){
@@ -109,7 +110,7 @@ const ASSIST_DELIVERIES=new Set(['pass','long-ball','cross','cutback','kick']);
 const ASSIST_WINDOW=12;
 function own(s,p,immunity=.8,delivery=null){
  s.assist=delivery?.team===p.team&&delivery.actorId!==p.id&&ASSIST_DELIVERIES.has(delivery.kind)
-  ?{playerId:delivery.actorId,receiverId:p.id,receivedAt:s.time,setup:delivery.kind==="pass"?delivery.delivery:delivery.kind}:null;
+  ?{playerId:delivery.actorId,receiverId:p.id,receivedAt:s.time,setup:delivery.kind==='cross'&&delivery.delivery==='corner'?'corner':delivery.kind==="pass"?delivery.delivery:delivery.kind}:null;
  if(s.giveAndGo&&p.id!==s.giveAndGo.wallId)s.giveAndGo=null;observeControl(s,p);if(s.possession!==p.team&&s.phase==='play'){s.transition={team:p.team,at:s.time};for(const q of s.players)q.thinkAt=Math.min(q.thinkAt||0,s.time+.2+(100-q.anticipation)/100);}s.offsidePhase=null;s.looseDelivery=null;s.ball.owner=p.id;s.ball.z=0;s.ball.x=p.x+direction(p.team)*.55;s.ball.y=p.y;s.flight=null;s.looseSince=null;s.possession=p.team;s.immunity=s.time+immunity;p.readyAt=s.time+.25+(100-(p.composure??70))*.006;const tempo=s.teams[p.team].plan.tempo;s.decisionAt=s.time+(tempo==='quick'?.68:tempo==='patient'?1.25:1)*(1.55+random(s)*2.8);}
 const slotOf=p=>(p.slot??p.number)-1;
 const anchorFor=(s,p)=>p.role==='GK'?labAnchor(s.teams[p.team].shape,0)
@@ -932,6 +933,24 @@ function setupCombination(s){
   if(option)startWallPass(s,passer,option,pressure);
  }
 }
+// A square ball is worthwhile only when the recipient has a much clearer shot.
+export function squareBallOption(s,p,look,opponents){
+ if(look.range<6||look.range>24||look.pressure<1.1||
+    (look.opening>.39&&look.preferred.clearance>1.6&&look.range<16))return null;
+ const flagged=new Set(offsidePositions(s,p.team).map(x=>x.id));
+ let best=null;
+ for(const q of onPitch(s)){
+  if(q.team!==p.team||q.id===p.id||q.role==='GK'||flagged.has(q.id)||
+     !inPenalty(q,1-p.team)||Math.abs(q.y-34)>9||distance(p,q)<4||distance(p,q)>17)continue;
+  const offer=assessPass(s,p,q);
+  if(offer.lane<1.3||offer.margin<.45||offer.space<3)continue;
+  const next=assessOpenPlayShot({ball:q},q,opponents);
+  if(next.range>look.range+1||next.preferred.clearance<1.6||next.opening<.38)continue;
+  const gain=next.chance-look.chance;
+  if(gain>.12&&(!best||gain>best.gain))best={q,gain};
+ }
+ return best;
+}
 function chooseAction(s,p){
  p.lastActionAt=s.time;
  const defenders=nearest(s,1-p.team,p),pressure=defenders[0]?distance(p,defenders[0]):20,toGoal=105-homeSpace(p,p.team),plan=s.teams[p.team].plan;
@@ -941,6 +960,13 @@ function chooseAction(s,p){
  if(p.role!=='GK'&&toGoal<30){
   const look=assessOpenPlayShot(s,p,defenders);
   if(random(s)<look.chance){
+   const option=squareBallOption(s,p,look,defenders);
+   if(option&&random(s)<clamp((p.teamwork+p.decisions+p.pass-110)/180+option.gain*.35,.12,.93)){
+    const q=option.q;
+    deliver(s,p,'pass',{x:q.x+q.vx*.18,y:q.y+q.vy*.18},q,pressure,'square-ball',
+     {text:p.name+' looks for '+q.name+' across the box.'});
+    return;
+   }
    const rushed=look.pressure<2.2&&random(s)<clamp((200-p.technique-p.composure)/490,.025,.27);
    const target=openPlayShotAim(s,p,rushed?.5+(random(s)-.5)*1.55:random(s),look);
    launch(s,p,'shot',target,null,{...(rushed?{style:'scuff',text:p.name+' scuffs the shot under pressure.'}:{}),pressure:look.pressure,goalOpening:look.opening,shotLane:look.preferred.clearance});
@@ -1248,7 +1274,7 @@ function advanceFlight(s){
     const description=goalDescription(shot,to,scoringTeam!==f.team,assistingPlayer?.name,s.serial);
     const headline=(scoringTeam===f.team?'GOAL! ':'Own goal! ')+player(s,f.actorId).name;
     emit(s,'goal',scoringTeam,f.actorId,headline+' — '+description,
-     {description,ownGoal:scoringTeam!==f.team,assistId:assistingPlayer?.id??null,shotId:f.kind==='shot'?f.passEvent:null,start:{...from},end:{...to}});
+     {description,finishText:assistingPlayer?goalDescription(shot,to,false,null,s.serial):description,ownGoal:scoringTeam!==f.team,assistId:assistingPlayer?.id??null,shotId:f.kind==='shot'?f.passEvent:null,start:{...from},end:{...to}});
     restart(s,1-scoringTeam,'kickoff');
     return;
    }

@@ -1,4 +1,4 @@
-import {turningPoint} from './assistant-report.js?v=1.233.0';
+import {turningPoint} from './assistant-report.js?v=1.248.0';
 import {rivalryHistory,rivalryQuestion} from './rivalry-history.js?v=1.106.0';
 import {managerFor} from './managers.js?v=1.221.0';
 import {hash} from './player-attributes.js?v=1.74.0';
@@ -27,6 +27,19 @@ function postQuote(personality,result){
  return lines[personality];
 }
 function managerReply(e,choiceId){
+ if(e.phase==='post'&&!e.closeFlag&&choiceId==='confident'){
+  if(e.result?.penalties)return e.result.outcome==='win'?'Their lads held their nerve. I want our boys to know how proud I am of them too.':'I agree with him. Nobody should have to shoulder a defeat like that alone.';
+  const q=e.question||'';
+  if(q.startsWith('What did you ask'))return 'We had a look at him warming up. We still let him get away from us when it mattered.';
+  if(q.startsWith('Was there time'))return 'He has been asking me for a chance all week. He has given me a decision to make now.';
+  if(q.startsWith('What changed'))return 'We gave them too much of the ball after we went ahead. You could feel the game turning.';
+  if(q.startsWith('Where did'))return 'Going behind woke us up. I would rather we started that way.';
+  if(q.startsWith('How did you keep'))return 'We were looking at the clock. They were looking for one more chance.';
+  if(q.startsWith('What happened'))return 'I told them there was time for one more attack. Credit to the lads for believing it.';
+  if(e.derby&&e.result?.outcome==='draw')return 'Both sets of supporters will be telling us how we should have won it.';
+  if(e.personality==='gracious'&&e.result?.outcome==='win')return 'He is right to praise them. They earned it today.';
+ }
+
  if(e.grudge&&choiceId==='respect')return 'Of course I will shake hands. We have disagreed before, but that can stay in the past.';
  if(e.grudge&&choiceId==='provoke')return 'I thought we had moved on. Clearly I was wrong.';
  if(e.closeFlag)return choiceId==='confident'?'It was close. We will probably still be arguing about it next week.':null;
@@ -175,7 +188,7 @@ export function postMatchMedia(c,league,report){
  const outcome=report.us>report.them?'win':report.us<report.them?'loss':report.penalties&&report.winner?(report.winner===c.clubId?'win':'loss'):'draw',result={us:report.us,them:report.them,outcome,penalties:!!report.penalties},personality=managerPersonality(manager.id);
  const callback=pressCallback(pre,manager,result,derby);
  const point=turningPoint(report,c.clubId);
- if(point&&!former&&!['confident','provoke'].includes(pre?.choice)){
+ if(point&&!result.penalties&&!former&&!['confident','provoke'].includes(pre?.choice)){
   const ours=point.ours;
   callback.question=point.type==='bench'?(ours?'What did you ask the substitute to change?':'Was there time to adjust when they made the change?'):
    point.type==='comeback'?(ours?'What changed after you went behind?':'Where did the lead slip away?'):

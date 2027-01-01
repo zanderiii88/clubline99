@@ -1,5 +1,5 @@
-import {createSimulation, setTactic, adjustPlan, instructPlayer} from './possession-sim.js?v=1.233.0';
-import {labAnchor, labShape} from './lab-tactics.js?v=1.233.0';
+import {createSimulation, setTactic, adjustPlan, instructPlayer} from './possession-sim.js?v=1.248.0';
+import {labAnchor, labShape} from './lab-tactics.js?v=1.248.0';
 import {formationSlots} from './formations.js?v=1.100.0';
 import {cornerOutput,isPitchCorner,penaltyIncidentText} from './match-incidents.js?v=1.193.0';
 
@@ -80,7 +80,11 @@ export function careerPitchResult(sim, clubs, homeSide) {
    const assistId=!e.ownGoal&&e.assistId!==e.actorId?ids.get(e.assistId):null;
    if(assistId)assists[assistId]=(assists[assistId]||0)+1;
    const penalty=shots.get(e.shotId)?.delivery==='penalty';
-   events.push({...note,type:'goal',text:penaltyIncidentText(e.text,penalty),assistId:assistId??null,ownGoal:!!e.ownGoal});
+   const delivery=shots.get(e.shotId)?.delivery;
+   events.push({...note,type:'goal',text:penaltyIncidentText(e.text,penalty),assistId:assistId??null,ownGoal:!!e.ownGoal,
+    ...(e.finishText?{finishText:e.finishText}:{}),
+    ...(assistId&&shots.get(e.shotId)?.setup?{setup:shots.get(e.shotId).setup}:{}),
+    ...(!e.ownGoal&&['penalty','free-kick','header','volley'].includes(delivery)?{delivery}:{})});
   }
  }
  const totals=sim.stats[0].possession+sim.stats[1].possession;
