@@ -1,8 +1,8 @@
 import {repairGeneratedIdentities} from './generated-identities.js?v=1.116.0';
-import {developmentAssessment} from './development-context.js?v=1.254.0';
-import {initialiseNationalities} from './nationalities.js?v=1.89.0';
-import {worldRollover,youthReadiness} from './world-development.js?v=1.254.0';
-import {registrationLimit,returnLoan} from './loans.js?v=1.254.0';
+import {developmentAssessment} from './development-context.js?v=1.260.0';
+import {initialiseNationalities} from './nationalities.js?v=1.260.0';
+import {worldRollover,youthReadiness} from './world-development.js?v=1.260.0';
+import {registrationLimit,returnLoan} from './loans.js?v=1.260.0';
 // Career-owned youth and development data; saved with the existing career.
 const POS=['GK','LB','CB','RB','DM','CM','AM','LW','RW','ST'];
 const SECOND={LB:'CB',RB:'CB',CB:'DM',DM:'CM',CM:'AM',AM:'CM',LW:'RW',RW:'LW',ST:'AM'};

@@ -27,7 +27,7 @@ function annualChange(p,date,minutes){
  return -Math.min(Math.max(0,p.overall-40),1+seed%2+Number(p.age>=decline+3));
 }
 import {clearTemplateIdentity} from './generated-identities.js?v=1.116.0';
-import {initialiseNationalities} from './nationalities.js?v=1.89.0';
+import {initialiseNationalities} from './nationalities.js?v=1.260.0';
 import {hash} from './player-attributes.js?v=1.74.0';
 const own=(c,p)=>c.owners[p.id]||p.clubId;
 const roles=['GK','LB','CB','CB','RB','DM','CM','CM','LW','RW','ST','ST','GK','CB','LB','RB','CM','AM','LW','RW','ST'];
@@ -65,7 +65,7 @@ function reviewContracts(c,league,date){
    const expensive=relegated&&p.wage>active.reduce((n,q)=>n+q.wage,0)/Math.max(1,active.length);
    const expendable=minutes==null?p.age>=29||spare>=2:minutes<900;
    const room=rest.length>=21&&rest.filter(q=>q.primary==='GK').length>=2;
-   if(fringe&&room&&(expensive||expendable)&&!vacantRole(rest,slots)){
+   if(c.contracts[p.id]?.stalled||fringe&&(expensive||expendable)&&room&&!vacantRole(rest,slots)){
     active=rest;c.owners[p.id]='FREE';p.freeAgent=true;
     Object.assign(c.players[p.id],{unregistered:false,request:null,releasedBy:club.id,releasedOn:date});
     c.transferList=(c.transferList||[]).filter(id=>id!==p.id);

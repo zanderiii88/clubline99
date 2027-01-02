@@ -1628,3 +1628,13 @@ button.selection-note{display:block;width:100%;min-height:44px;text-align:left;w
 .stream-decision-overlay .modal .modal-actions>.btn{min-width:0!important;width:100%;height:auto!important;min-height:48px;padding:9px 6px!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.18;font-size:14px!important;box-sizing:border-box}
 @media(max-width:540px){.stream-decision-overlay .modal .modal-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stream-decision-overlay .modal .modal-actions>.btn:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:310px){.stream-decision-overlay .modal .modal-actions{grid-template-columns:1fr!important}}
+#app .deal-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:12px;background:#020c19ba}
+#app .deal-card{width:min(100%,440px);max-height:84dvh;display:flex;flex-direction:column;gap:12px;padding:16px;overflow:hidden;color:white;background:linear-gradient(145deg,#153f70,#081f38);border:2px solid #8faec6}
+.deal-card h2,.deal-list h3,.deal-list p{margin:0}
+.deal-list{overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.deal-list h3{color:#ffdc78;font-size:1rem;padding:6px 0}
+.deal-list p{font-size:1rem;padding:8px 0;border-top:1px solid #ffffff26;overflow-wrap:anywhere}
+.deal-list small{display:block;color:#cce0ef}
+.deal-actions{display:grid;gap:6px}
+#app .deal-actions .btn{width:100%;min-height:46px;height:auto;white-space:normal}
+#app .career-screen .cl-market-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}

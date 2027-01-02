@@ -1,5 +1,5 @@
 // Preserve original registration rules in existing careers.
-export const registrationLimit=c=>[2,3,4].includes(c?.openingEdition)?32:30;
+export const registrationLimit=c=>[2,3,4,5,6,7].includes(c?.openingEdition)?32:30;
 const owner=(c,p)=>c.owners[p.id]||p.clubId;
 const active=(c,p)=>!c.players[p.id]?.retired&&!c.players[p.id]?.unregistered;
 export function loanCandidates(c,league){return league.players.filter(p=>owner(c,p)===c.clubId&&active(c,p)&&!p.academy&&!c.loans[p.id]&&!c.lineup.includes(p.id)&&!c.futureTransfers?.some(t=>t.id===p.id&&t.status==='agreed')).sort((a,b)=>a.age-b.age||a.overall-b.overall);}

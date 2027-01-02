@@ -1,6 +1,6 @@
-import {recentMinutes} from './development-context.js?v=1.254.0';
-import {successionPlan} from './succession-planning.js?v=1.254.0';
-import {youthAdvice,progressSummary} from './player-progress.js?v=1.254.0';
+import {recentMinutes} from './development-context.js?v=1.260.0';
+import {successionPlan} from './succession-planning.js?v=1.260.0';
+import {youthAdvice,progressSummary} from './player-progress.js?v=1.260.0';
 // Read-only current-season evidence. Academy estimates never expose exact ability.
 export function youthOpportunities(c,league,slots){
  const plan=successionPlan(c,league,slots),pool=new Map();

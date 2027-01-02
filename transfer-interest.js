@@ -22,9 +22,12 @@ export function settleClubFee(c,league,from,to,fee){
 function lineup(pool,slots){const picks=assignSquad([...pool].sort((a,b)=>a.id.localeCompare(b.id)),slots,(p,pos)=>suitsRole(p,pos)?10000+effective(p,pos):-1e6),byId=new Map(pool.map(p=>[p.id,p]));return {filled:picks.filter(Boolean).length,quality:picks.reduce((n,id,i)=>n+(id?effective(byId.get(id),slots[i]):0),0)};}
 // Larger 1998 reserve cohorts still need space for senior recruitment.
 export function recruitmentLimit(c,id){
- if(c.openingEdition===4&&/^SC(1[2-9]|20)$/.test(id))return 27;
- if([3,4].includes(c.openingEdition)&&/^(SC0[1-6]|SC11|EU001|EU05[1-3])$/.test(id))return 30;
- if([2,3,4].includes(c.openingEdition)&&/^C(0[1-9]|1[0-9]|20)$/.test(id))return 30;
+ if(c.openingEdition===7&&/^C(4[5-9]|5[0-9]|6[0-8])$/.test(id))return 28;
+ if([6,7].includes(c.openingEdition)&&/^C(2[1-9]|3[0-9]|4[0-4])$/.test(id))return 29;
+ if(c.openingEdition===5&&/^C(21|22|25)$/.test(id))return 29;
+ if([4,5,6,7].includes(c.openingEdition)&&/^SC(1[2-9]|20)$/.test(id))return 27;
+ if([3,4,5,6,7].includes(c.openingEdition)&&/^(SC0[1-6]|SC11|EU001|EU05[1-3])$/.test(id))return 30;
+ if([2,3,4,5,6,7].includes(c.openingEdition)&&/^C(0[1-9]|1[0-9]|20)$/.test(id))return 30;
  if(c.openingEdition!==1)return 26;
  return ({C02:29,C06:29,C09:30,C12:30,C13:30,C14:30})[id]||26;
 }
@@ -178,7 +181,9 @@ export function pressStories(c,league){
   const ours=buyers.includes(c.clubId)||link.from===c.clubId||dest===c.clubId;
   const bids=link.from===c.clubId?(c.offers||[]).filter(o=>o.id===p.id&&!o.incoming&&buyers.includes(o.clubId)&&o.submitted>=link.date):[];
   const live=bids.filter(openBid);
-  const status=dest==='FREE'&&dest!==link.from?'Released':dest!==link.from?(buyers.includes(dest)?(loan&&!deal?'Loan agreed':'Signed'):'Moved elsewhere'):
+  const summer=c.futureTransfers?.find(t=>t.id===p.id&&t.status==='agreed'&&t.from===link.from);
+  const pending=c.summerTalks?.some(t=>t.id===p.id&&t.from===link.from);
+  const status=summer?'Summer deal agreed':pending?'In talks':link.retained&&dest===link.from?'Renewed':dest==='FREE'&&dest!==link.from?'Released':dest!==link.from?(buyers.includes(dest)?(loan&&!deal?'Loan agreed':'Signed'):'Moved elsewhere'):
    live.length?'Bid in':bids.length&&bids.every(o=>o.status==='rejected')?'Rejected':
    link.date<active||link.from===c.clubId&&c.marketLead?.id!==p.id?'Gone quiet':'Linked';
   seen.add(p.id);

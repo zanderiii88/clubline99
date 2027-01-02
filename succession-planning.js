@@ -1,4 +1,4 @@
-import {registrationLimit} from './loans.js?v=1.254.0';
+import {registrationLimit} from './loans.js?v=1.260.0';
 import {assignSquad} from './squad-selection.js?v=1.87.0';
 import {contractStatus} from './contracts.js?v=1.90.0';
 import {suitsRole} from './recruitment.js?v=1.93.0';

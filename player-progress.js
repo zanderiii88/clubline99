@@ -1,5 +1,5 @@
-import {registrationLimit} from './loans.js?v=1.254.0';
-import {youthReadiness} from './world-development.js?v=1.254.0';
+import {registrationLimit} from './loans.js?v=1.260.0';
+import {youthReadiness} from './world-development.js?v=1.260.0';
 import {suitsRole} from './recruitment.js?v=1.93.0';
 const owner=(c,p)=>c.owners?.[p.id]||p.clubId;
 const owned=(c,p)=>owner(c,p)===c.clubId||c.loans?.[p.id]?.parent===c.clubId;
